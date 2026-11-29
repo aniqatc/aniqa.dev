@@ -46,7 +46,7 @@ launch:
     loopsList: cmwl2qnl501vv0j0p4h3g896h # Loops: "New editions and updates"
     title: 'The next edition'
     text: 'Get one email when the next Little Doors is out.'
-summary: "Little Doors: Christmas is a digital advent calendar for the Mac. It lives in the menu bar, opens a new door each day until Christmas, and each door adds something to your desktop."
+summary: "Little Doors: Christmas is a digital advent calendar for the Mac. It lives in the menu bar with 25 doors to open, and every door adds a new decoration to your desktop, your windows, your Dock or the menu bar itself."
 ---
 
 ## Why
