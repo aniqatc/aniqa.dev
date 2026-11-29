@@ -27,8 +27,8 @@ screenshotAlt: "Little Doors: Christmas share image in dark mode: string lights 
 # ---------- the launch: the calendar on a Mac screen, a gallery, and Get it / sign-up at the end ----------
 launch:
   desktop: menubar
-  # TODO(Aniqa): swap for a real 2× capture of the popover with no background (Shift-Cmd-4, Space, click it)
-  screen: ./screen.jpg
+  # TODO(Aniqa): swap for a real 2× capture of the popover (Shift-Cmd-4, Space, click it); this one is cut from the launch video
+  screen: ./screen.png
   screenAlt: 'The Little Doors calendar open from the menu bar: “Merry Christmas, open door 1 to begin” above 25 doors in red, green and gold, door 1 with a wreath and door 25 with a gold star'
   logo: ./logo.png
   brand: '#c0392b'
