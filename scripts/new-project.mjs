@@ -8,9 +8,10 @@
 //   npm run new -- --kind experiment --title "Zayn's Garden" --sketch p5
 //   npm run new -- --kind experiment --title "Easing Lanes" --sketch study
 //   npm run new -- --kind review --app "Tallyho" --maker tallyhoapp --live tallyho.app  (see new-review.mjs)
+//   npm run new -- --kind post --title "Fitting the real Dock"  (see new-post.mjs)
 //
 // Options:
-//   --kind       project | experiment | review
+//   --kind       project | experiment | review | post
 //   --sketch     none | canvas | p5 | three | css | study
 //   --title      Entry title (required)
 //   --slug       Folder name and URL slug (defaults to title)
@@ -56,7 +57,14 @@ const SKETCHES = {
 };
 
 // Aliases for command-line flags and shorthand references.
-const ALIASES = { selected: 'project', portfolio: 'project', lab: 'experiment', ts: 'canvas', astro: 'css' };
+const ALIASES = {
+  selected: 'project',
+  portfolio: 'project',
+  lab: 'experiment',
+  writing: 'post',
+  ts: 'canvas',
+  astro: 'css',
+};
 
 // --key value pairs; a bare --flag is true
 const flags = {};
@@ -101,7 +109,7 @@ async function ask(key, question, fallback = '') {
 
 // ---------- answers ----------
 // Collect user input for the new project or experiment.
-const rawKind = await ask('kind', 'Kind: project (portfolio), experiment (lab) or review', 'experiment');
+const rawKind = await ask('kind', 'Kind: project (portfolio), experiment (lab), review or post (writing)', 'experiment');
 const kind = ALIASES[rawKind] ?? rawKind;
 // app reviews have their own fields, so they're made by new-review.mjs
 if (kind === 'review') {
@@ -109,8 +117,14 @@ if (kind === 'review') {
   await import('./new-review.mjs');
   exit(0);
 }
+// posts for /writing have their own fields too: new-post.mjs
+if (kind === 'post') {
+  rl?.close();
+  await import('./new-post.mjs');
+  exit(0);
+}
 if (kind !== 'project' && kind !== 'experiment')
-  fail(`--kind must be project, experiment or review (got "${rawKind}")`);
+  fail(`--kind must be project, experiment, review or post (got "${rawKind}")`);
 const isProject = kind === 'project';
 
 /**

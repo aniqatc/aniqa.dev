@@ -3,11 +3,11 @@ import { existsSync } from 'node:fs';
 import '../styles/detail.css';
 import Base from './Base.astro';
 
-// Shared shell for case studies (cs), lab notes (nb), experiments (xp) and app reviews (rv):
+// Shared shell for case studies (cs), lab notes (nb), experiments (xp), app reviews (rv) and posts (wr):
 // top bar, eyebrow, title, lede and facts; the page fills in the rest.
 interface Props {
   mode: 'portfolio' | 'lab';
-  variant: 'cs' | 'nb' | 'xp' | 'rv';
+  variant: 'cs' | 'nb' | 'xp' | 'rv' | 'wr';
   title: string;
   lede: string;
   back: { href: string; label: string };
@@ -17,7 +17,7 @@ interface Props {
   entry: { collection: string; id: string };
   /** the browser tab and search result title when it should differ from the heading, e.g. "Tally review" */
   pageTitle?: string;
-  /** an article's day, YYYY-MM-DD (reviews) */
+  /** an article's day, YYYY-MM-DD (reviews and posts) */
   published?: string;
 }
 

@@ -1,0 +1,88 @@
+---
+// The parts of a series at the end of a post: each one numbered, the one you're reading marked, and parts that
+// are only announced (drafts with `announce: true`) listed with their date and no link yet.
+import { fmtDay } from '../lib/reviews';
+import type { Post, SeriesPart } from '../lib/writing';
+
+interface Props {
+  post: Post;
+  parts: SeriesPart[];
+}
+
+const { post, parts } = Astro.props;
+---
+
+<nav class="series" aria-label={post.data.series!.name}>
+  <p class="label">The series</p>
+  <ol class="series-parts">
+    {
+      parts.map(({ post: part, part: number, upcoming }) => {
+        const here = part.id === post.id;
+        return (
+          <li class:list={{ 'series-here': here, 'series-upcoming': upcoming }}>
+            <span class="series-number">{String(number).padStart(2, '0')}</span>
+            <span class="series-title">
+              {here || upcoming ? part.data.title : <a href={`/writing/${part.id}`}>{part.data.title}</a>}
+              {here && <span class="series-note"> · you’re here</span>}
+              {upcoming && <span class="series-note"> · {fmtDay(part.data.date)}</span>}
+            </span>
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  /* ---------- the list: number, title, and a small note ---------- */
+  .series {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .series p {
+    margin: 0;
+  }
+  .series-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .series-parts li {
+    display: flex;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .series-number {
+    flex: none;
+    width: 20px;
+    font: 500 11px/1.9 var(--font-mono);
+  }
+  .series-title a {
+    color: var(--body);
+    border-bottom: 1px solid var(--line);
+  }
+  .series-title a:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+  .series-here,
+  .series-here .series-number {
+    color: var(--fg);
+  }
+  .series-here .series-number,
+  .series-here .series-note {
+    color: var(--accent);
+  }
+  .series-note {
+    font: 400 11px/1 var(--font-mono);
+  }
+</style>

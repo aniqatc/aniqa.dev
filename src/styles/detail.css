@@ -17,6 +17,10 @@
 .d-xp {
   max-width: 800px;
 }
+/* a post on /writing: a narrower column for reading */
+.d-wr {
+  max-width: 720px;
+}
 .d-top {
   display: flex;
   justify-content: space-between;
@@ -176,6 +180,7 @@
 }
 /* case studies, lab notes and experiments: the heading sits above its text, no side column */
 .d-cs .sec,
+.d-wr .sec,
 .d-nb .sec,
 .d-xp .sec {
   grid-template-columns: minmax(0, 1fr);
@@ -212,10 +217,13 @@
   max-width: 64ch;
   color: var(--body);
 }
-/* case studies: the text runs the full width of the page, not a 62ch column */
+/* case studies and posts: the text runs the full width of the column, not 62ch */
 .d-cs .sec p,
 .d-cs .sec ul,
-.d-cs .sec ol {
+.d-cs .sec ol,
+.d-wr .sec p,
+.d-wr .sec ul,
+.d-wr .sec ol {
   max-width: none;
 }
 /* numbered lists: 01, 02… on case studies; L.1 / R.1 on lab notes; N.1 on experiments */
@@ -500,4 +508,32 @@ body.fs-lock {
     margin-top: 10px;
     gap: 0 24px;
   }
+}
+
+/* ---------- code in a post (/writing): inline code in the line, and blocks in a dark box ---------- */
+.d-wr .sec code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font: 0.86em/1 var(--font-mono);
+  color: var(--fg);
+}
+.d-wr .sec pre {
+  margin: 4px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f0e13;
+  font: 12.5px/1.65 var(--font-mono);
+  color: var(--body);
+  tab-size: 2;
+}
+.d-wr .sec pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
 }

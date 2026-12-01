@@ -24,9 +24,9 @@
     if (!dialog || !full || !caption) return;
     // the pictures in the notes (one per paragraph, or two side by side), not the screenshot at the top.
     // Styles for both are in src/styles/pictures.css.
-    const pictures = [...document.querySelectorAll<HTMLImageElement>(':is(.d-rv, .d-cs) .sec p > img')];
+    const pictures = [...document.querySelectorAll<HTMLImageElement>(':is(.d-rv, .d-cs, .d-wr) .sec p > img')];
     // picture notes already have their role, label and tab stop from the Markdown
-    const notes = [...document.querySelectorAll<HTMLElement>(':is(.d-rv, .d-cs) .sec .picture-note')];
+    const notes = [...document.querySelectorAll<HTMLElement>(':is(.d-rv, .d-cs, .d-wr) .sec .picture-note')];
     const triggers: HTMLElement[] = [...pictures, ...notes];
     const imageFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement ? trigger : trigger.querySelector<HTMLImageElement>('img');
