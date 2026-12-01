@@ -8,8 +8,8 @@ interface Props {
 
 const { mode } = Astro.props;
 const onLab = mode === 'lab';
-// app reviews are part of Writing, so the Writing tab is on for /writing and /reviews alike
-const onWriting = ['/writing', '/reviews'].some((section) => Astro.url.pathname.startsWith(section));
+// posts and app reviews both live under /writing
+const onWriting = Astro.url.pathname.startsWith('/writing');
 ---
 
 <header class="hdr">

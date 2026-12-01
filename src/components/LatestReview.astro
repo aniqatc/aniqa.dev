@@ -3,7 +3,7 @@
 // It's the featured review under "Hooked on", or the newest one under "Reviewing" when none is featured.
 // Hides itself until there's a review.
 import { Image } from 'astro:assets';
-import { getHomeReview, logoFor, reviewNumber } from '../lib/reviews';
+import { getHomeReview, logoFor, reviewHref, reviewNumber } from '../lib/reviews';
 
 const home = await getHomeReview();
 const latest = home?.review;
@@ -15,7 +15,7 @@ const logo = latest && logoFor(latest);
   <div class="intro-row latest-review-row">
     <dt class="label">{label}</dt>
     <dd>
-      <a class="latest-review" href={`/reviews/${latest.id}`}>
+      <a class="latest-review" href={reviewHref(latest)}>
         <span class="latest-review-app">
           <span class="latest-review-logo" style={`--brand: ${latest.data.brand}`} aria-hidden="true">
             {logo ? <Image src={logo} alt="" width={44} height={44} /> : latest.data.app.charAt(0)}

@@ -1,5 +1,5 @@
 /* ---------- Pictures in an entry's notes: framed inline pictures, picture-note chips and the lightbox ----------
-   Shared by reviews (.d-rv, /reviews/<slug>), case studies (.d-cs, /work/<slug>) and posts (.d-wr, /writing/<slug>);
+   Shared by reviews (.d-rv, /writing/<slug>), case studies (.d-cs, /work/<slug>) and posts (.d-wr, /writing/<slug>);
    each of those pages imports this file
    and ImageLightbox.astro, which opens the pictures full size. */
 /* pictures in the notes: a screenshot or GIF under a point, in a frame narrower than the case study screenshot so

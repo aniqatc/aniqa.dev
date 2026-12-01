@@ -4,7 +4,7 @@ Aniqa's portfolio, lab, and app reviews, built with Astro and hosted on Vercel.
 
 - **Portfolio:** [aniqa.dev](https://aniqa.dev) — selected work and case studies
 - **Lab:** [aniqa.dev/lab](https://aniqa.dev/lab) — experiments, studies, and notes
-- **Reviews:** [aniqa.dev/reviews](https://aniqa.dev/reviews) — indie app reviews
+- **Writing:** [aniqa.dev/writing](https://aniqa.dev/writing) — posts and indie app reviews (old /reviews links forward there)
 - **Source:** [github.com/aniqatc/aniqa.dev](https://github.com/aniqatc/aniqa.dev)
 
 The lab lives at `/lab`. Pages are static except likes and sign-ups.
@@ -216,8 +216,8 @@ npm run new -- --kind review --game --app "Game name" --maker studiohandle --liv
   `tryIt` to something else.
 - **Mixing up scores fails the build:** a game needs `learningCurve`, `fun` and `feel`, and an app `onboarding`,
   `usefulness` and `easeOfUse`, so a game without `kind: game` (or the reverse) gets a clear error.
-- **When the first game goes up,** change the /reviews lede in `src/pages/reviews/index.astro` from "I try apps…"
-  to "I try apps and games…".
+- **When the first game goes up,** change the /writing lede in `src/pages/writing/index.astro` to mention games, e.g.
+  "…and reviews of apps and games by other solo makers".
 
 #### Updating a review
 
@@ -249,7 +249,7 @@ review instead of rewriting it, so readers can see what changed and what you tho
 
 5. **Tag shipped ideas** in Small ideas without striking them, since the idea is still what you asked for:
    `` `Shipped in 1.4` `` at the end of the point. Both tags get a ✓ and look the same; only the word changes.
-6. **The tile:** for 30 days after `updated`, the review's tile on /reviews and the home page gets a refresh
+6. **The tile:** for 30 days after `updated`, the review's tile on /writing and the home page gets a refresh
    badge, explained by the legend in the All reviews heading. It drops off at the first deploy after that.
 7. **Refresh the images:** `npm run scorecard -- <slug>` and `npm run og`, so the share card and link preview show
    the new scores. On X, quote-post your original post with the update.

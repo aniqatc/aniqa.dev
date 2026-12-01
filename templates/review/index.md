@@ -1,7 +1,7 @@
 ---
-# App review → /reviews/<slug>
+# App review → /writing/<slug> (reviews live under Writing, next to the posts)
 # src/content/reviews/<slug>/index.md (this file), plus optional files in the same folder:
-#   logo.png        the app's icon on /reviews (square, 300 × 300 or larger); without it, its first letter on `brand`
+#   logo.png        the app's icon on the /writing wall (square, 300 × 300 or larger); without it, its first letter on `brand`
 #   screenshot.png  the framed screenshot under the facts: 1440 × 900 for a web app, the app's own screen size
 #                   for a phone or iPad app, only the app for a Mac app (its window, popover or
 #                   notch panel, with no background), the site draws the Mac screen around it
@@ -27,7 +27,7 @@ verdict: Promising # one word for Overall: Promising, Delightful, Solid…
 # quote: Can't wait to see where this goes # optional: a short line beside the verdict on the scorecard
 # cardTheme: day # optional: the scorecard and link preview in the lab's light colours (night by default)
 # stillBuilding: true # optional: the app is still being built; adds a note under the scores that “needs love” means room to grow
-# stillUsing: true # optional, later: you've kept using it; it gets a star and a place in Still using on /reviews
+# stillUsing: true # optional, later: you've kept using it; it gets a star and a place in Still using on /writing
 # updated: 2026-12-12 # optional, later: the day of your latest ## Update (see Updating a review in the README)
 # tryIt: That's how it went for me. Everyone works differently, so you might land somewhere else. # optional: the Try it card's line, instead of the usual "Give it a go…" (for a mixed review or a big company's app)
 # featured: true # optional: the home page intro shows this review under Hooked on instead of the newest one

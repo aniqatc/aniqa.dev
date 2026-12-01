@@ -1,9 +1,9 @@
 ---
-// /reviews: one app on the logo wall, its icon, name and number; the whole tile opens the review. The newest gets
+// /writing: one app on the reviews wall, its icon, name and number; the whole tile opens the review. The newest gets
 // a dot in the accent, an app you're still using gets a star, and one updated in the last 30 days gets a refresh
-// badge on the other bottom corner. The legend in the All reviews heading on /reviews explains them.
+// badge on the other bottom corner. The legend in the App reviews heading on /writing explains them.
 import { Image } from 'astro:assets';
-import { logoFor, reviewNumber, stillUsingLabel, updatedLately, type Review } from '../lib/reviews';
+import { logoFor, reviewHref, reviewNumber, stillUsingLabel, updatedLately, type Review } from '../lib/reviews';
 
 interface Props {
   review: Review;
@@ -19,7 +19,7 @@ const stillLabel = stillUsingLabel(review);
 ---
 
 <li>
-  <a class="review-tile" href={`/reviews/${review.id}`}>
+  <a class="review-tile" href={reviewHref(review)}>
     <span class="review-logo" style={`--brand: ${brand}`}>
       {logo ? (
         <Image src={logo} alt="" width={152} height={152} />

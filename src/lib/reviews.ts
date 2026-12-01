@@ -1,4 +1,4 @@
-// App reviews: src/content/reviews/<slug>/ → /reviews/<slug>
+// App reviews: src/content/reviews/<slug>/ → /writing/<slug> (they're part of Writing; /reviews/<slug> forwards there)
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { pad } from './projects';
@@ -14,6 +14,9 @@ export const fmtDay = (date: string) =>
 
 // Drafts show on the dev server, so a review can be checked before it goes live, and never on the built site.
 const visible = (review: CollectionEntry<'reviews'>) => import.meta.env.DEV || !review.data.draft;
+
+/** A review's page: under /writing, next to the posts. */
+export const reviewHref = (review: { id: string }) => `/writing/${review.id}`;
 
 /** Every review, oldest first, numbered from 01. */
 export async function getReviews(): Promise<Review[]> {

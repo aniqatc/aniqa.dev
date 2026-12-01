@@ -1,0 +1,123 @@
+---
+// One post at /writing/<slug>, from src/content/writing/<slug>/index.md (src/pages/writing/[slug].astro picks this
+// or ReviewArticle).
+// The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
+// topics. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
+// the series list, a sign-up for the next post, the project card (plug) and newer / older posts.
+import { render } from 'astro:content';
+import '../styles/pictures.css';
+import Detail from '../layouts/Detail.astro';
+import ImageLightbox from './ImageLightbox.astro';
+import LoopingClips from './LoopingClips.astro';
+import PostPlug from './PostPlug.astro';
+import PrevNext from './PrevNext.astro';
+import SeriesList from './SeriesList.astro';
+import UpdatesSignup from './UpdatesSignup.astro';
+import { fmtDay } from '../lib/reviews';
+import { readingMinutes, seriesFor, seriesLabel, type Post } from '../lib/writing';
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, summary, date, updated, topics, plug, draft } = post.data;
+const { Content } = await render(post);
+const parts = await seriesFor(post);
+const eyebrow = seriesLabel(post, parts);
+
+// ---------- the sign-up's heading: the next part of the series, or just the next post ----------
+const nextPart = parts?.find(({ part }) => part === post.data.series!.part + 1);
+const signupTitle = nextPart ? `Get part ${nextPart.part} in your inbox` : 'Get the next post in your inbox';
+const signupText = nextPart
+  ? 'One email when each part goes up, then only when I write something new.'
+  : 'One email when I write something new. No more than that.';
+const meta = [fmtDay(date), `${readingMinutes(post)} min read`, topics].filter(Boolean).join(' · ');
+const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: entry.data.title };
+---
+
+<Detail
+  mode="writing"
+  variant="wr"
+  title={title}
+  lede={summary}
+  back={{ href: '/writing', label: '← Writing' }}
+  entry={{ collection: 'writing', id: post.id }}
+  published={date}
+>
+  {eyebrow && <Fragment slot="eyebrow">{eyebrow}</Fragment>}
+  <p slot="facts" class="post-meta">
+    {draft && <span class="post-draft">Draft · only on previews · </span>}
+    {meta}
+    {updated && <span> · Updated {fmtDay(updated)}</span>}
+  </p>
+
+  <Content />
+
+  {/* ---------- the end: series, sign-up, the project, newer / older ---------- */}
+  <footer class="post-end">
+    {parts && <SeriesList post={post} parts={parts} />}
+    <section class="post-signup" aria-label={signupTitle}>
+      <p class="label">{signupTitle}</p>
+      <p class="post-signup-text">{signupText}</p>
+      <div class="post-signup-form">
+        <UpdatesSignup tag="writing" placeholder="Your email" thanks="Thanks! You’ll get the next one by email" />
+      </div>
+      <p class="post-rss">or follow by <a href="/writing/rss.xml">RSS</a></p>
+    </section>
+    {plug && <PostPlug project={plug} />}
+    <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
+  </footer>
+  <ImageLightbox />
+  <LoopingClips />
+</Detail>
+
+<style>
+  /* ---------- the line under the summary ---------- */
+  .post-meta {
+    margin: 4px 0 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    font: 400 11.5px/1.5 var(--font-mono);
+    color: var(--muted);
+  }
+  .post-draft {
+    color: var(--accent);
+  }
+
+  /* ---------- the end of the post ---------- */
+  .post-end {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .post-end p {
+    margin: 0;
+  }
+  .post-signup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .post-signup-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .post-signup-form {
+    max-width: 440px;
+    margin-top: 4px;
+  }
+  .post-rss {
+    font: 400 11px/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .post-rss a {
+    color: var(--fg);
+    border-bottom: 1px solid var(--accent);
+  }
+</style>

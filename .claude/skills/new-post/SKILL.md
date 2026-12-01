@@ -5,7 +5,7 @@ description: Start or continue a post for aniqa.dev/writing from what Aniqa says
 
 # New post (Writing)
 
-A post is a folder, `src/content/writing/<slug>/`, with `index.md` (frontmatter, then Markdown) and any
+A post is a folder, `src/content/writing/<slug>/` (its slug can't match a review's: they share /writing/<slug>), with `index.md` (frontmatter, then Markdown) and any
 pictures next to it. `npm run new -- --kind post` makes one from `templates/post/` as a **draft**: drafts show
 on `npm run dev` and on Vercel preview links, never on aniqa.dev.
 
@@ -53,5 +53,5 @@ Tell her, if she asks:
 ## Check
 
 `npm run build`, then look at `/writing`, the post, and the home page's Writing row on the dev server.
-The feeds are `/rss.xml` (everything), `/writing/rss.xml`, `/lab/rss.xml` and `/reviews/rss.xml`; drafts
+The feeds are `/rss.xml` (everything), `/writing/rss.xml` (posts and reviews) and `/lab/rss.xml`; drafts
 never appear in them.
