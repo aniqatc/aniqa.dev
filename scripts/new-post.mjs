@@ -4,7 +4,7 @@
 // Run through `npm run new` (pick "post"), or straight away:
 //
 //   npm run new -- --kind post --title "Fitting the real Dock"
-//   npm run new -- --kind post --title "Fitting the real Dock" --series "Building Little Doors" --part 2 --plug little-doors
+//   npm run new -- --kind post --title "Fitting the real Dock" --series "Building Little Doors" --part 2 --plug launching-little-doors
 //
 // Options:
 //   --title    The post's title (required)
@@ -13,7 +13,7 @@
 //   --date     The day it goes up, YYYY-MM-DD (defaults to today)
 //   --series   The series' name, if it's part of one
 //   --part     Its part number in the series
-//   --plug     A project's slug, to end the post with a small card for it
+//   --plug     A launch post's or a project's slug, to end the post with a small card for it
 //   --yes      Skip prompts and use defaults for anything missing
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
@@ -65,7 +65,7 @@ const date = await ask('date', 'The day it goes up', today);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) fail(`--date must be YYYY-MM-DD (got "${date}")`);
 const series = await ask('series', 'Series name, if it’s part of one (Enter to skip)', '');
 const part = series ? await ask('part', 'Part number', '1') : '';
-const plug = await ask('plug', 'A project’s slug to end with a card for it (Enter to skip)', '');
+const plug = await ask('plug', 'A launch post’s or project’s slug to end with a card for it (Enter to skip)', '');
 rl?.close();
 
 // ---------- index.md from the template ----------

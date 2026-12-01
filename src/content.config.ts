@@ -30,65 +30,18 @@ const base = z.object({
   screenshotAlt: z.string().optional(), // what's on screen in screenshot.png
 });
 
-// Work: src/content/projects/<slug>/ → /work/<slug>. Shipped products get a case study here; everything else is in the lab.
+// Work: src/content/projects/<slug>/ → /work/<slug>. Selected work gets a case study here; a product's launch is a post in writing/ instead.
 const projects = defineCollection({
   loader: folder('./src/content/projects'), // locate all index.md files within the projects folder and generate slugs from folder names
-  schema: ({ image }) =>
-    base.extend({
-      order: z.number().int().positive(), // position in Selected work
-      blurb: z.string(), // one line for the portfolio card
-      pageTitle: z.string().optional(), // the browser tab and search result title, when it should say more than the title
-      // ---------- For a product people buy: shown at the top of the case study ----------
-      price: z.string().optional(), // e.g. "$2.99"; adds a Price fact and a "Get it" button
-      priceNote: z.string().optional(), // a quieter line under the price, e.g. "One-time, no subscription"
-      requires: z.string().optional(), // system requirements, e.g. "macOS 14 or later"
-      getUrl: z.url().optional(), // where the "Get it" button goes; the live site when left out
-      getLabel: z.string().default('Get it'), // what the button under the lede says (no price: it changes)
-      // more links after Live ↗ / Code ↗, e.g. the Show HN post
-      extraLinks: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
-      // places that wrote about it or listed it, shown as a "Featured on" fact
-      featuredOn: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
-      // ---------- A launch: the app on a Mac screen in place of the screenshot, a gallery, and a Get it ending ----------
-      // Files sit in the entry's folder next to index.md. little-doors is a full example; the template lists the fields.
-      launch: z
-        .object({
-          // the Mac screen drawn around the app (src/components/MacScreen.astro), as for Mac app reviews
-          desktop: z.enum(['window', 'menubar', 'notch']).default('menubar'),
-          screen: image(), // a 2× capture of only the app: its popover, window or notch panel, no background
-          screenAlt: z.string(), // what's in the capture
-          screenCaption: z.string().optional(), // under it; "In the menu bar" (or "On the desktop", "In the notch") if left out
-          shadow: z.boolean().default(true), // false if the capture has its own shadow
-          logo: image(), // the app icon: the menu bar, the Dock and the Get it row
-          brand: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex colour like #8b7cf6'), // warms the wallpaper
-          // thumbnails under the Mac screen; tapping one shows it in the big spot
-          gallery: z
-            .array(
-              z.object({
-                src: image(), // the picture, or a clip's still: its thumbnail and poster
-                alt: z.string(),
-                caption: z.string(),
-                // a looping clip to play in the big spot instead, from public/ (e.g. /launches/<slug>/tree.mp4)
-                video: z
-                  .string()
-                  .regex(/^\/\S+\.(mp4|webm)$/, 'A path in public/, like /launches/<slug>/clip.mp4')
-                  .optional(),
-              }),
-            )
-            .default([]),
-          giftUrl: z.url().optional(), // adds "Gift it ↗" next to Get it at the end
-          // an email sign-up at the end, adding people to a Loops mailing list (src/pages/api/launch-signup.ts)
-          signup: z
-            .object({
-              loopsList: z.string(), // the list's ID: Loops → Audience → Mailing lists
-              title: z.string(), // e.g. "Spring is next"
-              text: z.string(), // e.g. "Get one email when the next edition is out."
-              placeholder: z.string().default('Your email'), // in the field
-              thanks: z.string().default('Thanks! You’ll get one email when it’s out'), // once an address is in
-            })
-            .optional(),
-        })
-        .optional(),
-    }),
+  schema: base.extend({
+    order: z.number().int().positive(), // position in Selected work
+    blurb: z.string(), // one line for the portfolio card
+    pageTitle: z.string().optional(), // the browser tab and search result title, when it should say more than the title
+    // more links after Live ↗ / Code ↗, e.g. the Show HN post
+    extraLinks: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+    // places that wrote about it or listed it, shown as a "Featured on" fact
+    featuredOn: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+  }),
 });
 
 // Lab: src/content/experiments/<slug>/ → /lab/<slug>. Links out to its own site, or runs its sketch on the page.
@@ -196,7 +149,7 @@ const reviews = defineCollection({
 // templates/post/ as a draft. Drafts show on the dev server and on Vercel preview links, never on aniqa.dev.
 const writing = defineCollection({
   loader: folder('./src/content/writing'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(), // one or two sentences: under the title, in the list, in link previews and the RSS feed
     date: day, // the day it goes up, YYYY-MM-DD; posts are listed newest first
@@ -206,8 +159,33 @@ const writing = defineCollection({
     series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
     // a draft that's listed in its series as coming up (its title and date, no link) before it goes up
     announce: z.boolean().default(false),
-    // a project's slug (src/content/projects/<slug>) to end the post with a small card for it, e.g. little-doors
+    // a project's slug (src/content/projects/<slug>) to end the post with a small card for it, e.g. weather
     plug: z.string().optional(),
+    // ---------- A launch post: something people buy. Ends the post with LaunchCard.astro: the app's icon, name and
+    // price, Get it / Gift it, and an email sign-up to its own Loops list. Files sit next to index.md. ----------
+    launch: z
+      .object({
+        name: z.string(), // the product's name, e.g. "Little Doors: Christmas"
+        logo: image(), // its icon
+        brand: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex colour like #8b7cf6'), // tints the card
+        price: z.string().optional(), // e.g. "$2.99"
+        priceNote: z.string().optional(), // e.g. "Launch price, first 100 keys"
+        requires: z.string().optional(), // e.g. "macOS 13 or later"
+        getUrl: z.url(), // where Get it goes
+        getLabel: z.string().default('Get it'),
+        giftUrl: z.url().optional(), // adds Gift it next to Get it
+        // an email sign-up for what's next, adding people to a Loops mailing list (src/pages/api/launch-signup.ts)
+        signup: z
+          .object({
+            loopsList: z.string(), // the list's ID: Loops → Audience → Mailing lists
+            title: z.string(), // e.g. "The next edition"
+            text: z.string(), // e.g. "Get one email when the next one is out."
+            placeholder: z.string().default('Your email'),
+            thanks: z.string().default('Thanks! You’ll get one email when it’s out'),
+          })
+          .optional(),
+      })
+      .optional(),
     draft: z.boolean().default(false),
   }),
 });

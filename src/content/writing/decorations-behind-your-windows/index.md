@@ -5,7 +5,7 @@ date: 2026-12-24
 # topics: 'Swift · AppKit' # a short line under the title
 series: { name: Building Little Doors, part: 5 }
 announce: true # listed in the series as coming up, with its date
-plug: little-doors
+plug: launching-little-doors
 draft: true # delete this line when it's ready; drafts show on npm run dev and preview links only
 ---
 

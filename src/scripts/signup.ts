@@ -37,7 +37,7 @@ onPage(() => {
     const button = form.querySelector<HTMLButtonElement>('[data-signup-button]')!;
     const thanks = form.querySelector<HTMLElement>('[data-signup-thanks]')!;
     const tag = form.querySelector<HTMLInputElement>('input[name="tag"]')?.value ?? 'updates';
-    // a launch's form goes to its Loops list (/api/launch-signup) with the case study's slug, not a tag
+    // a launch's form goes to its Loops list (/api/launch-signup) with the launch post's slug, not a tag
     const launch = form.querySelector<HTMLInputElement>('input[name="launch"]')?.value;
     const endpoint = form.dataset.signupEndpoint ?? '/api/subscribe';
 

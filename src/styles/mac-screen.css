@@ -1,6 +1,6 @@
 /* ---------- A Mac screen drawn around an app's screenshot (MacScreen.astro) ----------
    Only the app is a picture; the wallpaper, menu bar, notch and Dock are drawn here. Inside .mac-scene, 1em is
-   one Mac point, so the whole scene scales with its frame. Used by Mac app reviews and launch case studies. */
+   one Mac point, so the whole scene scales with its frame. Used by Mac app reviews. */
 .mac {
   display: block;
 }

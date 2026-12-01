@@ -1,19 +1,14 @@
 ---
 import { render } from 'astro:content';
 import '../../styles/pictures.css';
-import '../../styles/mac-screen.css';
 import Detail from '../../layouts/Detail.astro';
 import Facts from '../../components/Facts.astro';
-import GetItButton from '../../components/GetItButton.astro';
 import ImageLightbox from '../../components/ImageLightbox.astro';
 import LoopingClips from '../../components/LoopingClips.astro';
-import LaunchEnd from '../../components/LaunchEnd.astro';
-import LaunchHero from '../../components/LaunchHero.astro';
 import PrevNext from '../../components/PrevNext.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import Stars from '../../components/Stars.astro';
-import { factsFor, getItHref } from '../../lib/launch';
-import { getSelected, pad, type Project } from '../../lib/projects';
+import { factsFor, getSelected, pad, type Project } from '../../lib/projects';
 
 // One case study per selected project; previous / next wrap around.
 export async function getStaticPaths() {
@@ -40,11 +35,10 @@ interface Props {
 }
 
 const { project, i, total, prev, next } = Astro.props;
-const { title, summary, pageTitle, getLabel, launch } = project.data;
+const { title, summary, pageTitle } = project.data;
 const { Content } = await render(project);
-// the facts under the lede, and where Get it goes when it's for sale (src/lib/launch.ts)
+// the facts under the lede: Released, Type, Stack, Links, and Featured on when it has been
 const facts = factsFor(project);
-const getHref = getItHref(project);
 ---
 
 <Detail
@@ -61,18 +55,9 @@ const getHref = getItHref(project);
   <Fragment slot="eyebrow">
     Selected work <b>{pad(i + 1)}</b>
   </Fragment>
-  <Fragment slot="facts">
-    {getHref && (
-      <p class="get-it">
-        <GetItButton href={getHref} label={getLabel} />
-      </p>
-    )}
-    <Facts class="entry-facts" items={facts} />
-  </Fragment>
-  {/* ---------- a launch: the app on a Mac screen and a gallery; otherwise the website's screenshot ---------- */}
-  {launch ? <LaunchHero project={project} /> : <SiteScreenshot entry={project} />}
+  <Facts slot="facts" class="entry-facts" items={facts} />
+  <SiteScreenshot entry={project} />
   <Content />
-  {launch && <LaunchEnd project={project} />}
   <ImageLightbox />
   <LoopingClips />
   {total > 1 && (
@@ -85,9 +70,3 @@ const getHref = getItHref(project);
   )}
 </Detail>
 
-<style>
-  /* the Get it button under the lede, above the facts */
-  .get-it {
-    margin: 4px 0 0;
-  }
-</style>

@@ -1,46 +1,44 @@
 ---
-// The end of a launch case study, a centred card like an App Store listing: icon, name, price and requirements,
-// Get it and Gift it, then, with launch.signup, an email sign-up for what's next that adds people to the launch's own
-// Loops list (UpdatesSignup with `launch`, posting to /api/launch-signup). Everything shown comes from the
-// entry's frontmatter; see content.config.ts and templates/project/index.md.
+// The end of a launch post (a post with `launch` in its frontmatter): a centred card like an App Store listing.
+// The app's icon, name, price and requirements, Get it and Gift it, then, with launch.signup, an email sign-up
+// for what's next that adds people to the launch's own Loops list (UpdatesSignup with `launch`, posting to
+// /api/launch-signup). Everything shown comes from the post's frontmatter; see content.config.ts and templates/post/.
 import { Image } from 'astro:assets';
 import GetItButton from './GetItButton.astro';
 import UpdatesSignup from './UpdatesSignup.astro';
-import { getItHref } from '../lib/launch';
-import type { Project } from '../lib/projects';
+import type { Post } from '../lib/writing';
 
 interface Props {
-  project: Project;
+  post: Post;
 }
 
-const { project } = Astro.props;
-const { title, price, priceNote, requires } = project.data;
-const launch = project.data.launch!;
-const getHref = getItHref(project);
+const { post } = Astro.props;
+const launch = post.data.launch!;
+const { name, logo, brand, price, priceNote, requires, getUrl, getLabel, giftUrl, signup } = launch;
 // the line under the name: "$2.99 · Launch price · macOS 13 or later"
 const details = [price, priceNote, requires].filter(Boolean).join(' · ');
 ---
 
-<section class="launch-end" aria-label={`Get ${title}`} style={`--brand:${launch.brand}`}>
+<section class="launch-end" aria-label={`Get ${name}`} style={`--brand:${brand}`}>
   {/* ---------- Get it: icon, name, price line and the buttons, on one centre line ---------- */}
   <div class="launch-end-get">
-    <Image class="launch-app-icon" src={launch.logo} alt="" widths={[128, 256]} sizes="64px" />
-    <p class="launch-app-name">{title}</p>
+    <Image class="launch-app-icon" src={logo} alt="" widths={[128, 256]} sizes="64px" />
+    <p class="launch-app-name">{name}</p>
     {details && <p class="launch-app-details">{details}</p>}
     <p class="launch-buttons">
-      {getHref && <GetItButton href={getHref} label="Get it" />}
-      {launch.giftUrl && <GetItButton href={launch.giftUrl} label="Gift it" variant="outline" />}
+      <GetItButton href={getUrl} label={getLabel} />
+      {giftUrl && <GetItButton href={giftUrl} label="Gift it" variant="outline" />}
     </p>
   </div>
 
   {/* ---------- what's next: the launch's own email list, under a hairline ---------- */}
   {
-    launch.signup && (
+    signup && (
       <div class="launch-end-signup">
-        <p class="label">{launch.signup.title}</p>
-        <p class="launch-end-text">{launch.signup.text}</p>
+        <p class="label">{signup.title}</p>
+        <p class="launch-end-text">{signup.text}</p>
         <div class="launch-end-form">
-          <UpdatesSignup launch={project.id} placeholder={launch.signup.placeholder} thanks={launch.signup.thanks} />
+          <UpdatesSignup launch={post.id} placeholder={signup.placeholder} thanks={signup.thanks} />
         </div>
       </div>
     )
@@ -48,11 +46,10 @@ const details = [price, priceNote, requires].filter(Boolean).join(' · ');
 </section>
 
 <style>
-  /* ---------- the card: its own box at the end of the page, lit faintly by the app's colour, all centred ---------- */
+  /* ---------- the card: its own box at the end of the post, lit faintly by the app's colour, all centred ---------- */
   .launch-end {
     display: flex;
     flex-direction: column;
-    margin-top: 12px;
     border: 1px solid var(--line);
     border-radius: 18px;
     background:
