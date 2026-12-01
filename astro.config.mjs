@@ -30,7 +30,7 @@ export default defineConfig({
       ]),
     ),
     // app reviews joined Writing: the reviews page, each review and the reviews feed
-    '/reviews': '/writing',
+    '/reviews': '/writing#reviews', // opens /writing showing only the reviews
     '/reviews/rss.xml': '/writing/rss.xml',
     '/reviews/[slug]': '/writing/[slug]',
   },
