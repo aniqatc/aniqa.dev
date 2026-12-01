@@ -54,7 +54,7 @@ button:focus-visible {
   color: var(--muted);
 }
 .wrap {
-  max-width: 1080px;
+  max-width: calc(var(--column) + 48px); /* the column plus 24px each side */
   margin: 0 auto;
   padding-left: max(24px, env(safe-area-inset-left, 0px));
   padding-right: max(24px, env(safe-area-inset-right, 0px));

@@ -9,7 +9,6 @@
 
 /* ---------- Archive: the same type scale and width as the lab ---------- */
 .wrap.reviews {
-  max-width: 800px;
   padding-block: 56px 64px;
   display: flex;
   flex-direction: column;
@@ -171,10 +170,7 @@
 }
 
 /* ---------- A review: the case study shell. Sections keep its two columns, heading on the left, and stack
-   at the same width it does (640px, in detail.css) ---------- */
-.d-rv {
-  max-width: 800px;
-}
+   at the same width it does (640px, in detail.css); it fills the site's column like every page ---------- */
 .facts.review-facts {
   --cols: 3;
 }

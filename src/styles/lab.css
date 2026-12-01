@@ -13,9 +13,7 @@
 .wrap.lab .facts dd {
   font-size: 11.5px;
 }
-/* .wrap.lab so the 800px beats .wrap's 1080px from global.css, which loads later */
 .wrap.lab {
-  max-width: 800px;
   padding-block: 56px 64px;
   display: flex;
   flex-direction: column;
