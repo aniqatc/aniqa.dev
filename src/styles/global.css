@@ -540,12 +540,19 @@ footer .wrap {
 footer a:hover {
   color: var(--accent);
 }
-/* © on the left (on phones, it moves under the buttons: see the end of this file) */
+/* © and RSS on the left (on phones, they move under the buttons: see the end of this file) */
 .footer-start {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 18px;
+}
+.footer-rss {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+}
+.footer-rss:hover {
+  border-color: var(--accent);
 }
 
 @media (max-width: 860px) {
@@ -563,7 +570,7 @@ footer a:hover {
   .gh {
     display: none;
   }
-  /* phone footer: Reviews and the links in one centered row, with the © under them */
+  /* phone footer: the links in one centered row, with © and RSS under them */
   footer .wrap {
     justify-content: center;
     gap: 16px 8px;

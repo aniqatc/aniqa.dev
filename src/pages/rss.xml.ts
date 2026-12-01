@@ -5,7 +5,7 @@ import { rssResponse } from '../lib/feed';
 export const GET: APIRoute = () =>
   rssResponse({
     title: 'Aniqa',
-    description: 'New posts, lab entries and app reviews from Aniqa.',
+    description: 'New writing, app reviews and lab entries from Aniqa.',
     path: '/rss.xml',
     sections: ['writing', 'lab', 'reviews'],
   });
