@@ -6,7 +6,7 @@ import Base from './Base.astro';
 // Shared shell for case studies (cs), lab notes (nb), experiments (xp), app reviews (rv) and posts (wr):
 // top bar, eyebrow, title, lede and facts; the page fills in the rest.
 interface Props {
-  mode: 'portfolio' | 'lab';
+  mode: 'portfolio' | 'lab' | 'writing';
   variant: 'cs' | 'nb' | 'xp' | 'rv' | 'wr';
   title: string;
   lede: string;
