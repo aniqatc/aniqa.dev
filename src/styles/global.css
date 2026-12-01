@@ -547,7 +547,13 @@ footer a:hover {
   align-items: center;
   gap: 8px 18px;
 }
+/* the dot between the name and RSS: even space on both sides (the markup has no spaces, so nothing collapses) */
+.footer-sep {
+  margin: 0 0.6em;
+  color: var(--muted);
+}
 .footer-rss {
+  font: inherit;
   color: var(--fg);
   border-bottom: 1px solid var(--line);
 }
