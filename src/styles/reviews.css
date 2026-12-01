@@ -115,11 +115,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.review-group-star {
-  width: 10px;
-  height: 10px;
-  fill: var(--accent);
-}
 
 .reviews-empty {
   margin: 0;
