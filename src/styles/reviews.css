@@ -1,4 +1,4 @@
-/* ---------- App reviews: the archive (/reviews) and each review (/reviews/<slug>), both at night ---------- */
+/* ---------- App reviews: the wall on /writing and each review (/writing/<slug>), in the writing mood ---------- */
 @import './review-tiles.css';
 :root {
   /* the score words: green, amber and pink, light enough to read on the night background */
@@ -29,11 +29,6 @@
 }
 .wrap.reviews .facts dd {
   font-size: 11.5px;
-}
-/* "← Writing" over the heading: reviews are part of Writing */
-.reviews-back {
-  align-self: flex-start;
-  margin-bottom: 4px;
 }
 .reviews-top {
   display: flex;
@@ -124,15 +119,6 @@
   width: 10px;
   height: 10px;
   fill: var(--accent);
-}
-.review-group-lock {
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .reviews-empty {

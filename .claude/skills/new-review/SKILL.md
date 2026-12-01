@@ -1,6 +1,6 @@
 ---
 name: new-review
-description: Add an app review to aniqa.dev/reviews using the review template, screenshots, scorecard, and concise write-up. Use when the user wants to review an app or runs /new-review.
+description: Add an app review to aniqa.dev/writing using the review template, screenshots, scorecard, and concise write-up. Use when the user wants to review an app or runs /new-review.
 ---
 
 # New app review

@@ -135,7 +135,7 @@ mkdirSync(`${DIR}/${slug}`, { recursive: true });
 writeFileSync(`${DIR}/${slug}/index.md`, `---\n${lines.join('\n')}\n---\n${body}`);
 
 // ---------- report ----------
-console.log(`✓ ${DIR}/${slug}/  →  /reviews/${slug}  (draft)`);
+console.log(`✓ ${DIR}/${slug}/  →  /writing/${slug}  (draft)`);
 console.log('\nNext:');
 if (device === 'screen') {
   console.log(`  · A 16:9 in-game screenshot goes in ${DIR}/${slug}/screenshot.png (1920 × 1080 or larger)`);

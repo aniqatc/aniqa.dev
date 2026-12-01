@@ -1,7 +1,7 @@
 ---
-# Game review → /reviews/<slug> (made by npm run new -- --kind review --game)
+# Game review → /writing/<slug> (made by npm run new -- --kind review --game)
 # src/content/reviews/<slug>/index.md (this file), plus optional files in the same folder:
-#   logo.png        the game's icon on /reviews (square, 300 × 300 or larger); without it, its first letter on `brand`
+#   logo.png        the game's icon on the /writing wall (square, 300 × 300 or larger); without it, its first letter on `brand`
 #   screenshot.png  the screenshot under the facts: for a PC or console game (device: screen), a 16:9 in-game shot
 #                   (1920 × 1080 or 2560 × 1440, no menus or HUD you don't want shown); for a phone, iPad or Mac
 #                   game, the same as an app (see templates/review/index.md)

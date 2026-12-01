@@ -1,9 +1,10 @@
 // RSS feeds, written by hand (no package needed): one for each section and one for everything.
 //   /rss.xml           writing, the lab and reviews together
-//   /writing/rss.xml   posts       /lab/rss.xml   lab entries       /reviews/rss.xml   app reviews
+//   /writing/rss.xml   posts and app reviews       /lab/rss.xml   lab entries
+// (/reviews/rss.xml, from before reviews joined Writing, forwards to /writing/rss.xml)
 // Each item is a title, a link, a day and a summary. Readers pick up new items within a day or so.
 import { getLab, real } from './projects';
-import { getReviews } from './reviews';
+import { getReviews, reviewHref } from './reviews';
 import { getCollection } from 'astro:content';
 
 export type FeedItem = { title: string; path: string; day: string; summary: string; section: string };
@@ -44,7 +45,7 @@ async function reviewItems(): Promise<FeedItem[]> {
     .filter((review) => !review.data.draft)
     .map((review) => ({
       title: `${review.data.app} review`,
-      path: `/reviews/${review.id}/`,
+      path: `${reviewHref(review)}/`,
       day: review.data.updated ?? review.data.date,
       summary: review.data.summary,
       section: SECTION_NAMES.reviews,

@@ -1,17 +1,19 @@
 ---
+// An app review at /writing/<slug> (src/pages/writing/[slug].astro picks this or PostArticle): the facts, the
+// screens, the scores, the write-up, Try it, the mailing list stub and older / newer reviews.
 import { render } from 'astro:content';
-import '../../styles/reviews.css';
-import '../../styles/pictures.css';
-import '../../styles/mac-screen.css';
-import Detail from '../../layouts/Detail.astro';
-import DeviceScreens from '../../components/DeviceScreens.astro';
-import Facts from '../../components/Facts.astro';
-import ImageLightbox from '../../components/ImageLightbox.astro';
-import LoopingClips from '../../components/LoopingClips.astro';
-import UpdatesSignup from '../../components/UpdatesSignup.astro';
-import PrevNext from '../../components/PrevNext.astro';
-import SiteScreenshot from '../../components/SiteScreenshot.astro';
-import { pad } from '../../lib/projects';
+import '../styles/reviews.css';
+import '../styles/pictures.css';
+import '../styles/mac-screen.css';
+import Detail from '../layouts/Detail.astro';
+import DeviceScreens from './DeviceScreens.astro';
+import Facts from './Facts.astro';
+import ImageLightbox from './ImageLightbox.astro';
+import LoopingClips from './LoopingClips.astro';
+import UpdatesSignup from './UpdatesSignup.astro';
+import PrevNext from './PrevNext.astro';
+import SiteScreenshot from './SiteScreenshot.astro';
+import { pad } from '../lib/projects';
 import {
   appLinkLabel,
   appUrlFor,
@@ -19,20 +21,12 @@ import {
   getReviews,
   makerUrl,
   reviewJsonLd,
+  reviewHref,
   reviewKindLabel,
   scoresFor,
   type Review,
-} from '../../lib/reviews';
-import { screenshotFor } from '../../lib/screenshots';
-
-// One page per review; older / newer go along the series.
-export async function getStaticPaths() {
-  const reviews = await getReviews();
-  return reviews.map((review, index) => ({
-    params: { slug: review.id },
-    props: { review, total: reviews.length, older: reviews[index - 1], newer: reviews[index + 1] },
-  }));
-}
+} from '../lib/reviews';
+import { screenshotFor } from '../lib/screenshots';
 
 interface Props {
   review: Review;
@@ -99,7 +93,7 @@ const facts = [
   pageTitle={`${app} review`}
   published={date}
   lede={summary}
-  back={{ href: '/reviews', label: '← All reviews' }}
+  back={{ href: '/writing', label: '← Writing' }}
   position={`${pad(review.number)} / ${pad(total)}`}
 >
   <Fragment slot="eyebrow">
@@ -183,16 +177,16 @@ const facts = [
     <PrevNext
       label="More reviews"
       labels={['← Older', 'Newer →']}
-      prev={older && { href: `/reviews/${older.id}`, title: older.data.app }}
-      next={newer && { href: `/reviews/${newer.id}`, title: newer.data.app }}
+      prev={older && { href: reviewHref(older), title: older.data.app }}
+      next={newer && { href: reviewHref(newer), title: newer.data.app }}
     />
   )}
 </Detail>
 
 <script>
   // the stub shows the same pet as the cursor pet: currentPet() is worked out in the browser from today's date
-  import { currentPet, petMarkup } from '../../lib/pets';
-  import { onPage } from '../../scripts/page';
+  import { currentPet, petMarkup } from '../lib/pets';
+  import { onPage } from '../scripts/page';
   onPage(() => {
     for (const el of document.querySelectorAll<HTMLElement>('[data-stub-pet]')) {
       el.dataset.pet = currentPet();
