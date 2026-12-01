@@ -512,7 +512,7 @@ body.fs-lock {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #0f0e13;
+  background: color-mix(in srgb, var(--bg) 70%, #000);
   font: 12.5px/1.65 var(--font-mono);
   color: var(--body);
   tab-size: 2;

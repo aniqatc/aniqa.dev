@@ -30,6 +30,11 @@
 .wrap.reviews .facts dd {
   font-size: 11.5px;
 }
+/* "← Writing" over the heading: reviews are part of Writing */
+.reviews-back {
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
 .reviews-top {
   display: flex;
   flex-direction: column;
