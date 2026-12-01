@@ -191,5 +191,26 @@ const reviews = defineCollection({
     }),
 });
 
+// ---------- Writing: posts at /writing/<slug> ----------
+// One folder per post in src/content/writing, like the others. `npm run new -- --kind post` makes one from
+// templates/post/ as a draft. Drafts show on the dev server and on Vercel preview links, never on aniqa.dev.
+const writing = defineCollection({
+  loader: folder('./src/content/writing'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(), // one or two sentences: under the title, in the list, in link previews and the RSS feed
+    date: day, // the day it goes up, YYYY-MM-DD; posts are listed newest first
+    updated: day.optional(), // the day it was last changed, if it was
+    topics: z.string().optional(), // a short line under the title, e.g. "Swift · AppKit"
+    // part of a series: posts with the same name are listed together, in part order, at the end of each
+    series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
+    // a draft that's listed in its series as coming up (its title and date, no link) before it goes up
+    announce: z.boolean().default(false),
+    // a project's slug (src/content/projects/<slug>) to end the post with a small card for it, e.g. little-doors
+    plug: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 // Export all defined collections so they can be used by the content system.
-export const collections = { projects, experiments, reviews };
+export const collections = { projects, experiments, reviews, writing };

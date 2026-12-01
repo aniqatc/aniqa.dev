@@ -328,6 +328,18 @@ h1 .dot.peek {
 .switch a:hover {
   color: var(--fg);
 }
+/* three tabs (Now · Writing · Lab) on a narrow phone: a little tighter, so GitHub ↗ stays on one line */
+@media (max-width: 420px) {
+  .nav {
+    gap: 12px;
+  }
+  .switch a {
+    padding: 7px 10px;
+  }
+  .gh {
+    white-space: nowrap;
+  }
+}
 /* on app reviews: under the portfolio but not on it, so a soft fill instead of the full one */
 .switch a.switch-under {
   background: var(--line);

@@ -1,6 +1,7 @@
 ---
 import '../styles/portfolio.css';
 import Base from '../layouts/Base.astro';
+import LatestPost from '../components/LatestPost.astro';
 import LatestReview from '../components/LatestReview.astro';
 import NowBuilding from '../components/NowBuilding.astro';
 import UpdatesSignup from '../components/UpdatesSignup.astro';
@@ -44,6 +45,7 @@ const SHOW_LATEST_REVIEW = false;
         <NowBuilding label="Shipped" items={SHIPPED} />
         <NowBuilding />
         {SHOW_LATEST_REVIEW && <LatestReview />}
+        <LatestPost />
         <div class="intro-row lab-row">
           <dt class="label">Lab</dt>
           <dd>

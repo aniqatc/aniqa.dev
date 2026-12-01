@@ -1,0 +1,236 @@
+---
+// /writing: every post, newest first, then the app reviews as a shelf of icons (each opens its review).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { fmtDay, getReviews, logoFor } from '../../lib/reviews';
+import { getPosts, readingMinutes } from '../../lib/writing';
+
+const posts = await getPosts();
+const reviews = (await getReviews()).reverse(); // newest first
+// the line over a post's title: the day, and the series part if it's in one
+const overline = (post: (typeof posts)[number]) =>
+  [fmtDay(post.data.date), post.data.series && `${post.data.series.name}, part ${post.data.series.part}`]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+<Base
+  mode="portfolio"
+  title="Writing"
+  description="Aniqa writes about building things: what went wrong, what fixed it, and what she learned."
+>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Aniqa’s writing" href="/writing/rss.xml" />
+  <main class="wrap writing">
+    {/* ---------- the top ---------- */}
+    <header class="writing-top">
+      <h1>Writing<span class="dot">.</span></h1>
+      <p class="lede">Notes on building things, and reviews of apps by other solo makers.</p>
+      <p class="writing-rss"><a href="/writing/rss.xml">RSS</a></p>
+    </header>
+
+    {/* ---------- posts ---------- */}
+    <section class="writing-section" aria-labelledby="posts-h">
+      <h2 id="posts-h" class="label">Posts</h2>
+      {
+        posts.length === 0 ? (
+          <p class="writing-empty">The first post is on its way.</p>
+        ) : (
+          <ol class="writing-posts">
+            {posts.map((post) => (
+              <li>
+                <a class="writing-post" href={`/writing/${post.id}`}>
+                  <span class="writing-overline">
+                    {overline(post)}
+                    {post.data.draft && <span class="writing-draft"> · Draft</span>}
+                  </span>
+                  <span class="writing-title">{post.data.title}</span>
+                  <span class="writing-summary">{post.data.summary}</span>
+                  <span class="writing-minutes">{readingMinutes(post)} min read</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </section>
+
+    {/* ---------- app reviews, as their icons ---------- */}
+    {
+      reviews.length > 0 && (
+        <section class="writing-section" aria-labelledby="reviews-h">
+          <div class="writing-section-head">
+            <h2 id="reviews-h" class="label">App reviews</h2>
+            <a class="writing-all" href="/reviews">
+              All reviews →
+            </a>
+          </div>
+          <ul class="writing-shelf">
+            {reviews.map((review) => {
+              const logo = logoFor(review);
+              return (
+                <li>
+                  <a class="writing-app" href={`/reviews/${review.id}`}>
+                    {logo ? (
+                      <Image class="writing-app-icon" src={logo} alt="" widths={[128, 256]} sizes="64px" />
+                    ) : (
+                      <span class="writing-app-icon writing-app-letter" aria-hidden="true">
+                        {review.data.app.slice(0, 1)}
+                      </span>
+                    )}
+                    <span class="writing-app-name">{review.data.app}</span>
+                    <span class="writing-app-verdict">{review.data.verdict}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
+  </main>
+</Base>
+
+<style>
+  /* ---------- the page: a reading column like the home page ---------- */
+  .writing {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    max-width: calc(640px + 48px);
+    padding-block: 44px 72px;
+  }
+  .writing p,
+  .writing h1,
+  .writing h2 {
+    margin: 0;
+  }
+  .writing-top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .writing-top h1 {
+    font: 800 clamp(40px, 7vw, 56px) / 0.95 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .writing-top .dot {
+    color: var(--accent);
+  }
+  .writing-top .lede {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .writing-rss a {
+    font: 400 11px/1 var(--font-mono);
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  .writing-rss a:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+  .writing-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .writing-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .writing-all {
+    font: 400 11px/1 var(--font-mono);
+    color: var(--fg);
+  }
+  .writing-empty {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---------- a post in the list ---------- */
+  .writing-posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .writing-post {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .writing-overline,
+  .writing-minutes {
+    font: 400 11px/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .writing-draft {
+    color: var(--accent);
+  }
+  .writing-title {
+    font: 650 18px/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    transition: color 0.2s;
+  }
+  .writing-post:hover .writing-title {
+    color: var(--accent);
+  }
+  .writing-summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--body);
+  }
+
+  /* ---------- the review shelf: icons in a row, wrapping ---------- */
+  .writing-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 18px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .writing-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .writing-app-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    transition: transform 0.2s;
+  }
+  .writing-app:hover .writing-app-icon {
+    transform: translateY(-3px);
+  }
+  .writing-app-letter {
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font: 700 26px/1 var(--font-display);
+    color: var(--muted);
+  }
+  .writing-app-name {
+    font: 600 13px/1.2 var(--font-display);
+    color: var(--fg);
+  }
+  .writing-app-verdict {
+    font: 500 9px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .writing-title,
+    .writing-app-icon {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+// The small card at the end of a post that names the project it's about (the post's `plug`, a project slug):
+// its icon, name, one line and Get it. Only one, kept short, so the post doesn't read like an ad.
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import GetItButton from './GetItButton.astro';
+import { getItHref } from '../lib/launch';
+
+interface Props {
+  /** a project's slug in src/content/projects */
+  project: string;
+}
+
+const project = await getEntry('projects', Astro.props.project);
+if (!project) throw new Error(`plug: no project called "${Astro.props.project}" in src/content/projects`);
+const { title, blurb, launch, live } = project.data;
+// where Get it goes: the launch's buy link, or the live site; the case study when there's neither
+const href = getItHref(project) ?? (live ? `https://${live}` : `/work/${project.id}`);
+---
+
+<aside class="plug" style={launch ? `--brand:${launch.brand}` : undefined}>
+  {launch && <Image class="plug-icon" src={launch.logo} alt="" widths={[88, 176]} sizes="44px" />}
+  <div class="plug-text">
+    <p class="plug-name">{title}</p>
+    <p class="plug-blurb">
+      {blurb} <a href={`/work/${project.id}`}>How I made it →</a>
+    </p>
+  </div>
+  <GetItButton href={href} label="Get it" />
+</aside>
+
+<style>
+  /* ---------- one row: icon, words, button (stacked on phones) ---------- */
+  .plug {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--brand, var(--accent)) 14%, transparent), transparent 55%),
+      var(--surface);
+  }
+  .plug p {
+    margin: 0;
+  }
+  .plug-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .plug-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .plug-name {
+    font: 700 15px/1.2 var(--font-display);
+    color: var(--fg);
+  }
+  .plug-blurb {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .plug-blurb a {
+    color: var(--body);
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .plug {
+      flex-wrap: wrap;
+    }
+  }
+</style>

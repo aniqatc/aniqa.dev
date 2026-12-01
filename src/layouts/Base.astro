@@ -94,6 +94,8 @@ const themeColor = mode === 'lab' ? '#f1efea' : '#16151b';
         document.head.append(ga);
       }
     </script>
+    <!-- RSS: everything new on the site (src/lib/feed.ts); the sections have their own feeds too -->
+    <link rel="alternate" type="application/rss+xml" title="Aniqa: everything new" href="/rss.xml" />
     <!-- anything else a page adds to the head, e.g. a review's structured data -->
     <slot name="head" />
     <!-- links swap pages in place with a cross-fade, so portfolio ↔ lab fades between night and day -->

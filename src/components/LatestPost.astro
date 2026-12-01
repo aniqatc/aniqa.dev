@@ -1,0 +1,58 @@
+---
+// The Writing row on the home page: the newest post, with its day and series part, and a link to all of them.
+// Nothing shows until there's a post.
+import { fmtDay } from '../lib/reviews';
+import { getLatestPost } from '../lib/writing';
+
+const post = await getLatestPost();
+const details = post && [
+  fmtDay(post.data.date),
+  post.data.series && `${post.data.series.name}, part ${post.data.series.part}`,
+].filter(Boolean).join(' · ');
+---
+
+{
+  post && (
+    <div class="intro-row writing-row">
+      <dt class="label">Writing</dt>
+      <dd>
+        <a class="writing-row-title" href={`/writing/${post.id}`}>
+          {post.data.title} <span aria-hidden="true">→</span>
+        </a>
+        <span class="writing-row-details">
+          {details} · <a href="/writing">All writing →</a>
+        </span>
+      </dd>
+    </div>
+  )
+}
+
+<style>
+  /* ---------- the post's title, then a small line ---------- */
+  .writing-row dd {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+  .writing-row-title {
+    font: 600 15px/1.35 var(--font-display);
+    color: var(--fg);
+    transition: color 0.2s;
+  }
+  .writing-row-title:hover {
+    color: var(--accent);
+  }
+  .writing-row-details {
+    font: 400 11px/1.5 var(--font-mono);
+    color: var(--muted);
+  }
+  .writing-row-details a {
+    color: var(--fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .writing-row-title {
+      transition: none;
+    }
+  }
+</style>
