@@ -75,3 +75,23 @@ export function links(p: Entry) {
     out.push({ label: 'Code ↗', href: `${CONTACT.github}/${p.data.repo}` });
   return out;
 }
+
+// ---------- the facts under a case study's lede (Facts.astro) ----------
+
+/** A fact: text, or a row of links. */
+type Fact = { label: string; value: string | { label: string; href: string }[] };
+
+/** "Site" → "Site ↗", for links that leave the site. */
+const outbound = (link: { label: string; href: string }) => ({ ...link, label: `${link.label} ↗` });
+
+/** Released, Type, Stack and Links (with any extra links), then Featured on when it has been. */
+export function factsFor(project: Project): Fact[] {
+  const { released, type, stack, extraLinks, featuredOn } = project.data;
+  return [
+    { label: 'Released', value: fmtMonth(released) },
+    { label: 'Type', value: type },
+    { label: 'Stack', value: stack },
+    { label: 'Links', value: [...links(project), ...extraLinks.map(outbound)] },
+    ...(featuredOn.length ? [{ label: 'Featured on', value: featuredOn.map(outbound) }] : []),
+  ];
+}

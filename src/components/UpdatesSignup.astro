@@ -1,6 +1,6 @@
 ---
-// An email sign-up: new things on the portfolio intro, new posts and reviews on /writing, and a launch's own list at the
-// end of its case study (with `launch`, through Loops).
+// An email sign-up: new things on the portfolio intro, new posts and reviews on /writing, and a launch's own list on
+// a launch post's card (with `launch`, through Loops).
 // It subscribes the address to Buttondown (the username in contact.ts), tagged so you can tell the lists apart,
 // then says thanks. How it sends is in src/scripts/signup.ts.
 import { SIGNUP_ACTION } from '../lib/contact';
@@ -14,7 +14,7 @@ interface Props {
   tag?: string;
   /** 'stub': an outlined button, for the sign-up joined under a review's Try it card */
   variant?: 'default' | 'stub';
-  /** a launch case study's slug: signs up to that launch's Loops list (src/pages/api/launch-signup.ts), not Buttondown */
+  /** a launch post's slug: signs up to that launch's Loops list (src/pages/api/launch-signup.ts), not Buttondown */
   launch?: string;
 }
 

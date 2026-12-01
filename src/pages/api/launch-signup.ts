@@ -1,16 +1,17 @@
-// A launch's email sign-up (UpdatesSignup with `launch`, at the end of a launch case study): adds the address to
+// A launch's email sign-up (UpdatesSignup with `launch`, on a launch post's card): adds the address to
 // that launch's mailing list in Loops, not the Buttondown list. Runs on the server, where the API key stays secret.
 //
 //   POST /api/launch-signup  { email, launch }  → { ok: true }
 //                                               → { error } with 400 (bad address or launch) or 429 (too many tries)
 //                                               → { unavailable: true } with 503 / 502 (no key, or Loops refused)
 //
-// The list comes from the case study's frontmatter (launch.signup.loopsList), never from the request, so the form
+// The list comes from the post's frontmatter (launch.signup.loopsList), never from the request, so the form
 // can't be used to add people to any other list. Needs LOOPS_API_KEY (Loops → Settings → API) in .env locally and
 // in Vercel's environment.
 import type { APIRoute } from 'astro';
 import { getEntry } from 'astro:content';
 import { env, isEmail, json, signupLimiter, withinLimit } from '../../lib/api';
+import { showDrafts } from '../../lib/writing';
 
 export const prerender = false;
 
@@ -37,9 +38,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!isEmail(address))
     return json({ error: 'That email doesn’t look right' }, 400);
 
-  // ---------- the list: only a published case study's own sign-up ----------
-  const project = launch ? await getEntry('projects', launch) : undefined;
-  const list = project && !project.data.draft ? project.data.launch?.signup?.loopsList : undefined;
+  // ---------- the list: only a launch post's own sign-up (a draft's too, on dev and preview links) ----------
+  const post = launch ? await getEntry('writing', launch) : undefined;
+  const list = post && (!post.data.draft || showDrafts()) ? post.data.launch?.signup?.loopsList : undefined;
   if (!list) return json({ error: 'unknown launch' }, 400);
 
   if (!(await withinLimit(limiter, clientAddress)))

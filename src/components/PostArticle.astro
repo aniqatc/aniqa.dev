@@ -3,11 +3,13 @@
 // or ReviewArticle).
 // The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
 // topics. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
-// the series list, a sign-up for the next post, the project card (plug) and newer / older posts.
+// a launch post's card (Get it, Gift it, its own sign-up), the series list, a sign-up for the next post, the
+// project card (plug) and newer / older posts.
 import { render } from 'astro:content';
 import '../styles/pictures.css';
 import Detail from '../layouts/Detail.astro';
 import ImageLightbox from './ImageLightbox.astro';
+import LaunchCard from './LaunchCard.astro';
 import LoopingClips from './LoopingClips.astro';
 import PostPlug from './PostPlug.astro';
 import PrevNext from './PrevNext.astro';
@@ -23,7 +25,7 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, summary, date, updated, topics, plug, draft } = post.data;
+const { title, summary, date, updated, topics, plug, launch, draft } = post.data;
 const { Content } = await render(post);
 const parts = await seriesFor(post);
 const eyebrow = seriesLabel(post, parts);
@@ -56,8 +58,9 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
 
   <Content />
 
-  {/* ---------- the end: series, sign-up, the project, newer / older ---------- */}
+  {/* ---------- the end: the launch card, series, sign-up, the project, newer / older ---------- */}
   <footer class="post-end">
+    {launch && <LaunchCard post={post} />}
     {parts && <SeriesList post={post} parts={parts} />}
     <section class="post-signup" aria-label={signupTitle}>
       <p class="label">{signupTitle}</p>
@@ -67,7 +70,7 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
       </div>
       <p class="post-rss">or follow by <a href="/rss.xml">RSS</a></p>
     </section>
-    {plug && <PostPlug project={plug} />}
+    {plug && <PostPlug slug={plug} />}
     <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
   </footer>
   <ImageLightbox />

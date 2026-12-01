@@ -15,7 +15,7 @@ on `npm run dev` and on Vercel preview links, never on aniqa.dev.
 
    ```bash
    npm run new -- --kind post --yes --title "…" --summary "…" \
-     [--series "Building Little Doors" --part 2] [--plug little-doors] [--date YYYY-MM-DD]
+     [--series "Building Little Doors" --part 2] [--plug launching-little-doors] [--date YYYY-MM-DD]
    ```
 
    If the post already exists as an announced draft (`announce: true`), open that one instead.
@@ -48,7 +48,10 @@ Tell her, if she asks:
 
 `title`, `summary` (under the title, in the list, link previews and RSS), `date`, optional `updated`, `topics`
 (e.g. "Swift · AppKit"), `series: { name, part }`, `announce` (a draft listed in its series as coming up),
-`plug` (a project slug: a small card for it at the end, one only) and `draft`.
+`plug` (a launch post's or a project's slug: a small card for it at the end, one only), `launch` (makes it a
+launch post: a card with Get it, Gift it and the product's own Loops sign-up; every field is in the template) and
+`draft`. Three kinds of post: a one-off (none of these), a series part (`series`, usually with `plug` to the launch
+post), and a launch post (`launch`).
 
 ## Check
 

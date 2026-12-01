@@ -1,32 +1,68 @@
 ---
-// The small card at the end of a post that names the project it's about (the post's `plug`, a project slug):
-// its icon, name, one line and Get it. Only one, kept short, so the post doesn't read like an ad.
+// The small card at the end of a post that names what it's about (the post's `plug`). Only one, kept short, so
+// the post doesn't read like an ad. `plug` is a slug, looked up in this order:
+//   a launch post (src/content/writing/<slug> with `launch`)  its icon, name, price, a link to the launch post, Get it
+//   a project (src/content/projects/<slug>)                  its name, one line, its case study, Visit
+import type { ImageMetadata } from 'astro';
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import GetItButton from './GetItButton.astro';
-import { getItHref } from '../lib/launch';
 
 interface Props {
-  /** a project's slug in src/content/projects */
-  project: string;
+  /** a launch post's or a project's slug */
+  slug: string;
 }
 
-const project = await getEntry('projects', Astro.props.project);
-if (!project) throw new Error(`plug: no project called "${Astro.props.project}" in src/content/projects`);
-const { title, blurb, launch, live } = project.data;
-// where Get it goes: the launch's buy link, or the live site; the case study when there's neither
-const href = getItHref(project) ?? (live ? `https://${live}` : `/work/${project.id}`);
+const { slug } = Astro.props;
+
+// ---------- what the card shows, from a launch post or a project ----------
+type Plug = {
+  name: string;
+  line: string;
+  more: { href: string; label: string };
+  button?: { href: string; label: string };
+  logo?: ImageMetadata;
+  brand?: string;
+};
+
+async function plugFor(slug: string): Promise<Plug> {
+  const post = await getEntry('writing', slug);
+  if (post?.data.launch) {
+    const { name, logo, brand, price, priceNote, getUrl, getLabel } = post.data.launch;
+    return {
+      name,
+      line: [price, priceNote].filter(Boolean).join(' · ') || post.data.summary,
+      more: { href: `/writing/${post.id}`, label: 'The launch post →' },
+      button: { href: getUrl, label: getLabel },
+      logo,
+      brand,
+    };
+  }
+  const project = await getEntry('projects', slug);
+  if (project) {
+    const { title, blurb, live } = project.data;
+    return {
+      name: title,
+      line: blurb,
+      more: { href: `/work/${project.id}`, label: 'How I made it →' },
+      button: live ? { href: `https://${live}`, label: 'Visit' } : undefined,
+    };
+  }
+  throw new Error(`plug: "${slug}" is neither a launch post in src/content/writing nor a project`);
+}
+
+const { name, line, more, button, logo, brand } = await plugFor(slug);
 ---
 
-<aside class="plug" style={launch ? `--brand:${launch.brand}` : undefined}>
-  {launch && <Image class="plug-icon" src={launch.logo} alt="" widths={[88, 176]} sizes="44px" />}
+<aside class="plug" style={brand ? `--brand:${brand}` : undefined}>
+  {logo && <Image class="plug-icon" src={logo} alt="" widths={[88, 176]} sizes="44px" />}
   <div class="plug-text">
-    <p class="plug-name">{title}</p>
+    <p class="plug-name">{name}</p>
     <p class="plug-blurb">
-      {blurb} <a href={`/work/${project.id}`}>How I made it →</a>
+      {line} <a href={more.href}>{more.label}</a>
     </p>
   </div>
-  <GetItButton href={href} label="Get it" />
+  {button && <GetItButton href={button.href} label={button.label} />}
 </aside>
 
 <style>
