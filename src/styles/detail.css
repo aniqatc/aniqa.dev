@@ -8,19 +8,6 @@
   flex-direction: column;
   gap: 42px;
 }
-.d-cs {
-  max-width: 800px;
-}
-.d-nb {
-  max-width: 800px;
-}
-.d-xp {
-  max-width: 800px;
-}
-/* a post on /writing: a narrower column for reading */
-.d-wr {
-  max-width: 720px;
-}
 .d-top {
   display: flex;
   justify-content: space-between;

@@ -17,6 +17,8 @@
   --font-body: 'Geist Variable', 'Helvetica Neue', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --hdr: 52px;
+  /* one column for every page: the header, the content and the footer share its edges */
+  --column: 720px;
 }
 
 /* night: the portfolio, and an experiment stage switched to Night on the lab (themes: true) */
