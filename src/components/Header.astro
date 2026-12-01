@@ -8,9 +8,8 @@ interface Props {
 
 const { mode } = Astro.props;
 const onLab = mode === 'lab';
-// app reviews sit under the home page without being part of it, so Now is dimmed there, not filled
-const onReviews = Astro.url.pathname.startsWith('/reviews');
-const onWriting = Astro.url.pathname.startsWith('/writing');
+// app reviews are part of Writing, so the Writing tab is on for /writing and /reviews alike
+const onWriting = ['/writing', '/reviews'].some((section) => Astro.url.pathname.startsWith(section));
 ---
 
 <header class="hdr">
@@ -22,8 +21,7 @@ const onWriting = Astro.url.pathname.startsWith('/writing');
       <span class="switch">
         <a
           href="/"
-          class:list={{ 'switch-under': onReviews }}
-          aria-current={onLab || onReviews || onWriting ? undefined : 'page'}
+          aria-current={onLab || onWriting ? undefined : 'page'}
         >
           Now
         </a>

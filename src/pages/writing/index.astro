@@ -108,15 +108,13 @@ const overline = (post: (typeof posts)[number]) =>
     flex-direction: column;
     gap: 12px;
   }
+  /* the same heading and lede sizes as Reviews and the Lab */
   .writing-top h1 {
-    font: 800 clamp(40px, 7vw, 56px) / 0.95 var(--font-display);
-    letter-spacing: -0.035em;
-  }
-  .writing-top .dot {
-    color: var(--accent);
+    font-size: clamp(44px, 6vw, 72px);
   }
   .writing-top .lede {
-    font-size: 15px;
+    max-width: 44ch;
+    font-size: 17px;
     color: var(--muted);
   }
   .writing-rss a {

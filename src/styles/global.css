@@ -340,14 +340,6 @@ h1 .dot.peek {
     white-space: nowrap;
   }
 }
-/* on app reviews: under the portfolio but not on it, so a soft fill instead of the full one */
-.switch a.switch-under {
-  background: var(--line);
-  color: var(--fg);
-  transition:
-    background-color 0.6s,
-    color 0.6s;
-}
 .switch a[aria-current='page'] {
   background: var(--fg);
   color: var(--bg);
@@ -548,35 +540,12 @@ footer .wrap {
 footer a:hover {
   color: var(--accent);
 }
-/* © and the Reviews link, side by side (on phones, the © moves under the buttons: see the end of this file) */
+/* © on the left (on phones, it moves under the buttons: see the end of this file) */
 .footer-start {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 18px;
-}
-/* Reviews: a pill with the accent dot, the same height as the contact buttons, so it stands out from the © */
-.footer-reviews {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--fg);
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-}
-.footer-reviews:hover {
-  border-color: var(--accent);
-}
-.footer-reviews i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
 }
 
 @media (max-width: 860px) {
