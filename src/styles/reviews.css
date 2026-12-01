@@ -122,39 +122,6 @@
   color: var(--muted);
 }
 
-/* Updates and Get reviewed: label on the left, like the portfolio intro */
-.reviews-rows {
-  margin: 0;
-  max-width: 560px;
-  border-bottom: 1px solid var(--line);
-}
-.reviews-row {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-.reviews-row dd {
-  margin: 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.reviews-row p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--body);
-}
-@media (max-width: 650px) {
-  .reviews-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-}
-
 /* ---------- A review: the case study shell. Sections keep its two columns, heading on the left, and stack
    at the same width it does (640px, in detail.css); it fills the site's column like every page ---------- */
 .facts.review-facts {
