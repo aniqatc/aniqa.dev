@@ -9,8 +9,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  /** "portfolio" is the dark night mode, "lab" the light day mode */
-  mode: 'portfolio' | 'lab';
+  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the sea glass dusk of /writing */
+  mode: 'portfolio' | 'lab' | 'writing';
   /** page name; omit on the home pages */
   title?: string;
   description?: string;
@@ -33,13 +33,14 @@ const {
 const fullTitle = title ? `${title} — aniqa.dev` : 'aniqa.dev';
 // link previews: each page's own address, and its card from `npm run og` (an entry's own, or the portfolio / lab one)
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(ogImage ?? `/og-${mode}.png`, Astro.site);
+// writing has no card of its own yet, so it uses the portfolio's
+const image = new URL(ogImage ?? `/og-${mode === 'lab' ? 'lab' : 'portfolio'}.png`, Astro.site);
 const imageAlt = ogImage
   ? `${title}, on aniqa.dev`
   : mode === 'lab'
     ? 'Lab. A digital sketchbook, on aniqa.dev'
     : 'Aniqa. I build small things for the web.';
-const themeColor = mode === 'lab' ? '#f1efea' : '#16151b';
+const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1a1e1f' }[mode];
 ---
 
 <!doctype html>
