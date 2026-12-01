@@ -65,7 +65,7 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
       <div class="post-signup-form">
         <UpdatesSignup tag="writing" placeholder="Your email" thanks="Thanks! You’ll get the next one by email" />
       </div>
-      <p class="post-rss">or follow by <a href="/writing/rss.xml">RSS</a></p>
+      <p class="post-rss">or follow by <a href="/rss.xml">RSS</a></p>
     </section>
     {plug && <PostPlug project={plug} />}
     <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />

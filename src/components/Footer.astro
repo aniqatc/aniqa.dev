@@ -1,11 +1,16 @@
 ---
+// Every page's footer: ©, the RSS feed for the whole site (new posts, reviews and lab entries: src/lib/feed.ts),
+// and the contact links.
 import Contact from './Contact.astro';
 ---
 
 <footer>
   <div class="wrap">
     <span class="footer-start">
-      <span class="footer-copyright">© {new Date().getFullYear()} Aniqa</span>
+      <span class="footer-copyright">
+        © {new Date().getFullYear()} Aniqa ·
+        <a class="footer-rss" href="/rss.xml" title="New posts, reviews and lab entries">RSS</a>
+      </span>
     </span>
     <Contact variant="foot" />
   </div>
