@@ -2,8 +2,8 @@
 // /writing: everything Aniqa writes. Posts first, newest at the top, then the app reviews as a wall of app icons
 // (the old /reviews page, which now forwards here). A star on an icon marks an app she's still using.
 // Two cards under the lede (Posts, App reviews) filter the page: tapping one shows only that kind, tapping it again
-// shows both. Under them, a row of tag chips narrows both lists to one tag (src/lib/tags.ts). #posts and #reviews
-// open on that kind, and ?tag=swift on that tag.
+// shows both. Under them, a row of tag chips narrows the posts to one tag (src/lib/tags.ts); it hides on the reviews
+// side. #posts and #reviews open on that kind, and ?tag=swift on that tag.
 import '../../styles/reviews.css';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -24,8 +24,8 @@ const overline = (post: Post) =>
   [fmtDay(post.data.date), post.data.series && `${post.data.series.name}, part ${post.data.series.part}`]
     .filter(Boolean)
     .join(' · ');
-// the chips: every tag on posts and reviews, most used first
-const tags = tagCounts(posts, reviews);
+// the chips: every tag on the posts, most used first
+const tags = tagCounts(posts);
 // the reviews card's preview: the newest few app icons, then how many more
 const PREVIEW_ICONS = 4;
 const previewReviews = reviews.slice(0, PREVIEW_ICONS);
@@ -73,7 +73,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
       {/* ---------- the tags: shown by the script, since they only work with it ---------- */}
       {
         tags.length > 0 && (
-          <div class="writing-tags" aria-label="Filter by tag" hidden data-writing-tags>
+          <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
             {tags.map((tag) => (
               <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
                 {tag.label}
@@ -82,7 +82,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
           </div>
         )
       }
-      <p class="writing-empty" hidden data-writing-none>Nothing with that tag yet.</p>
+      <p class="writing-empty" hidden data-writing-none>No posts with that tag yet.</p>
     </header>
 
     {/* ---------- posts ---------- */}
@@ -168,10 +168,53 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
 <script>
   // ---------- the filter: a kind (both, posts or reviews) and an optional tag, kept in the address ----------
   // The kind lives in the hash (#posts, #reviews), the tag in ?tag=. Tapping the current card or chip again clears it.
+  // Tags belong to posts: picking one shows the posts, and the chips hide on the reviews side.
+  // Changes fade: what's going fades out, then what's coming fades and rises in, a little after one another.
   import { onPage } from '../../scripts/page';
 
   type Kind = 'all' | 'posts' | 'reviews';
   const KINDS: Kind[] = ['all', 'posts', 'reviews'];
+
+  // ---------- the fades ----------
+  const FADE_OUT_MS = 140;
+  const FADE_IN_MS = 260;
+  const STAGGER_MS = 30; // the gap between items fading in
+  const MAX_STAGGERED = 8; // after this many, the rest come in together
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** Fades elements out, then hides them. */
+  async function fadeOut(elements: HTMLElement[]) {
+    if (!elements.length) return;
+    if (!reducedMotion()) {
+      await Promise.all(
+        elements.map(
+          (element) =>
+            element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'ease-in' }).finished,
+        ),
+      ).catch(() => {}); // an animation cancelled by the next tap is fine
+    }
+    elements.forEach((element) => (element.hidden = true));
+  }
+
+  /** Shows elements, fading and rising them in one after another. */
+  function fadeIn(elements: HTMLElement[]) {
+    elements.forEach((element) => (element.hidden = false));
+    if (reducedMotion()) return;
+    elements.forEach((element, index) =>
+      element.animate(
+        [
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        {
+          duration: FADE_IN_MS,
+          delay: Math.min(index, MAX_STAGGERED) * STAGGER_MS,
+          easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+          fill: 'backwards',
+        },
+      ),
+    );
+  }
 
   onPage(() => {
     const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter]')];
@@ -179,8 +222,8 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     const groups = [...document.querySelectorAll<HTMLElement>('[data-writing-kind]')];
     const chipRow = document.querySelector<HTMLElement>('[data-writing-tags]');
     const noneNote = document.querySelector<HTMLElement>('[data-writing-none]');
+    const postItems = [...document.querySelectorAll<HTMLElement>('#posts [data-tags]')];
     if (!cards.length) return;
-    if (chipRow) chipRow.hidden = false;
 
     // ---------- reading and writing the address ----------
     const kindNow = (): Kind => {
@@ -193,30 +236,63 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
       history.replaceState(history.state, '', `${location.pathname}${query}${kind === 'all' ? '' : `#${kind}`}`);
     };
 
-    /** Shows the groups and items that match, and marks the current card and chip. */
-    const show = (kind: Kind, tag: string) => {
-      let anyShown = false;
-      for (const group of groups) {
-        const items = [...group.querySelectorAll<HTMLElement>('[data-tags]')];
-        let matches = 0;
-        for (const item of items) {
-          const match = !tag || (item.dataset.tags ?? '').split(' ').includes(tag);
-          item.hidden = !match;
-          // the first one showing sits under the heading's line, so it drops its own (see the CSS)
-          item.toggleAttribute('data-first-shown', match && matches === 0);
-          if (match) matches += 1;
-        }
-        // a group with no matching items hides too, unless it's empty to begin with (its own note says so)
-        const hide = (kind !== 'all' && group.dataset.writingKind !== kind) || (tag !== '' && matches === 0);
-        group.hidden = hide;
-        if (!hide) anyShown = true;
-      }
-      if (noneNote) noneNote.hidden = anyShown;
+    // ---------- working out what shows ----------
+    const postMatches = (item: HTMLElement, tag: string) => !tag || (item.dataset.tags ?? '').split(' ').includes(tag);
+
+    /** What should be on screen for a kind and tag. */
+    function wanted(kind: Kind, tag: string) {
+      const visiblePosts = postItems.filter((item) => postMatches(item, tag));
+      const visibleGroups = groups.filter((group) => {
+        if (kind !== 'all' && group.dataset.writingKind !== kind) return false;
+        if (group.dataset.writingKind === 'posts') return !tag || visiblePosts.length > 0;
+        return !tag; // a tag is about posts, so the reviews step aside
+      });
+      return {
+        posts: visiblePosts,
+        groups: visibleGroups,
+        chips: kind !== 'reviews',
+        none: tag !== '' && visiblePosts.length === 0,
+      };
+    }
+
+    /** Marks the current card and chip, and the first post showing (it drops its top line, see the CSS). */
+    function mark(kind: Kind, tag: string, visiblePosts: HTMLElement[]) {
       cards.forEach((card) =>
         card.dataset.writingFilter === kind ? card.setAttribute('aria-current', 'true') : card.removeAttribute('aria-current'),
       );
       chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.writingTag === tag)));
-    };
+      postItems.forEach((item) => item.toggleAttribute('data-first-shown', item === visiblePosts[0]));
+    }
+
+    // each change gets a number, so a fade that finishes after a newer tap doesn't undo it
+    let latestChange = 0;
+
+    /** Moves the page to a kind and tag: instantly on load, with fades after a tap. */
+    async function show(kind: Kind, tag: string, animate: boolean) {
+      const change = ++latestChange;
+      const next = wanted(kind, tag);
+      mark(kind, tag, next.posts);
+
+      // pairs of [element, should it show]
+      const targets: [HTMLElement, boolean][] = [
+        ...groups.map((group): [HTMLElement, boolean] => [group, next.groups.includes(group)]),
+        ...postItems.map((item): [HTMLElement, boolean] => [item, next.posts.includes(item)]),
+        ...(chipRow ? [[chipRow, next.chips] as [HTMLElement, boolean]] : []),
+        ...(noneNote ? [[noneNote, next.none] as [HTMLElement, boolean]] : []),
+      ];
+
+      if (!animate) {
+        targets.forEach(([element, visible]) => (element.hidden = !visible));
+        return;
+      }
+      const leaving = targets.filter(([element, visible]) => !visible && !element.hidden).map(([element]) => element);
+      await fadeOut(leaving);
+      if (change !== latestChange) return;
+      // things that stay hidden inside a showing group (posts without the tag) switch off quietly
+      targets.forEach(([element, visible]) => !visible && (element.hidden = true));
+      // what comes in: groups that were hidden, and posts that were hidden (inside a group, they rise in after it)
+      fadeIn(targets.filter(([element, visible]) => visible && element.hidden).map(([element]) => element));
+    }
 
     // ---------- taps: listened for on each card and chip, not the document, so they run before Astro's router
     // (its own document listener treats #posts as a jump and scrolls, which is what the cards replace) ----------
@@ -231,17 +307,19 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
       if (card) {
         const picked = card.dataset.writingFilter as Kind;
         kind = picked === kind ? 'all' : picked;
+        if (kind === 'reviews') tag = ''; // tags are for posts
       }
       if (chip) {
         const picked = chip.dataset.writingTag ?? '';
         tag = picked === tag ? '' : picked;
+        if (tag) kind = 'posts'; // a tag shows posts
       }
       save(kind, tag);
-      show(kind, tag);
+      void show(kind, tag, true);
     };
-    const onHashChange = () => show(kindNow(), tagNow());
+    const onHashChange = () => void show(kindNow(), tagNow(), true);
 
-    show(kindNow(), tagNow());
+    void show(kindNow(), tagNow(), false);
     const tappable: HTMLElement[] = [...cards, ...chips];
     tappable.forEach((element) => element.addEventListener('click', onClick));
     window.addEventListener('hashchange', onHashChange);
