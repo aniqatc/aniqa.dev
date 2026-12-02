@@ -68,7 +68,6 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
       <div class="post-signup-form">
         <UpdatesSignup tag="writing" placeholder="Your email" thanks="Thanks! You’ll get the next one by email" />
       </div>
-      <p class="post-rss">or follow by <a href="/rss.xml">RSS</a></p>
     </section>
     {plug && <PostPlug slug={plug} />}
     <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
@@ -114,13 +113,5 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
   .post-signup-form {
     max-width: 440px;
     margin-top: 4px;
-  }
-  .post-rss {
-    font: 400 11px/1.4 var(--font-mono);
-    color: var(--muted);
-  }
-  .post-rss a {
-    color: var(--fg);
-    border-bottom: 1px solid var(--accent);
   }
 </style>
