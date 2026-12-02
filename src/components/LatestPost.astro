@@ -1,19 +1,9 @@
 ---
-// The Writing row on the home page: the newest post's title, its one-line summary, then its day, reading time and
-// series part (the header's Writing tab has the rest). Nothing shows until there's a post.
-import { fmtDay } from '../lib/reviews';
-import { getLatestPost, readingMinutes } from '../lib/writing';
+// The Writing row on the home page: the newest post's title with a quiet "Latest" pill, then its one-line summary.
+// The header's Writing tab has the rest. Nothing shows until there's a post.
+import { getLatestPost } from '../lib/writing';
 
 const post = await getLatestPost();
-const details =
-  post &&
-  [
-    fmtDay(post.data.date),
-    `${readingMinutes(post)} min read`,
-    post.data.series && `${post.data.series.name}, part ${post.data.series.part}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
 ---
 
 {
@@ -21,25 +11,31 @@ const details =
     <div class="intro-row writing-row">
       <dt class="label">Writing</dt>
       <dd>
-        <a class="writing-row-title" href={`/writing/${post.id}`}>
-          {post.data.title} <span aria-hidden="true">→</span>
-        </a>
+        <div class="writing-row-title-row">
+          <a class="writing-row-title" href={`/writing/${post.id}`}>
+            {post.data.title}
+          </a>
+          <span class="writing-row-pill">Latest</span>
+        </div>
         <span class="writing-row-summary">{post.data.summary}</span>
-        <span class="writing-row-details">
-          {details}
-        </span>
       </dd>
     </div>
   )
 }
 
 <style>
-  /* ---------- the post's title, its summary, then a small line ---------- */
+  /* ---------- the post's title and pill on one line, then its summary ---------- */
   .writing-row dd {
     display: flex;
     flex-direction: column;
     gap: 4px;
     margin: 0;
+  }
+  .writing-row-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
   }
   .writing-row-title {
     font: 600 15px/1.35 var(--font-display);
@@ -49,6 +45,22 @@ const details =
   .writing-row-title:hover {
     color: var(--accent);
   }
+
+  /* the pill: the same shape as Shipped's status pill, but in the quiet line colours so it doesn't compete */
+  .writing-row-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 500 9px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
   /* the summary: clipped to two lines so a long one doesn't push the rest of the intro down */
   .writing-row-summary {
     display: -webkit-box;
@@ -60,11 +72,6 @@ const details =
     font-size: 13px;
     line-height: 1.5;
     color: var(--body);
-  }
-  .writing-row-details {
-    margin-top: 2px;
-    font: 400 11px/1.5 var(--font-mono);
-    color: var(--muted);
   }
   @media (prefers-reduced-motion: reduce) {
     .writing-row-title {
