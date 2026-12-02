@@ -4,7 +4,6 @@
 // badge on the other bottom corner. The legend in the App reviews heading on /writing explains them.
 import { Image } from 'astro:assets';
 import { logoFor, reviewHref, reviewNumber, stillUsingLabel, updatedLately, type Review } from '../lib/reviews';
-import { reviewTags, tagAttribute } from '../lib/tags';
 
 interface Props {
   review: Review;
@@ -17,11 +16,9 @@ const logo = logoFor(review);
 const updated = updatedLately(review);
 // "Still using it", or "Still playing it" for a game
 const stillLabel = stillUsingLabel(review);
-// the tags the /writing filter matches against (src/lib/tags.ts)
-const tags = tagAttribute(reviewTags(review));
 ---
 
-<li data-tags={tags}>
+<li>
   <a class="review-tile" href={reviewHref(review)}>
     <span class="review-logo" style={`--brand: ${brand}`}>
       {logo ? (
