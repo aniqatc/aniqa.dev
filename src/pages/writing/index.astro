@@ -76,7 +76,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
           <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
             {tags.map((tag) => (
               <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
-                {tag.label}
+                #{tag.slug}
               </button>
             ))}
           </div>
@@ -397,37 +397,37 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
-  /* ---------- the tag chips: a wrapping row of small pills; the pressed one gets the accent ---------- */
+  /* ---------- the tags: quiet mono hashtags in a wrapping row; the picked one goes bright with an accent underline ---------- */
   .writing-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
+    gap: 4px 14px;
+    margin-top: 2px;
   }
   .writing-tags[hidden] {
     display: none;
   }
   .writing-tag {
-    padding: 4px 11px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: transparent;
-    font: 400 12px/1.4 var(--font-body);
-    color: var(--body);
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     cursor: pointer;
     transition:
       color 0.2s,
-      border-color 0.2s,
-      background 0.2s;
+      text-decoration-color 0.2s;
   }
   .writing-tag:hover {
-    color: var(--fg);
-    border-color: var(--muted);
+    color: var(--body);
   }
   .writing-tag[aria-pressed='true'] {
-    color: var(--bg);
-    background: var(--accent);
-    border-color: var(--accent);
+    color: var(--fg);
+    text-decoration-color: var(--accent);
   }
   @media (prefers-reduced-motion: reduce) {
     .writing-tag {
