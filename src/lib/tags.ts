@@ -4,7 +4,7 @@ import type { Post } from './writing';
 
 /** A tag as shown ("AppKit") and as matched ("appkit"). */
 export type Tag = { label: string; slug: string };
-/** A tag with how many posts and reviews have it, for the chip row. */
+/** A tag with how many posts have it, for the chip row. */
 export type TagCount = Tag & { count: number };
 
 /** "Mac apps" → "mac-apps": what the filter and the address (?tag=) use. */
