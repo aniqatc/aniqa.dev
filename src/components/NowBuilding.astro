@@ -22,8 +22,7 @@ const { label = 'Building', items = BUILDING } = Astro.props;
             <div>
               <div class="building-title-row">
                 <b>
-                  {/* with a write-up, the title stays plain: its links sit on the line below */}
-                  <NowTitle title={title} href={story ? undefined : href} />
+                  <NowTitle title={title} href={href} />
                 </b>
                 {status && (
                   <span class="building-status">
@@ -32,23 +31,11 @@ const { label = 'Building', items = BUILDING } = Astro.props;
                   </span>
                 )}
               </div>
-              {/* ---------- with a write-up: one line of links (the write-up, then the site) in place of the blurb ---------- */}
-              {story ? (
-                <span class="building-links">
-                  <a class="building-story" href={story}>
-                    How I made it <span aria-hidden="true">→</span>
-                  </a>
-                  {href && (
-                    <>
-                      <span class="building-links-sep" aria-hidden="true">·</span>
-                      <a class="building-story" href={href} target="_blank" rel="noopener">
-                        {new URL(href).host} <span aria-hidden="true">↗</span>
-                      </a>
-                    </>
-                  )}
-                </span>
-              ) : (
-                <span>{blurb}</span>
+              <span>{blurb}</span>
+              {story && (
+                <a class="building-story" href={story}>
+                  Read about it <span aria-hidden="true">→</span>
+                </a>
               )}
             </div>
           </li>
@@ -131,20 +118,10 @@ const { label = 'Building', items = BUILDING } = Astro.props;
     color: var(--muted);
     max-width: 44ch;
   }
-  /* ---------- Write-up and site links: one small mono line under the title, in the text colour ---------- */
-  .building-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-    margin-top: 4px;
-  }
-  .building-links-sep {
-    color: var(--muted);
-    font-size: 11px;
-  }
+  /* ---------- Write-up link: its own small mono line under the blurb, in the text colour ---------- */
   .building-story {
     display: inline-block;
+    margin-top: 6px;
     font: 400 11px/1.4 var(--font-mono);
     color: var(--fg);
     white-space: nowrap;
