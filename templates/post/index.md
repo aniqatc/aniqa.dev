@@ -2,7 +2,7 @@
 title: The post's title
 summary: One or two sentences on what it's about. It shows under the title, in the list and in link previews.
 date: 2026-12-01 # the day it goes up
-# topics: 'Swift · AppKit' # a short line under the title
+# tags: [Swift, AppKit] # under the title, and the chips that filter /writing
 #
 # ---------- What kind of post: leave all of these out for a one-off post ----------
 # series: { name: 'Building Little Doors', part: 1 } # posts with the same name are listed together, in part order

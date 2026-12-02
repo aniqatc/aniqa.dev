@@ -2,7 +2,7 @@
 title: Keeping decorations on windows while macOS switches desktops
 summary: macOS slides your windows and then raises the front one before your code runs.
 date: 2026-12-01
-topics: 'Swift · AppKit' # a short line under the title
+tags: [Swift, AppKit] # under the title, and the chips that filter /writing
 series: { name: Building Little Doors, part: 1 }
 # announce: true # a draft that's listed in its series as coming up, with its date
 plug: launching-little-doors

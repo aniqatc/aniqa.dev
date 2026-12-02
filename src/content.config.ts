@@ -104,6 +104,8 @@ const reviews = defineCollection({
       type: z.string(), // a label: Web app, iOS app, Chrome extension…
       triedOn: z.string(), // where you tried it: "MacBook, Chrome", "iPhone 15"; for a game, where you played it: "PC, Steam Deck"
       live: z.string(), // a web app's address without https:// (tallyho.app), or a full App Store / Google Play link
+      // more tags for the /writing filter; the device (Web, iPhone, iPad, Mac) and Games are added on their own
+      tags: z.array(z.string()).default([]),
       device: z.enum(['browser', 'phone', 'tablet', 'desktop', 'screen']).default('browser'), // the frame around the screenshot; screen is a plain 16:9 picture, for a PC or console game
       // with device: desktop, the Mac screen drawn around the app (src/components/MacScreen.astro): "window" for an
       // app's window on the desktop, "menubar" for a popover under its menu bar icon, "notch" for a panel that grows
@@ -154,7 +156,7 @@ const writing = defineCollection({
     summary: z.string(), // one or two sentences: under the title, in the list, in link previews and the RSS feed
     date: day, // the day it goes up, YYYY-MM-DD; posts are listed newest first
     updated: day.optional(), // the day it was last changed, if it was
-    topics: z.string().optional(), // a short line under the title, e.g. "Swift · AppKit"
+    tags: z.array(z.string()).default([]), // e.g. [Swift, AppKit]: under the title, and the chips that filter /writing
     // part of a series: posts with the same name are listed together, in part order, at the end of each
     series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
     // a draft that's listed in its series as coming up (its title and date, no link) before it goes up

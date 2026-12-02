@@ -2,7 +2,7 @@
 title: 'Launching Little Doors: an advent calendar for the Mac'
 summary: "Little Doors: Christmas is a digital advent calendar for the Mac. It lives in the menu bar with 25 doors to open, and every door adds a new decoration to your desktop, your windows, your Dock or the menu bar itself."
 date: 2026-12-01
-topics: 'Mac app · Launch'
+tags: [Mac, Launch]
 # ---------- the card at the end: Get it, Gift it, and the next edition's email list ----------
 launch:
   name: 'Little Doors: Christmas'
