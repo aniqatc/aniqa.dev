@@ -46,7 +46,7 @@ Tell her, if she asks:
 
 ## Fields
 
-`title`, `summary` (under the title, in the list, link previews and RSS), `date`, optional `updated`, `topics`
+`title`, `summary` (under the title, in the list, link previews and RSS), `date`, optional `updated`, `tags` (a list like `[Swift, AppKit]`, reusing existing tags where they fit)
 (e.g. "Swift · AppKit"), `series: { name, part }`, `announce` (a draft listed in its series as coming up),
 `plug` (a launch post's or a project's slug: a small card for it at the end, one only), `launch` (makes it a
 launch post: a card with Get it, Gift it and the product's own Loops sign-up; every field is in the template) and

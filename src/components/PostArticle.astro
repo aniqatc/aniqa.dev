@@ -2,7 +2,7 @@
 // One post at /writing/<slug>, from src/content/writing/<slug>/index.md (src/pages/writing/[slug].astro picks this
 // or ReviewArticle).
 // The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
-// topics. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
+// tags. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
 // a launch post's card (Get it, Gift it, its own sign-up), the series list, a sign-up for the next post, the
 // project card (plug) and newer / older posts.
 import { render } from 'astro:content';
@@ -25,7 +25,7 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, summary, date, updated, topics, plug, launch, draft } = post.data;
+const { title, summary, date, updated, tags, plug, launch, draft } = post.data;
 const { Content } = await render(post);
 const parts = await seriesFor(post);
 const eyebrow = seriesLabel(post, parts);
@@ -36,7 +36,7 @@ const signupTitle = nextPart ? `Get part ${nextPart.part} in your inbox` : 'Get 
 const signupText = nextPart
   ? 'One email when each part goes up, then only when I write something new.'
   : 'One email when I write something new. No more than that.';
-const meta = [fmtDay(date), `${readingMinutes(post)} min read`, topics].filter(Boolean).join(' · ');
+const meta = [fmtDay(date), `${readingMinutes(post)} min read`, ...tags].filter(Boolean).join(' · ');
 const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: entry.data.title };
 ---
 

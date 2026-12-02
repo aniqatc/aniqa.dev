@@ -2,7 +2,8 @@
 // /writing: everything Aniqa writes. Posts first, newest at the top, then the app reviews as a wall of app icons
 // (the old /reviews page, which now forwards here). A star on an icon marks an app she's still using.
 // Two cards under the lede (Posts, App reviews) filter the page: tapping one shows only that kind, tapping it again
-// shows both. #posts and #reviews open on that kind.
+// shows both. Under them, a row of tag chips narrows both lists to one tag (src/lib/tags.ts). #posts and #reviews
+// open on that kind, and ?tag=swift on that tag.
 import '../../styles/reviews.css';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -10,6 +11,7 @@ import ReviewTile from '../../components/ReviewTile.astro';
 import UpdatesSignup from '../../components/UpdatesSignup.astro';
 import { fmtDay, getReviews, logoFor, updatedLately } from '../../lib/reviews';
 import { getPosts, readingMinutes, type Post } from '../../lib/writing';
+import { postTags, tagAttribute, tagCounts } from '../../lib/tags';
 
 const posts = await getPosts();
 const reviews = (await getReviews()).reverse(); // newest first; the newest gets a dot on its icon
@@ -22,6 +24,8 @@ const overline = (post: Post) =>
   [fmtDay(post.data.date), post.data.series && `${post.data.series.name}, part ${post.data.series.part}`]
     .filter(Boolean)
     .join(' · ');
+// the chips: every tag on posts and reviews, most used first
+const tags = tagCounts(posts, reviews);
 // the reviews card's preview: the newest few app icons, then how many more
 const PREVIEW_ICONS = 4;
 const previewReviews = reviews.slice(0, PREVIEW_ICONS);
@@ -65,6 +69,20 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
           )
         }
       </nav>
+
+      {/* ---------- the tags: shown by the script, since they only work with it ---------- */}
+      {
+        tags.length > 0 && (
+          <div class="writing-tags" aria-label="Filter by tag" hidden data-writing-tags>
+            {tags.map((tag) => (
+              <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
+                {tag.label}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <p class="writing-empty" hidden data-writing-none>Nothing with that tag yet.</p>
     </header>
 
     {/* ---------- posts ---------- */}
@@ -78,7 +96,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
         ) : (
           <ol class="writing-posts">
             {posts.map((post) => (
-              <li>
+              <li data-tags={tagAttribute(postTags(post))}>
                 <a class="writing-post" href={`/writing/${post.id}`}>
                   <span class="writing-overline">
                     {overline(post)}
@@ -148,42 +166,81 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
 </Base>
 
 <script>
-  // ---------- the filter: show both, only posts or only reviews; the hash keeps the choice in the address ----------
+  // ---------- the filter: a kind (both, posts or reviews) and an optional tag, kept in the address ----------
+  // The kind lives in the hash (#posts, #reviews), the tag in ?tag=. Tapping the current card or chip again clears it.
   import { onPage } from '../../scripts/page';
 
   type Kind = 'all' | 'posts' | 'reviews';
   const KINDS: Kind[] = ['all', 'posts', 'reviews'];
 
   onPage(() => {
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter]')];
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter]')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-writing-tag]')];
     const groups = [...document.querySelectorAll<HTMLElement>('[data-writing-kind]')];
-    if (!links.length) return;
+    const chipRow = document.querySelector<HTMLElement>('[data-writing-tags]');
+    const noneNote = document.querySelector<HTMLElement>('[data-writing-none]');
+    if (!cards.length) return;
+    if (chipRow) chipRow.hidden = false;
 
-    /** Show one kind (or both), and mark its link as the current one. */
-    const show = (kind: Kind) => {
-      groups.forEach((group) => (group.hidden = kind !== 'all' && group.dataset.writingKind !== kind));
-      links.forEach((link) =>
-        link.dataset.writingFilter === kind ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'),
-      );
-    };
-    const kindFromHash = (): Kind => {
+    // ---------- reading and writing the address ----------
+    const kindNow = (): Kind => {
       const hash = location.hash.slice(1) as Kind;
       return KINDS.includes(hash) ? hash : 'all';
     };
-
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>('[data-writing-filter]');
-      if (!link) return;
-      event.preventDefault();
-      // tapping the card that's already showing goes back to everything
-      const picked = link.dataset.writingFilter as Kind;
-      const kind: Kind = picked === kindFromHash() ? 'all' : picked;
-      history.replaceState(history.state, '', kind === 'all' ? location.pathname : `#${kind}`);
-      show(kind);
+    const tagNow = () => new URLSearchParams(location.search).get('tag') ?? '';
+    const save = (kind: Kind, tag: string) => {
+      const query = tag ? `?tag=${encodeURIComponent(tag)}` : '';
+      history.replaceState(history.state, '', `${location.pathname}${query}${kind === 'all' ? '' : `#${kind}`}`);
     };
-    const onHashChange = () => show(kindFromHash());
 
-    show(kindFromHash());
+    /** Shows the groups and items that match, and marks the current card and chip. */
+    const show = (kind: Kind, tag: string) => {
+      let anyShown = false;
+      for (const group of groups) {
+        const items = [...group.querySelectorAll<HTMLElement>('[data-tags]')];
+        let matches = 0;
+        for (const item of items) {
+          const match = !tag || (item.dataset.tags ?? '').split(' ').includes(tag);
+          item.hidden = !match;
+          // the first one showing sits under the heading's line, so it drops its own (see the CSS)
+          item.toggleAttribute('data-first-shown', match && matches === 0);
+          if (match) matches += 1;
+        }
+        // a group with no matching items hides too, unless it's empty to begin with (its own note says so)
+        const hide = (kind !== 'all' && group.dataset.writingKind !== kind) || (tag !== '' && matches === 0);
+        group.hidden = hide;
+        if (!hide) anyShown = true;
+      }
+      if (noneNote) noneNote.hidden = anyShown;
+      cards.forEach((card) =>
+        card.dataset.writingFilter === kind ? card.setAttribute('aria-current', 'true') : card.removeAttribute('aria-current'),
+      );
+      chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.writingTag === tag)));
+    };
+
+    // ---------- taps ----------
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element;
+      const card = target.closest<HTMLAnchorElement>('[data-writing-filter]');
+      const chip = target.closest<HTMLButtonElement>('[data-writing-tag]');
+      if (!card && !chip) return;
+      event.preventDefault();
+      let kind = kindNow();
+      let tag = tagNow();
+      if (card) {
+        const picked = card.dataset.writingFilter as Kind;
+        kind = picked === kind ? 'all' : picked;
+      }
+      if (chip) {
+        const picked = chip.dataset.writingTag ?? '';
+        tag = picked === tag ? '' : picked;
+      }
+      save(kind, tag);
+      show(kind, tag);
+    };
+    const onHashChange = () => show(kindNow(), tagNow());
+
+    show(kindNow(), tagNow());
     document.addEventListener('click', onClick);
     window.addEventListener('hashchange', onHashChange);
     return () => {
@@ -260,6 +317,44 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
+  /* ---------- the tag chips: a wrapping row of small pills; the pressed one gets the accent ---------- */
+  .writing-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .writing-tags[hidden] {
+    display: none;
+  }
+  .writing-tag {
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    font: 400 12px/1.4 var(--font-body);
+    color: var(--body);
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .writing-tag:hover {
+    color: var(--fg);
+    border-color: var(--muted);
+  }
+  .writing-tag[aria-pressed='true'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .writing-tag {
+      transition: none;
+    }
+  }
+
   /* ---------- the sign-up at the end: one line over it, no line under (the footer has its own) ---------- */
   .writing-signup {
     display: flex;
@@ -292,7 +387,8 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     border-top: 1px solid var(--line);
   }
   /* the first post sits right under the heading's line, so it doesn't draw its own */
-  .writing-posts li:first-child .writing-post {
+  .writing-posts li:first-child .writing-post,
+  .writing-posts li[data-first-shown] .writing-post {
     border-top: 0;
   }
   .writing-overline,
