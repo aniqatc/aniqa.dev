@@ -1,6 +1,6 @@
 ---
 // The Writing row on the home page: the newest post's title, its one-line summary, then its day, reading time and
-// series part, and a link to all of them. Nothing shows until there's a post.
+// series part (the header's Writing tab has the rest). Nothing shows until there's a post.
 import { fmtDay } from '../lib/reviews';
 import { getLatestPost, readingMinutes } from '../lib/writing';
 
@@ -26,7 +26,7 @@ const details =
         </a>
         <span class="writing-row-summary">{post.data.summary}</span>
         <span class="writing-row-details">
-          {details} · <a href="/writing">All writing →</a>
+          {details}
         </span>
       </dd>
     </div>
@@ -65,9 +65,6 @@ const details =
     margin-top: 2px;
     font: 400 11px/1.5 var(--font-mono);
     color: var(--muted);
-  }
-  .writing-row-details a {
-    color: var(--fg);
   }
   @media (prefers-reduced-motion: reduce) {
     .writing-row-title {
