@@ -1,14 +1,19 @@
 ---
-// The Writing row on the home page: the newest post, with its day and series part, and a link to all of them.
-// Nothing shows until there's a post.
+// The Writing row on the home page: the newest post's title, its one-line summary, then its day, reading time and
+// series part, and a link to all of them. Nothing shows until there's a post.
 import { fmtDay } from '../lib/reviews';
-import { getLatestPost } from '../lib/writing';
+import { getLatestPost, readingMinutes } from '../lib/writing';
 
 const post = await getLatestPost();
-const details = post && [
-  fmtDay(post.data.date),
-  post.data.series && `${post.data.series.name}, part ${post.data.series.part}`,
-].filter(Boolean).join(' · ');
+const details =
+  post &&
+  [
+    fmtDay(post.data.date),
+    `${readingMinutes(post)} min read`,
+    post.data.series && `${post.data.series.name}, part ${post.data.series.part}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 ---
 
 {
@@ -19,6 +24,7 @@ const details = post && [
         <a class="writing-row-title" href={`/writing/${post.id}`}>
           {post.data.title} <span aria-hidden="true">→</span>
         </a>
+        <span class="writing-row-summary">{post.data.summary}</span>
         <span class="writing-row-details">
           {details} · <a href="/writing">All writing →</a>
         </span>
@@ -28,11 +34,11 @@ const details = post && [
 }
 
 <style>
-  /* ---------- the post's title, then a small line ---------- */
+  /* ---------- the post's title, its summary, then a small line ---------- */
   .writing-row dd {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     margin: 0;
   }
   .writing-row-title {
@@ -43,7 +49,20 @@ const details = post && [
   .writing-row-title:hover {
     color: var(--accent);
   }
+  /* the summary: clipped to two lines so a long one doesn't push the rest of the intro down */
+  .writing-row-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--body);
+  }
   .writing-row-details {
+    margin-top: 2px;
     font: 400 11px/1.5 var(--font-mono);
     color: var(--muted);
   }
