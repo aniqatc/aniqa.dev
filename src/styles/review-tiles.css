@@ -26,6 +26,9 @@
   justify-content: center;
   font: 800 30px/1 var(--font-display);
   color: #fff;
+  /* a hairline just inside the edge (see --icon-ring in tokens.css) */
+  outline: 1px solid var(--icon-ring);
+  outline-offset: -1px;
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .review-logo img {
