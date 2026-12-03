@@ -1,4 +1,5 @@
 // Writing: posts in src/content/writing/<slug>/ → /writing/<slug>
+import { getReviews, type Review } from './reviews';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'writing'>;
@@ -19,6 +20,16 @@ export async function getPosts(): Promise<Post[]> {
 /** The newest post, or undefined before the first one. */
 export async function getLatestPost(): Promise<Post | undefined> {
   return (await getPosts())[0];
+}
+
+/**
+ * The newest thing on /writing, a post or a review, for the home page's Writing row. On the same day, the post wins.
+ */
+export async function getLatestWriting(): Promise<{ kind: 'post'; post: Post } | { kind: 'review'; review: Review } | undefined> {
+  const post = await getLatestPost();
+  const review = (await getReviews()).at(-1);
+  if (review && (!post || review.data.date > post.data.date)) return { kind: 'review', review };
+  return post && { kind: 'post', post };
 }
 
 // ---------- series ----------

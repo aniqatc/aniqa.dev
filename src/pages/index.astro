@@ -1,8 +1,7 @@
 ---
 import '../styles/portfolio.css';
 import Base from '../layouts/Base.astro';
-import LatestPost from '../components/LatestPost.astro';
-import LatestReview from '../components/LatestReview.astro';
+import LatestWriting from '../components/LatestWriting.astro';
 import NowBuilding from '../components/NowBuilding.astro';
 import UpdatesSignup from '../components/UpdatesSignup.astro';
 import { SHIPPED } from '../lib/now';
@@ -24,9 +23,6 @@ const folderImages = (
   )
 ).reverse();
 
-// The intro's Hooked on line (the newest review) is hidden for now, during the Little Doors launch.
-// Set this back to true to bring it back. The footer's Reviews link stays either way.
-const SHOW_LATEST_REVIEW = false;
 ---
 
 {/* Home: just the intro, centred on the page. Selected work moved into the lab, and the Lab row shows a
@@ -44,8 +40,7 @@ const SHOW_LATEST_REVIEW = false;
       <dl class="intro-list">
         <NowBuilding label="Shipped" items={SHIPPED} />
         <NowBuilding />
-        {SHOW_LATEST_REVIEW && <LatestReview />}
-        <LatestPost />
+        <LatestWriting />
         <div class="intro-row lab-row">
           <dt class="label">Lab</dt>
           <dd>
