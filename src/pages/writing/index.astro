@@ -78,7 +78,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
           <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
             {tags.map((tag) => (
               <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
-                #{tag.slug}
+                {tag.slug}
               </button>
             ))}
           </div>
@@ -405,7 +405,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
-  /* ---------- the tags: quiet mono hashtags in a wrapping row; the picked one goes bright with an accent underline ---------- */
+  /* ---------- the tags: quiet mono words in a wrapping row; the picked one goes bright with an accent dot ---------- */
   .writing-tags {
     display: flex;
     flex-wrap: wrap;
@@ -415,29 +415,45 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     display: none;
   }
   .writing-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 2px 0;
     border: 0;
     background: none;
     font: 400 12px/1.5 var(--font-mono);
     color: var(--muted);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
     cursor: pointer;
+    transition: color 0.2s;
+  }
+  /* the dot: takes no room until the tag is picked, then grows in */
+  .writing-tag::before {
+    content: '';
+    width: 0;
+    height: 6px;
+    margin-right: -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
     transition:
-      color 0.2s,
-      text-decoration-color 0.2s;
+      width 0.2s,
+      margin-right 0.2s,
+      transform 0.2s;
   }
   .writing-tag:hover {
     color: var(--body);
   }
   .writing-tag[aria-pressed='true'] {
     color: var(--fg);
-    text-decoration-color: var(--accent);
+  }
+  .writing-tag[aria-pressed='true']::before {
+    width: 6px;
+    margin-right: 0;
+    transform: scale(1);
   }
   @media (prefers-reduced-motion: reduce) {
-    .writing-tag {
+    .writing-tag,
+    .writing-tag::before {
       transition: none;
     }
   }
