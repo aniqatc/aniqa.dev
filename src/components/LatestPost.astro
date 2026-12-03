@@ -37,8 +37,9 @@ const post = await getLatestPost();
     align-items: center;
     gap: 6px 10px;
   }
+  /* the same type as the other rows: a mono title, then a small muted line */
   .writing-row-title {
-    font: 600 15px/1.35 var(--font-display);
+    font: 500 12px/1.4 var(--font-mono);
     color: var(--fg);
     transition: color 0.2s;
   }
@@ -68,10 +69,10 @@ const post = await getLatestPost();
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    max-width: 52ch;
-    font-size: 13px;
+    max-width: 44ch;
+    font-size: 12.5px;
     line-height: 1.5;
-    color: var(--body);
+    color: var(--muted);
   }
   @media (prefers-reduced-motion: reduce) {
     .writing-row-title {

@@ -2,6 +2,8 @@
    experiments = day.
    Base.astro sets data-mode on <html>. */
 :root {
+  /* a hairline around app icons, so a dark icon doesn't melt into a dark page (reviews, the writing cards) */
+  --icon-ring: color-mix(in srgb, var(--fg) 14%, transparent);
   /* --pop is the accent on dark pages and on the pet; --pop-lab is the same hue darkened for text on the light lab */
   --pop: #79d3e6;
   --pop-lab: #177282; /* lagoon */
