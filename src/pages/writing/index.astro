@@ -76,9 +76,13 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
       {
         tags.length > 0 && (
           <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
+            {/* All clears the tag; then each tag by name, most used first */}
+            <button type="button" class="writing-tag" data-writing-tag="" aria-pressed="true">
+              All
+            </button>
             {tags.map((tag) => (
               <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
-                {tag.slug}
+                {tag.label}
               </button>
             ))}
           </div>
@@ -405,19 +409,17 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
-  /* ---------- the tags: quiet mono words in a wrapping row; the picked one goes bright with an accent dot ---------- */
+  /* ---------- the tags: All / Swift / AppKit, quiet mono words split by slashes; the picked one goes bright ---------- */
   .writing-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
+    align-items: baseline;
+    gap: 4px 0;
   }
   .writing-tags[hidden] {
     display: none;
   }
   .writing-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     padding: 2px 0;
     border: 0;
     background: none;
@@ -426,19 +428,12 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     cursor: pointer;
     transition: color 0.2s;
   }
-  /* the dot: takes no room until the tag is picked, then grows in */
-  .writing-tag::before {
-    content: '';
-    width: 0;
-    height: 6px;
-    margin-right: -6px;
-    border-radius: 50%;
-    background: var(--accent);
-    transform: scale(0);
-    transition:
-      width 0.2s,
-      margin-right 0.2s,
-      transform 0.2s;
+  /* the slash between two tags, faint and not part of the button you tap */
+  .writing-tag + .writing-tag::before {
+    content: '/';
+    margin: 0 10px;
+    color: var(--line);
+    pointer-events: none;
   }
   .writing-tag:hover {
     color: var(--body);
@@ -446,14 +441,8 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   .writing-tag[aria-pressed='true'] {
     color: var(--fg);
   }
-  .writing-tag[aria-pressed='true']::before {
-    width: 6px;
-    margin-right: 0;
-    transform: scale(1);
-  }
   @media (prefers-reduced-motion: reduce) {
-    .writing-tag,
-    .writing-tag::before {
+    .writing-tag {
       transition: none;
     }
   }
