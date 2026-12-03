@@ -76,13 +76,13 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
       {
         tags.length > 0 && (
           <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
-            {/* All clears the tag; then each tag by name, most used first */}
-            <button type="button" class="writing-tag" data-writing-tag="" aria-pressed="true">
-              All
-            </button>
+            {/* each tag, most used first, with how many posts have it; tapping the picked one again clears it */}
             {tags.map((tag) => (
               <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
-                {tag.label}
+                #{tag.slug}
+                <sup class="writing-tag-count" aria-label={`${tag.count} ${tag.count === 1 ? 'post' : 'posts'}`}>
+                  {tag.count}
+                </sup>
               </button>
             ))}
           </div>
@@ -409,12 +409,12 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
-  /* ---------- the tags: All / Swift / AppKit, quiet mono words split by slashes; the picked one goes bright ---------- */
+  /* ---------- the tags: quiet mono hashtags, each with a small count; the picked one goes bright ---------- */
   .writing-tags {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 0;
+    gap: 4px 14px;
   }
   .writing-tags[hidden] {
     display: none;
@@ -428,18 +428,23 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     cursor: pointer;
     transition: color 0.2s;
   }
-  /* the slash between two tags, faint and not part of the button you tap */
-  .writing-tag + .writing-tag::before {
-    content: '/';
-    margin: 0 10px;
-    color: var(--line);
-    pointer-events: none;
+  /* the count: a small raised number, quieter than the tag */
+  .writing-tag-count {
+    margin-left: 2px;
+    font-size: 9px;
+    line-height: 0;
+    color: var(--muted);
+    opacity: 0.8;
   }
   .writing-tag:hover {
     color: var(--body);
   }
   .writing-tag[aria-pressed='true'] {
     color: var(--fg);
+  }
+  .writing-tag[aria-pressed='true'] .writing-tag-count {
+    color: var(--accent);
+    opacity: 1;
   }
   @media (prefers-reduced-motion: reduce) {
     .writing-tag {
