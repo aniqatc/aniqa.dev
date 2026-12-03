@@ -30,7 +30,6 @@ verdict: Promising # one word for Overall: Promising, Delightful, Solid…
 # stillUsing: true # optional, later: you've kept using it; it gets a star on its icon on /writing
 # updated: 2026-12-12 # optional, later: the day of your latest ## Update (see Updating a review in the README)
 # tryIt: That's how it went for me. Everyone works differently, so you might land somewhere else. # optional: the Try it card's line, instead of the usual "Give it a go…" (for a mixed review or a big company's app)
-# featured: true # optional: the home page intro shows this review under Hooked on instead of the newest one
 brand: '#8b7cf6' # the app's brand colour, in quotes
 scores: # 1 to 5: 4–5 shows as Polished, 3 Getting there, 1–2 Needs love
   firstImpression: 4

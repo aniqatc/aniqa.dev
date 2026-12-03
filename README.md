@@ -181,7 +181,7 @@ npm run new -- --kind review --app "App name" --maker handle --live example.com
 
 The Try it card at the end of a review says “Give it a go, and if you like it, let them know. Early feedback means a lot when you’re building something new.” For a review where that doesn’t fit, like a mixed one or a big company’s app, set `tryIt` in its frontmatter to say something else.
 
-The home page intro shows one review: the newest, under **Reviewing**. To keep one there instead, add `featured: true` to its frontmatter and it shows under **Hooked on** (the newest featured one wins if there are several).
+The home page's Writing row shows whatever is newest on /writing, a post or a review. A review shows with its icon and a Review pill.
 
 #### Game review
 

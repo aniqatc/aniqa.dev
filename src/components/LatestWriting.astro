@@ -1,0 +1,140 @@
+---
+// The Writing row on the home page: whatever is newest on /writing (getLatestWriting() in src/lib/writing.ts).
+//   a post:   its title with a quiet "Latest" pill, then its one-line summary
+//   a review: the app's icon and name with a "Review" pill, then the review's one-line summary
+// Same type as the other rows (a mono title, a small muted line). Nothing shows until there's a post or review.
+import { Image } from 'astro:assets';
+import { logoFor, reviewHref } from '../lib/reviews';
+import { getLatestWriting } from '../lib/writing';
+
+const latest = await getLatestWriting();
+
+// ---------- one shape for both kinds ----------
+const row =
+  latest?.kind === 'review'
+    ? {
+        href: reviewHref(latest.review),
+        title: latest.review.data.app,
+        pill: 'Review',
+        line: latest.review.data.summary,
+        logo: logoFor(latest.review),
+        brand: latest.review.data.brand,
+      }
+    : latest && {
+        href: `/writing/${latest.post.id}`,
+        title: latest.post.data.title,
+        pill: 'Latest',
+        line: latest.post.data.summary,
+      };
+const isReview = latest?.kind === 'review';
+---
+
+{
+  row && (
+    <div class="intro-row writing-row">
+      <dt class="label">Writing</dt>
+      <dd>
+        <div class="writing-row-title-row">
+          <a class="writing-row-title" href={row.href}>
+            {/* a review's app icon, or its first letter on its brand colour */}
+            {isReview && (
+              <span class="writing-row-icon" style={`--brand:${'brand' in row ? row.brand : ''}`} aria-hidden="true">
+                {'logo' in row && row.logo ? (
+                  <Image src={row.logo} alt="" widths={[32, 64]} sizes="16px" />
+                ) : (
+                  row.title.charAt(0)
+                )}
+              </span>
+            )}
+            {row.title}
+          </a>
+          <span class="writing-row-pill">{row.pill}</span>
+        </div>
+        <span class="writing-row-summary">{row.line}</span>
+      </dd>
+    </div>
+  )
+}
+
+<style>
+  /* ---------- the title and pill on one line, then the summary ---------- */
+  .writing-row dd {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+  .writing-row-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  /* the same type as the other rows: a mono title, then a small muted line */
+  .writing-row-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 500 12px/1.4 var(--font-mono);
+    color: var(--fg);
+    transition: color 0.2s;
+  }
+  .writing-row-title:hover {
+    color: var(--accent);
+  }
+
+  /* a review's icon: small, rounded, with the hairline edge every review icon has */
+  .writing-row-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--brand);
+    outline: 1px solid var(--icon-ring);
+    outline-offset: -1px;
+    font: 800 9px/1 var(--font-display);
+    color: #fff;
+  }
+  .writing-row-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* the pill: the same shape as Shipped's status pill, but in the quiet line colours so it doesn't compete */
+  .writing-row-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 500 9px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* the summary: clipped to two lines so a long one doesn't push the rest of the intro down */
+  .writing-row-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-width: 44ch;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .writing-row-title {
+      transition: none;
+    }
+  }
+</style>
