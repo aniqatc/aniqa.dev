@@ -7,11 +7,9 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WritingThemePicker from '../components/WritingThemePicker.astro';
-import { showDrafts } from '../lib/writing';
 
 interface Props {
-  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the sea glass dusk of /writing */
+  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the twilight dusk of /writing */
   mode: 'portfolio' | 'lab' | 'writing';
   /** page name; omit on the home pages */
   title?: string;
@@ -42,9 +40,7 @@ const imageAlt = ogImage
   : mode === 'lab'
     ? 'Lab. A digital sketchbook, on aniqa.dev'
     : 'Aniqa. I build small things for the web.';
-// the mood menu for trying writing colours: previews and the dev server only, never aniqa.dev
-const showThemePicker = mode === 'writing' && showDrafts();
-const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1a1e1f' }[mode];
+const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1d1f33' }[mode];
 ---
 
 <!doctype html>
@@ -107,8 +103,6 @@ const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1a1e1f' }[
     <ClientRouter />
   </head>
   <body>
-    {/* first in the body, so a picked mood is on <html> before the page draws */}
-    {showThemePicker && <WritingThemePicker />}
     <Header mode={mode} />
     <slot />
     <Footer />

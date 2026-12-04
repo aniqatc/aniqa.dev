@@ -1,4 +1,4 @@
-/* One site, three moods. Portfolio + case studies = night; writing = dusk (sea glass); lab archive, lab notes +
+/* One site, three moods. Portfolio + case studies = night; writing = dusk (twilight); lab archive, lab notes +
    experiments = day.
    Base.astro sets data-mode on <html>. */
 :root {
@@ -50,24 +50,9 @@
   color-scheme: light;
 }
 
-/* dusk: /writing and its posts. Sea glass: a cool grey-green page with lagoon turned a little greener and softer
-   for the accent, and soft off-white text for long reading. The pet and the logo dot keep the site's lagoon. */
+/* dusk: /writing and its posts. Twilight: a deep indigo page, between night's plum-black and the lab's day, with the
+   site's lagoon for the accent (as on night) and soft off-white text for long reading. */
 :root[data-mode='writing'] {
-  --bg: #1a1e1f;
-  --surface: #222829;
-  --line: #313939;
-  --fg: #e7ecea;
-  --body: #ccd4d1;
-  --muted: #93a09c;
-  --accent: #8fd6c4;
-  --pet-line: var(--pop);
-  color-scheme: dark;
-}
-
-/* ---------- Trial moods for writing, picked with the theme menu on preview links only (WritingThemePicker.astro).
-   None of these show on aniqa.dev; delete the ones that lose once a mood is chosen.
-   Every one keeps the site's lagoon for its accent: --pop on the dark ones, --pop-lab on the light ones. ---------- */
-:root[data-mode='writing'][data-writing-theme='twilight'] {
   --bg: #1d1f33;
   --surface: #26294a;
   --line: #34365a;
@@ -75,66 +60,6 @@
   --body: #d3d3e6;
   --muted: #a3a4c4;
   --accent: var(--pop);
-}
-:root[data-mode='writing'][data-writing-theme='plum'] {
-  --bg: #221a22;
-  --surface: #2c222c;
-  --line: #3d2f3c;
-  --fg: #f1e9ef;
-  --body: #dacfd7;
-  --muted: #b19fae;
-  --accent: var(--pop);
-}
-:root[data-mode='writing'][data-writing-theme='lamplight'] {
-  --bg: #1f1c19;
-  --surface: #28241f;
-  --line: #383229;
-  --fg: #efe9e1;
-  --body: #d8d0c5;
-  --muted: #a89d8f;
-  --accent: var(--pop);
-}
-:root[data-mode='writing'][data-writing-theme='deep-water'] {
-  --bg: #0f1f22;
-  --surface: #16292d;
-  --line: #21373c;
-  --fg: #e4f0f1;
-  --body: #c8d8da;
-  --muted: #8eaab0;
-  --accent: var(--pop);
-}
-:root[data-mode='writing'][data-writing-theme='ink'] {
-  --bg: #141a24;
-  --surface: #1b2330;
-  --line: #263042;
-  --fg: #e6ebf3;
-  --body: #cbd3df;
-  --muted: #93a0b4;
-  --accent: var(--pop);
-}
-:root[data-mode='writing'][data-writing-theme='paper'] {
-  --bg: #f4eee3;
-  --surface: #ece4d6;
-  --line: #e0d6c5;
-  --fg: #2a241c;
-  --body: #3f372c;
-  --muted: #76695a;
-  --accent: var(--pop-lab);
-  --pet-line: var(--ink);
-  color-scheme: light;
-}
-:root[data-mode='writing'][data-writing-theme='sage'] {
-  --bg: #e8ede6;
-  --surface: #dee5db;
-  --line: #d2dacf;
-  --fg: #1e2620;
-  --body: #333d35;
-  --muted: #5f6d62;
-  --accent: var(--pop-lab);
-  --pet-line: var(--ink);
-  color-scheme: light;
-}
-
-:root[data-mode='writing'][data-writing-theme='sea-glass-lagoon'] {
-  --accent: var(--pop);
+  --pet-line: var(--pop);
+  color-scheme: dark;
 }
