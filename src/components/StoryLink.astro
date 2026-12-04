@@ -1,0 +1,54 @@
+---
+// "How I made it →": a quiet link card at the end of a project or lab entry, to the post with its full story
+// (the entry's `story`, a post slug). Used by the case study (work/[slug]) and lab entry (lab/[slug]) pages.
+import { getEntry } from 'astro:content';
+import { showDrafts } from '../lib/writing';
+
+interface Props {
+  /** the post's slug in src/content/writing */
+  slug: string;
+  /** the entry it's for, named in the error if the post is missing */
+  from: string;
+}
+
+const { slug, from } = Astro.props;
+const post = await getEntry('writing', slug);
+if (!post) throw new Error(`${from}: story "${slug}" isn't a post in src/content/writing`);
+// a draft post only shows where drafts do (dev and preview links), so on aniqa.dev the card waits until it's out
+const shown = !post.data.draft || showDrafts();
+---
+
+{
+  shown && (
+    <a class="story-link" href={`/writing/${post.id}`}>
+      <span class="label">How I made it</span>
+      <span class="story-link-title">{post.data.title} →</span>
+    </a>
+  )
+}
+
+<style>
+  /* ---------- the card: a label, then the post's title ---------- */
+  .story-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .story-link:hover {
+    border-color: var(--accent);
+  }
+  .story-link-title {
+    font: 600 15px/1.35 var(--font-display);
+    color: var(--fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story-link {
+      transition: none;
+    }
+  }
+</style>

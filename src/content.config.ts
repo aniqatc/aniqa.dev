@@ -41,6 +41,8 @@ const projects = defineCollection({
     extraLinks: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
     // places that wrote about it or listed it, shown as a "Featured on" fact
     featuredOn: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+    // a post's slug (src/content/writing/<slug>) with the full story: the page ends with "How I made it →" to it
+    story: z.string().optional(),
   }),
 });
 
