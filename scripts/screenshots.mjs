@@ -53,7 +53,7 @@ const OVERRIDES = {
     // light by default; signed out in a fresh browser, so no account details show
     switchTheme: (page) => page.click('button[aria-label="Switch to dark mode"]'),
   },
-  'projects/rflect-cli': {
+  'projects/rflect': {
     image: repoImage('rflect-cli/HEAD/assets/rflect-help-v2.png'),
   },
   'experiments/valorant': {

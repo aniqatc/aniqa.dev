@@ -6,6 +6,7 @@ import Facts from '../../components/Facts.astro';
 import ImageLightbox from '../../components/ImageLightbox.astro';
 import LoopingClips from '../../components/LoopingClips.astro';
 import PrevNext from '../../components/PrevNext.astro';
+import StoryLink from '../../components/StoryLink.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import Stars from '../../components/Stars.astro';
 import { factsFor, getSelected, pad, type Project } from '../../lib/projects';
@@ -35,7 +36,7 @@ interface Props {
 }
 
 const { project, i, total, prev, next } = Astro.props;
-const { title, summary, pageTitle } = project.data;
+const { title, summary, pageTitle, story } = project.data;
 const { Content } = await render(project);
 // the facts under the lede: Released, Type, Stack, Links, and Featured on when it has been
 const facts = factsFor(project);
@@ -58,6 +59,8 @@ const facts = factsFor(project);
   <Facts slot="facts" class="entry-facts" items={facts} />
   <SiteScreenshot entry={project} />
   <Content />
+  {/* the full story, when there's a post for it */}
+  {story && <StoryLink slug={story} from={project.id} />}
   <ImageLightbox />
   <LoopingClips />
   {total > 1 && (

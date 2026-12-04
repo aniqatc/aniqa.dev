@@ -1,9 +1,10 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { render } from 'astro:content';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import Detail from '../../layouts/Detail.astro';
 import Facts from '../../components/Facts.astro';
 import PrevNext from '../../components/PrevNext.astro';
+import StoryLink from '../../components/StoryLink.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import LikeButton from '../../components/LikeButton.astro';
 import Badge from '../../components/Badge.astro';
@@ -42,9 +43,6 @@ interface Props {
 
 const { entry, total, older, newer, badge } = Astro.props;
 const { title, type, stack, released, summary, example, hint, repo, stage, themes, headsUp, v1, story } = entry.data;
-// the post with the full story, if there is one (and it's out, or this is a preview)
-const storyPost = story ? await getEntry('writing', story) : undefined;
-if (story && !storyPost) throw new Error(`${entry.id}: story "${story}" isn't a post in src/content/writing`);
 const { Content } = await render(entry);
 const no = `No. ${pad(entry.n)}`;
 const toLink = (e?: LabEntry) => e && { href: `/lab/${e.id}`, title: e.data.title };
@@ -160,14 +158,7 @@ const entryLinks = [
   )}
 
   {/* ---------- the full story, when there's a post for it ---------- */}
-  {
-    storyPost && (
-      <a class="lab-story" href={`/writing/${storyPost.id}`}>
-        <span class="label">How I made it</span>
-        <span class="lab-story-title">{storyPost.data.title} →</span>
-      </a>
-    )
-  }
+  {story && <StoryLink slug={story} from={entry.id} />}
 
   <PrevNext label={isExperiment ? 'More sketches' : 'More sites'} labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
 </Detail>
@@ -176,28 +167,3 @@ const entryLinks = [
   import '../../scripts/sketch-runner';
 </script>
 
-<style>
-  /* ---------- "How I made it": a quiet link card to the post with the full story ---------- */
-  .lab-story {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    transition: border-color 0.2s;
-  }
-  .lab-story:hover {
-    border-color: var(--accent);
-  }
-  .lab-story-title {
-    font: 600 15px/1.35 var(--font-display);
-    color: var(--fg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lab-story {
-      transition: none;
-    }
-  }
-</style>
