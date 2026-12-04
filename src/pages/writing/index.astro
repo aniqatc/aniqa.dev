@@ -1,8 +1,8 @@
 ---
 // /writing: everything Aniqa writes. Posts first, newest at the top, then the app reviews as a wall of app icons
 // (the old /reviews page, which now forwards here). A star on an icon marks an app she's still using.
-// Two cards under the lede (Posts, App reviews) switch the page between the two: one is always picked, Posts first. Under them, a row of tag chips narrows the posts to one tag (src/lib/tags.ts); it hides on the reviews
-// side. #reviews opens on the reviews, and ?tag=swift on that tag.
+// Two cards under the lede (Posts, App reviews) switch the page between the two: one is always picked, Posts first.
+// #reviews opens on the reviews.
 import '../../styles/reviews.css';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -10,7 +10,6 @@ import ReviewTile from '../../components/ReviewTile.astro';
 import UpdatesSignup from '../../components/UpdatesSignup.astro';
 import { fmtDay, getReviews, logoFor, updatedLately } from '../../lib/reviews';
 import { getPosts, readingMinutes, type Post } from '../../lib/writing';
-import { postTags, tagAttribute, tagCounts } from '../../lib/tags';
 
 const posts = await getPosts();
 const reviews = (await getReviews()).reverse(); // newest first; the newest gets a dot on its icon
@@ -26,8 +25,6 @@ const overline = (post: Post) =>
 // "Dec 24": a day without the year, short enough for the Posts card
 const shortDay = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-// the chips: every tag on the posts, most used first
-const tags = tagCounts(posts);
 // the reviews card's preview: the newest few app icons, then how many more
 const PREVIEW_ICONS = 4;
 const previewReviews = reviews.slice(0, PREVIEW_ICONS);
@@ -72,23 +69,6 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
         }
       </nav>
 
-      {/* ---------- the tags: shown by the script, since they only work with it ---------- */}
-      {
-        tags.length > 0 && (
-          <div class="writing-tags" aria-label="Filter posts by tag" hidden data-writing-tags>
-            {/* each tag, most used first, with how many posts have it; tapping the picked one again clears it */}
-            {tags.map((tag) => (
-              <button type="button" class="writing-tag" data-writing-tag={tag.slug} aria-pressed="false">
-                #{tag.slug}
-                <sup class="writing-tag-count" aria-label={`${tag.count} ${tag.count === 1 ? 'post' : 'posts'}`}>
-                  {tag.count}
-                </sup>
-              </button>
-            ))}
-          </div>
-        )
-      }
-      <p class="writing-empty" hidden data-writing-none>No posts with that tag yet.</p>
     </header>
 
     {/* ---------- posts ---------- */}
@@ -101,7 +81,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
         ) : (
           <ol class="writing-posts">
             {posts.map((post) => (
-              <li data-tags={tagAttribute(postTags(post))}>
+              <li>
                 <a class="writing-post" href={`/writing/${post.id}`}>
                   <span class="writing-overline">
                     {overline(post)}
@@ -171,11 +151,8 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
 </Base>
 
 <script>
-  // ---------- the filter: a kind (posts or reviews, posts first) and an optional tag, kept in the address ----------
-  // One kind is always showing; #reviews in the hash picks the reviews. The tag lives in ?tag=; tapping the current
-  // tag again clears it.
-  // Tags belong to posts: picking one shows the posts, and the chips hide on the reviews side.
-  // Changes fade: what's going fades out, then what's coming fades and rises in, a little after one another.
+  // ---------- the filter: posts or reviews, posts first; #reviews in the address picks the reviews ----------
+  // Switching fades: the list that's going fades out, then the other fades and rises in.
   import { onPage } from '../../scripts/page';
 
   type Kind = 'posts' | 'reviews';
@@ -184,149 +161,80 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   // ---------- the fades ----------
   const FADE_OUT_MS = 140;
   const FADE_IN_MS = 260;
-  const STAGGER_MS = 30; // the gap between items fading in
-  const MAX_STAGGERED = 8; // after this many, the rest come in together
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /** Fades elements out, then hides them. */
-  async function fadeOut(elements: HTMLElement[]) {
-    if (!elements.length) return;
+  /** Fades an element out, then hides it. */
+  async function fadeOut(element: HTMLElement) {
     if (!reducedMotion()) {
-      await Promise.all(
-        elements.map(
-          (element) =>
-            element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'ease-in' }).finished,
-        ),
-      ).catch(() => {}); // an animation cancelled by the next tap is fine
+      await element
+        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'ease-in' })
+        .finished.catch(() => {}); // an animation cancelled by the next tap is fine
     }
-    elements.forEach((element) => (element.hidden = true));
+    element.hidden = true;
   }
 
-  /** Shows elements, fading and rising them in one after another. */
-  function fadeIn(elements: HTMLElement[]) {
-    elements.forEach((element) => (element.hidden = false));
+  /** Shows an element, fading and rising it in. */
+  function fadeIn(element: HTMLElement) {
+    element.hidden = false;
     if (reducedMotion()) return;
-    elements.forEach((element, index) =>
-      element.animate(
-        [
-          { opacity: 0, transform: 'translateY(6px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        {
-          duration: FADE_IN_MS,
-          delay: Math.min(index, MAX_STAGGERED) * STAGGER_MS,
-          easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
-          fill: 'backwards',
-        },
-      ),
+    element.animate(
+      [
+        { opacity: 0, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: FADE_IN_MS, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
     );
   }
 
   onPage(() => {
     const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter]')];
-    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-writing-tag]')];
     const groups = [...document.querySelectorAll<HTMLElement>('[data-writing-kind]')];
-    const chipRow = document.querySelector<HTMLElement>('[data-writing-tags]');
-    const noneNote = document.querySelector<HTMLElement>('[data-writing-none]');
-    const postItems = [...document.querySelectorAll<HTMLElement>('#posts [data-tags]')];
     if (!cards.length) return;
 
-    // ---------- reading and writing the address ----------
     const kindNow = (): Kind => (location.hash === '#reviews' ? 'reviews' : DEFAULT_KIND);
-    const tagNow = () => new URLSearchParams(location.search).get('tag') ?? '';
-    const save = (kind: Kind, tag: string) => {
-      const query = tag ? `?tag=${encodeURIComponent(tag)}` : '';
-      history.replaceState(history.state, '', `${location.pathname}${query}${kind === DEFAULT_KIND ? '' : `#${kind}`}`);
-    };
+    const save = (kind: Kind) =>
+      history.replaceState(history.state, '', `${location.pathname}${kind === DEFAULT_KIND ? '' : `#${kind}`}`);
 
-    // ---------- working out what shows ----------
-    const postMatches = (item: HTMLElement, tag: string) => !tag || (item.dataset.tags ?? '').split(' ').includes(tag);
-
-    /** What should be on screen for a kind and tag. */
-    function wanted(kind: Kind, tag: string) {
-      const visiblePosts = postItems.filter((item) => postMatches(item, tag));
-      const visibleGroups = groups.filter((group) => {
-        if (group.dataset.writingKind !== kind) return false;
-        if (group.dataset.writingKind === 'posts') return !tag || visiblePosts.length > 0;
-        return true;
-      });
-      return {
-        posts: visiblePosts,
-        groups: visibleGroups,
-        chips: kind !== 'reviews',
-        none: tag !== '' && visiblePosts.length === 0,
-      };
-    }
-
-    /** Marks the current card and chip, and the first post showing (it drops its top line, see the CSS). */
-    function mark(kind: Kind, tag: string, visiblePosts: HTMLElement[]) {
+    /** Marks the picked card. */
+    const mark = (kind: Kind) =>
       cards.forEach((card) =>
         card.dataset.writingFilter === kind ? card.setAttribute('aria-current', 'true') : card.removeAttribute('aria-current'),
       );
-      chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.writingTag === tag)));
-      postItems.forEach((item) => item.toggleAttribute('data-first-shown', item === visiblePosts[0]));
-    }
 
     // each change gets a number, so a fade that finishes after a newer tap doesn't undo it
     let latestChange = 0;
 
-    /** Moves the page to a kind and tag: instantly on load, with fades after a tap. */
-    async function show(kind: Kind, tag: string, animate: boolean) {
+    /** Shows one kind's list: instantly on load, with a fade after a tap. */
+    async function show(kind: Kind, animate: boolean) {
       const change = ++latestChange;
-      const next = wanted(kind, tag);
-      mark(kind, tag, next.posts);
-
-      // pairs of [element, should it show]
-      const targets: [HTMLElement, boolean][] = [
-        ...groups.map((group): [HTMLElement, boolean] => [group, next.groups.includes(group)]),
-        ...postItems.map((item): [HTMLElement, boolean] => [item, next.posts.includes(item)]),
-        ...(chipRow ? [[chipRow, next.chips] as [HTMLElement, boolean]] : []),
-        ...(noneNote ? [[noneNote, next.none] as [HTMLElement, boolean]] : []),
-      ];
-
+      mark(kind);
+      const coming = groups.filter((group) => group.dataset.writingKind === kind);
+      const going = groups.filter((group) => group.dataset.writingKind !== kind);
       if (!animate) {
-        targets.forEach(([element, visible]) => (element.hidden = !visible));
+        going.forEach((group) => (group.hidden = true));
+        coming.forEach((group) => (group.hidden = false));
         return;
       }
-      const leaving = targets.filter(([element, visible]) => !visible && !element.hidden).map(([element]) => element);
-      await fadeOut(leaving);
+      await Promise.all(going.filter((group) => !group.hidden).map(fadeOut));
       if (change !== latestChange) return;
-      // things that stay hidden inside a showing group (posts without the tag) switch off quietly
-      targets.forEach(([element, visible]) => !visible && (element.hidden = true));
-      // what comes in: groups that were hidden, and posts that were hidden (inside a group, they rise in after it)
-      fadeIn(targets.filter(([element, visible]) => visible && element.hidden).map(([element]) => element));
+      coming.filter((group) => group.hidden).forEach(fadeIn);
     }
 
-    // ---------- taps: listened for on each card and chip, not the document, so they run before Astro's router
-    // (its own document listener treats #posts as a jump and scrolls, which is what the cards replace) ----------
+    // ---------- taps: listened for on each card, not the document, so they run before Astro's router
+    // (its own document listener treats #reviews as a jump and scrolls, which is what the cards replace) ----------
     const onClick = (event: MouseEvent) => {
-      const target = event.currentTarget as Element;
-      const card = target.closest<HTMLAnchorElement>('[data-writing-filter]');
-      const chip = target.closest<HTMLButtonElement>('[data-writing-tag]');
-      if (!card && !chip) return;
       event.preventDefault();
-      let kind = kindNow();
-      let tag = tagNow();
-      if (card) {
-        kind = card.dataset.writingFilter as Kind; // the picked card stays picked when tapped again
-        if (kind === 'reviews') tag = ''; // tags are for posts
-      }
-      if (chip) {
-        const picked = chip.dataset.writingTag ?? '';
-        tag = picked === tag ? '' : picked;
-        if (tag) kind = 'posts'; // a tag shows posts
-      }
-      save(kind, tag);
-      void show(kind, tag, true);
+      const kind = (event.currentTarget as HTMLElement).dataset.writingFilter as Kind;
+      save(kind);
+      void show(kind, true);
     };
-    const onHashChange = () => void show(kindNow(), tagNow(), true);
+    const onHashChange = () => void show(kindNow(), true);
 
-    void show(kindNow(), tagNow(), false);
-    const tappable: HTMLElement[] = [...cards, ...chips];
-    tappable.forEach((element) => element.addEventListener('click', onClick));
+    void show(kindNow(), false);
+    cards.forEach((card) => card.addEventListener('click', onClick));
     window.addEventListener('hashchange', onHashChange);
     return () => {
-      tappable.forEach((element) => element.removeEventListener('click', onClick));
+      cards.forEach((card) => card.removeEventListener('click', onClick));
       window.removeEventListener('hashchange', onHashChange);
     };
   });
@@ -334,7 +242,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
 
 <style>
   /* ---------- the top: the same sizes as the Lab (.wrap.reviews in reviews.css sets the heading and lede) ---------- */
-  /* ---------- the spacing: tighter than the reviews pages, so the cards, tags and list read as one block ---------- */
+  /* ---------- the spacing: tighter than the reviews pages, so the cards and list read as one block ---------- */
   .wrap.reviews.writing {
     gap: 28px;
   }
@@ -409,49 +317,6 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     }
   }
 
-  /* ---------- the tags: quiet mono hashtags, each with a small count; the picked one goes bright ---------- */
-  .writing-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 14px;
-  }
-  .writing-tags[hidden] {
-    display: none;
-  }
-  .writing-tag {
-    padding: 2px 0;
-    border: 0;
-    background: none;
-    font: 400 12px/1.5 var(--font-mono);
-    color: var(--muted);
-    cursor: pointer;
-    transition: color 0.2s;
-  }
-  /* the count: a small raised number, quieter than the tag */
-  .writing-tag-count {
-    margin-left: 2px;
-    font-size: 9px;
-    line-height: 0;
-    color: var(--muted);
-    opacity: 0.8;
-  }
-  .writing-tag:hover {
-    color: var(--body);
-  }
-  .writing-tag[aria-pressed='true'] {
-    color: var(--fg);
-  }
-  .writing-tag[aria-pressed='true'] .writing-tag-count {
-    color: var(--accent);
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .writing-tag {
-      transition: none;
-    }
-  }
-
   /* ---------- the sign-up at the end: one line over it, no line under (the footer has its own) ---------- */
   .writing-signup {
     display: flex;
@@ -471,7 +336,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   }
 
   /* ---------- a post in the list ---------- */
-  /* the list starts with a hairline under the tags; its first post doesn't draw a second one */
+  /* the list starts with a hairline under the cards; its first post doesn't draw a second one */
   .writing-posts {
     margin: 0;
     padding: 0;
@@ -486,8 +351,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     border-top: 1px solid var(--line);
   }
   /* the first post sits right under the list's line, so it doesn't draw its own */
-  .writing-posts li:first-child .writing-post,
-  .writing-posts li[data-first-shown] .writing-post {
+  .writing-posts li:first-child .writing-post {
     border-top: 0;
   }
   .writing-overline,
