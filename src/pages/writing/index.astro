@@ -8,8 +8,8 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ReviewTile from '../../components/ReviewTile.astro';
 import UpdatesSignup from '../../components/UpdatesSignup.astro';
-import { fmtDay, getReviews, logoFor, updatedLately } from '../../lib/reviews';
-import { getPosts, readingMinutes, type Post } from '../../lib/writing';
+import { getReviews, logoFor, updatedLately } from '../../lib/reviews';
+import { getPosts, listByYear } from '../../lib/writing';
 
 const posts = await getPosts();
 const reviews = (await getReviews()).reverse(); // newest first; the newest gets a dot on its icon
@@ -17,14 +17,17 @@ const newestReview = reviews[0];
 // the legend lists only the marks that are on the wall right now: still using (a star), updated lately
 const anyStillUsing = reviews.some((review) => review.data.stillUsing);
 const anyUpdated = reviews.some(updatedLately);
-// the line over a post's title: the day, and the series part if it's in one
-const overline = (post: Post) =>
-  [fmtDay(post.data.date), post.data.series && `${post.data.series.name}, part ${post.data.series.part}`]
-    .filter(Boolean)
-    .join(' · ');
-// "Dec 24": a day without the year, short enough for the Posts card
+// the post list: by year, each series folded into one row that opens (src/lib/writing.ts)
+const years = listByYear(posts);
+// "Dec 24": a day without the year, for the Posts card and the list (the year is the list's heading)
 const shortDay = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+// a series' days: "Dec 1–24" in one month, "Nov 28–Dec 3" across two, "Dec 1" for one part
+const dayRange = (first: string, last: string) => {
+  if (first === last) return shortDay(first);
+  const sameMonth = first.slice(0, 7) === last.slice(0, 7);
+  return `${shortDay(first)}–${sameMonth ? Number(last.slice(8, 10)) : shortDay(last)}`;
+};
 // the reviews card's preview: the newest few app icons, then how many more
 const PREVIEW_ICONS = 4;
 const previewReviews = reviews.slice(0, PREVIEW_ICONS);
@@ -79,21 +82,62 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
         posts.length === 0 ? (
           <p class="writing-empty">The first post is on its way.</p>
         ) : (
-          <ol class="writing-posts">
-            {posts.map((post) => (
-              <li>
-                <a class="writing-post" href={`/writing/${post.id}`}>
-                  <span class="writing-overline">
-                    {overline(post)}
-                    {post.data.draft && <span class="writing-draft"> · Draft</span>}
-                  </span>
-                  <span class="writing-title">{post.data.title}</span>
-                  <span class="writing-summary">{post.data.summary}</span>
-                  <span class="writing-minutes">{readingMinutes(post)} min read</span>
-                </a>
-              </li>
+          <div class="writing-years">
+            {years.map(({ year, rows }) => (
+              <section class="writing-year" aria-label={year}>
+                <h3 class="writing-year-label">{year}</h3>
+                <ol class="writing-rows">
+                  {rows.map((row) =>
+                    row.kind === 'post' ? (
+                      // ---------- a post on its own: the title, then the day on the right ----------
+                      <li>
+                        <a class="writing-row" href={`/writing/${row.post.id}`}>
+                          <span class="writing-row-title">{row.post.data.title}</span>
+                          <span class="writing-row-date">
+                            {row.post.data.draft && <span class="writing-draft">Draft · </span>}
+                            {shortDay(row.post.data.date)}
+                          </span>
+                        </a>
+                      </li>
+                    ) : (
+                      // ---------- a series: one row with its name and how many parts, opening to the parts ----------
+                      <li>
+                        <details class="writing-series">
+                          <summary class="writing-row">
+                            <span class="writing-row-title">
+                              {row.name} <span class="writing-series-count">· {row.parts.length} {row.parts.length === 1 ? 'part' : 'parts'}</span>
+                            </span>
+                            <span class="writing-row-date writing-series-range">
+                              {dayRange(row.parts.at(-1)!.data.date, row.parts[0].data.date)}
+                              <svg class="writing-series-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                                <path d="M3 4.5l3 3 3-3" />
+                              </svg>
+                            </span>
+                          </summary>
+                          <ol class="writing-parts">
+                            {row.parts.map((part) => (
+                              <li>
+                                <a class="writing-part" href={`/writing/${part.id}`}>
+                                  <span class="writing-part-title">
+                                    <span class="writing-part-number">{part.data.series!.part}</span>
+                                    {part.data.title}
+                                  </span>
+                                  <span class="writing-row-date">
+                                    {part.data.draft && <span class="writing-draft">Draft · </span>}
+                                    {shortDay(part.data.date)}
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
+                        </details>
+                      </li>
+                    ),
+                  )}
+                </ol>
+              </section>
             ))}
-          </ol>
+          </div>
         )
       }
     </section>
@@ -335,50 +379,131 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     color: var(--muted);
   }
 
-  /* ---------- a post in the list ---------- */
-  /* the list starts with a hairline under the cards; its first post doesn't draw a second one */
-  .writing-posts {
+  /* ---------- the list: a small year label, then one line per post or series ---------- */
+  .writing-years {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .writing-year-label {
+    margin: 0 0 6px;
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .writing-rows,
+  .writing-parts {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .writing-rows > li {
     border-top: 1px solid var(--line);
   }
-  .writing-post {
+
+  /* a row: the title on the left, the day on the right, on one baseline */
+  .writing-row {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+  .writing-row-title {
+    min-width: 0;
+    font: 600 15px/1.35 var(--font-display);
+    color: var(--fg);
+    transition: color 0.2s;
+  }
+  .writing-row:hover .writing-row-title {
+    color: var(--accent);
+  }
+  .writing-row-date {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    padding: 18px 0;
-    border-top: 1px solid var(--line);
-  }
-  /* the first post sits right under the list's line, so it doesn't draw its own */
-  .writing-posts li:first-child .writing-post {
-    border-top: 0;
-  }
-  .writing-overline,
-  .writing-minutes {
     font: 400 11px/1.4 var(--font-mono);
     color: var(--muted);
   }
   .writing-draft {
     color: var(--accent);
   }
-  .writing-title {
-    font: 650 18px/1.3 var(--font-display);
-    letter-spacing: -0.01em;
-    color: var(--fg);
-    transition: color 0.2s;
+
+  /* ---------- a series: the row opens to its parts ---------- */
+  .writing-series summary {
+    list-style: none;
   }
-  .writing-post:hover .writing-title {
+  .writing-series summary::-webkit-details-marker {
+    display: none;
+  }
+  .writing-series-count {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .writing-series-range {
     color: var(--accent);
   }
-  .writing-summary {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--body);
+  .writing-series-chevron {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
   }
+  .writing-series[open] .writing-series-chevron {
+    transform: rotate(180deg);
+  }
+  /* the parts: indented under a thin accent line, newest first, fading in as the row opens */
+  .writing-parts {
+    margin: 0 0 12px;
+    padding-left: 14px;
+    border-left: 1.5px solid var(--accent);
+  }
+  .writing-series[open] .writing-parts {
+    animation: writing-parts-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes writing-parts-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .writing-part {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 5px 0;
+  }
+  .writing-part-title {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--body);
+    transition: color 0.2s;
+  }
+  .writing-part:hover .writing-part-title {
+    color: var(--accent);
+  }
+  .writing-part-number {
+    margin-right: 8px;
+    font: 400 11px/1 var(--font-mono);
+    color: var(--muted);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .writing-title {
+    .writing-row-title,
+    .writing-part-title,
+    .writing-series-chevron {
       transition: none;
+    }
+    .writing-series[open] .writing-parts {
+      animation: none;
     }
   }
 </style>
