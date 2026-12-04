@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import Detail from '../../layouts/Detail.astro';
 import Facts from '../../components/Facts.astro';
@@ -9,22 +9,27 @@ import LikeButton from '../../components/LikeButton.astro';
 import Badge from '../../components/Badge.astro';
 import '../../styles/demo.css';
 import { badgeFor, updatedSet } from '../../lib/badges';
-import { fmtMonth, folderLink, getLab, links, pad, type LabEntry } from '../../lib/projects';
+import { fmtMonth, folderLink, getLab, labKind, links, pad, type LabEntry } from '../../lib/projects';
 
-// One page per lab entry: a lab note, or the experiment layout when it has a sketch.
+// One page per lab entry: a site (a screenshot of it, linking out) or a sketch (running on the page).
+// Older / newer stay within the entry's kind, so paging through sketches only shows sketches.
 export async function getStaticPaths() {
   const lab = await getLab();
   const updated = updatedSet(lab);
-  return lab.map((entry, i) => ({
-    params: { slug: entry.id },
-    props: {
-      entry,
-      total: lab.length,
-      older: lab[i - 1],
-      newer: lab[i + 1],
-      badge: badgeFor(entry, updated),
-    },
-  }));
+  return lab.map((entry) => {
+    const sameKind = lab.filter((other) => labKind(other) === labKind(entry));
+    const index = sameKind.indexOf(entry);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        total: lab.length,
+        older: sameKind[index - 1],
+        newer: sameKind[index + 1],
+        badge: badgeFor(entry, updated),
+      },
+    };
+  });
 }
 
 interface Props {
@@ -36,7 +41,10 @@ interface Props {
 }
 
 const { entry, total, older, newer, badge } = Astro.props;
-const { title, type, stack, released, summary, example, hint, repo, stage, themes, headsUp, v1 } = entry.data;
+const { title, type, stack, released, summary, example, hint, repo, stage, themes, headsUp, v1, story } = entry.data;
+// the post with the full story, if there is one (and it's out, or this is a preview)
+const storyPost = story ? await getEntry('writing', story) : undefined;
+if (story && !storyPost) throw new Error(`${entry.id}: story "${story}" isn't a post in src/content/writing`);
 const { Content } = await render(entry);
 const no = `No. ${pad(entry.n)}`;
 const toLink = (e?: LabEntry) => e && { href: `/lab/${e.id}`, title: e.data.title };
@@ -73,12 +81,12 @@ const entryLinks = [
   variant={isExperiment ? 'xp' : 'nb'}
   title={title}
   lede={summary}
-  back={{ href: '/lab', label: '← Archive' }}
+  back={isExperiment ? { href: '/lab', label: '← Sketches' } : { href: '/lab#sites', label: '← Sites' }}
   position={`${pad(entry.n)} / ${pad(total)}`}
 >
   <LikeButton slot="actions" slug={entry.id} title={title} big />
   <Fragment slot="eyebrow">
-    {isExperiment ? 'Experiment' : 'Lab note'} <b>{no}</b>
+    {isExperiment ? 'Sketch' : 'Site'} <b>{no}</b>
     {example ? <span class="chip">Example entry</span> : <Badge badge={badge} />}
   </Fragment>
 
@@ -151,9 +159,45 @@ const entryLinks = [
     </>
   )}
 
-  <PrevNext label="More entries" labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
+  {/* ---------- the full story, when there's a post for it ---------- */}
+  {
+    storyPost && (
+      <a class="lab-story" href={`/writing/${storyPost.id}`}>
+        <span class="label">How I made it</span>
+        <span class="lab-story-title">{storyPost.data.title} →</span>
+      </a>
+    )
+  }
+
+  <PrevNext label={isExperiment ? 'More sketches' : 'More sites'} labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
 </Detail>
 
 <script>
   import '../../scripts/sketch-runner';
 </script>
+
+<style>
+  /* ---------- "How I made it": a quiet link card to the post with the full story ---------- */
+  .lab-story {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .lab-story:hover {
+    border-color: var(--accent);
+  }
+  .lab-story-title {
+    font: 600 15px/1.35 var(--font-display);
+    color: var(--fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lab-story {
+      transition: none;
+    }
+  }
+</style>

@@ -73,3 +73,11 @@ Run `npm run screenshots -- <slug>`. A lab note is shot from its live site at 14
 4. **Not ready yet:** add `draft: true` to `index.md` to keep it out of the lab. `npm run screenshots` skips drafts unless you name them (`npm run screenshots -- <slug>`).
 
 Tell the user what you built, what's still a placeholder, and where. Don't commit unless they ask; when they do, use no Claude co-author line.
+
+## Keep it short
+
+A lab entry is one paragraph: what it is and what you can do with it. If there's more to say (how it was built, what
+was hard), that's a post: suggest one to Aniqa (the **new-post** skill, in her words) and set `story: <post slug>` on
+the entry so it ends with "How I made it →". Entries with `sketch.ts` / `sketch.astro` list under Sketches on /lab,
+the rest under Sites.
+

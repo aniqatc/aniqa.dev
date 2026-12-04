@@ -22,7 +22,7 @@
 .lab-top {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 24px;
 }
 .lab-top > div {
   display: flex;
@@ -48,7 +48,7 @@
 }
 .lab-stats .facts {
   flex: 0 1 auto;
-  grid-template-columns: repeat(3, max-content);
+  grid-template-columns: repeat(2, max-content);
   justify-content: start;
   gap: 8px 40px;
 }

@@ -1,0 +1,30 @@
+---
+// The two cards at the top of /writing (Posts · App reviews) and /lab (Sketches · Sites): one is always picked, and
+// picking one shows that kind's lists (each list has data-kind-group="<kind>"). Put a KindCard for each kind inside.
+// Without the script, the cards are links that jump to each list. The behaviour lives in src/scripts/kind-switch.ts.
+interface Props {
+  /** the kind that shows first, e.g. "posts" */
+  defaultKind: string;
+  /** what the cards switch between, for screen readers, e.g. "Show posts or app reviews" */
+  label: string;
+}
+
+const { defaultKind, label } = Astro.props;
+---
+
+<nav class="kind-switch" aria-label={label} data-kind-switch data-default-kind={defaultKind}>
+  <slot />
+</nav>
+
+<script>
+  import '../scripts/kind-switch';
+</script>
+
+<style>
+  /* ---------- two cards side by side; the picked one gets the accent ---------- */
+  .kind-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+</style>

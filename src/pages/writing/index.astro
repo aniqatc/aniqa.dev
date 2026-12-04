@@ -6,6 +6,8 @@
 import '../../styles/reviews.css';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import KindCard from '../../components/KindCard.astro';
+import KindSwitch from '../../components/KindSwitch.astro';
 import ReviewTile from '../../components/ReviewTile.astro';
 import UpdatesSignup from '../../components/UpdatesSignup.astro';
 import { getReviews, logoFor, updatedLately } from '../../lib/reviews';
@@ -42,21 +44,16 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     <header class="writing-top">
       <h1>Writing<span class="dot">.</span></h1>
       <p class="lede">Notes on building things, and reviews of apps by other solo makers.</p>
-      {/* ---------- the filter: two cards. Links work without the script (they jump to the section); with it, they
-           switch between the two, with Posts picked first ---------- */}
-      <nav class="writing-filter" aria-label="Show">
-        <a class="writing-filter-card" href="#posts" data-writing-filter="posts">
-          <span class="writing-filter-name">Posts</span>
-          <span class="writing-filter-meta">
-            {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-            {posts[0] && ` · latest ${shortDay(posts[0].data.date)}`}
-          </span>
-        </a>
+      {/* ---------- the switch: Posts or App reviews, Posts first (KindSwitch.astro) ---------- */}
+      <KindSwitch defaultKind="posts" label="Show posts or app reviews">
+        <KindCard kind="posts" name="Posts">
+          {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+          {posts[0] && ` · latest ${shortDay(posts[0].data.date)}`}
+        </KindCard>
         {
           reviews.length > 0 && (
-            <a class="writing-filter-card" href="#reviews" data-writing-filter="reviews">
-              <span class="writing-filter-name">App reviews</span>
-              <span class="writing-filter-icons" aria-label={`${reviews.length} reviews`}>
+            <KindCard kind="reviews" name="App reviews">
+              <span class="review-icons" aria-label={`${reviews.length} reviews`}>
                 {previewReviews.map((review) => {
                   const logo = logoFor(review);
                   return logo ? (
@@ -65,17 +62,17 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
                     <i style={`background:${review.data.brand}`} />
                   );
                 })}
-                {moreReviews > 0 && <span class="writing-filter-meta">+{moreReviews}</span>}
               </span>
-            </a>
+              {moreReviews > 0 && `+${moreReviews}`}
+            </KindCard>
           )
         }
-      </nav>
+      </KindSwitch>
 
     </header>
 
     {/* ---------- posts ---------- */}
-    <section class="review-group" id="posts" data-writing-kind="posts" aria-labelledby="posts-h">
+    <section class="review-group" id="posts" data-kind-group="posts" aria-labelledby="posts-h">
       {/* the Posts card above names it, so the heading is for screen readers only */}
       <h2 class="sr-only" id="posts-h">Posts</h2>
       {
@@ -143,7 +140,7 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
     {/* ---------- app reviews: the wall; the legend explains its marks ---------- */}
     {
       reviews.length > 0 && (
-        <section class="review-group" id="reviews" data-writing-kind="reviews" aria-labelledby="reviews-h">
+        <section class="review-group" id="reviews" data-kind-group="reviews" aria-labelledby="reviews-h">
           <div class="review-group-head">
             <h2 class="sr-only" id="reviews-h">
               App reviews
@@ -192,95 +189,6 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   </main>
 </Base>
 
-<script>
-  // ---------- the filter: posts or reviews, posts first; #reviews in the address picks the reviews ----------
-  // Switching fades: the list that's going fades out, then the other fades and rises in.
-  import { onPage } from '../../scripts/page';
-
-  type Kind = 'posts' | 'reviews';
-  const DEFAULT_KIND: Kind = 'posts';
-
-  // ---------- the fades ----------
-  const FADE_OUT_MS = 140;
-  const FADE_IN_MS = 260;
-  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /** Fades an element out, then hides it. */
-  async function fadeOut(element: HTMLElement) {
-    if (!reducedMotion()) {
-      await element
-        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'ease-in' })
-        .finished.catch(() => {}); // an animation cancelled by the next tap is fine
-    }
-    element.hidden = true;
-  }
-
-  /** Shows an element, fading and rising it in. */
-  function fadeIn(element: HTMLElement) {
-    element.hidden = false;
-    if (reducedMotion()) return;
-    element.animate(
-      [
-        { opacity: 0, transform: 'translateY(6px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: FADE_IN_MS, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
-    );
-  }
-
-  onPage(() => {
-    const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-writing-filter]')];
-    const groups = [...document.querySelectorAll<HTMLElement>('[data-writing-kind]')];
-    if (!cards.length) return;
-
-    const kindNow = (): Kind => (location.hash === '#reviews' ? 'reviews' : DEFAULT_KIND);
-    const save = (kind: Kind) =>
-      history.replaceState(history.state, '', `${location.pathname}${kind === DEFAULT_KIND ? '' : `#${kind}`}`);
-
-    /** Marks the picked card. */
-    const mark = (kind: Kind) =>
-      cards.forEach((card) =>
-        card.dataset.writingFilter === kind ? card.setAttribute('aria-current', 'true') : card.removeAttribute('aria-current'),
-      );
-
-    // each change gets a number, so a fade that finishes after a newer tap doesn't undo it
-    let latestChange = 0;
-
-    /** Shows one kind's list: instantly on load, with a fade after a tap. */
-    async function show(kind: Kind, animate: boolean) {
-      const change = ++latestChange;
-      mark(kind);
-      const coming = groups.filter((group) => group.dataset.writingKind === kind);
-      const going = groups.filter((group) => group.dataset.writingKind !== kind);
-      if (!animate) {
-        going.forEach((group) => (group.hidden = true));
-        coming.forEach((group) => (group.hidden = false));
-        return;
-      }
-      await Promise.all(going.filter((group) => !group.hidden).map(fadeOut));
-      if (change !== latestChange) return;
-      coming.filter((group) => group.hidden).forEach(fadeIn);
-    }
-
-    // ---------- taps: listened for on each card, not the document, so they run before Astro's router
-    // (its own document listener treats #reviews as a jump and scrolls, which is what the cards replace) ----------
-    const onClick = (event: MouseEvent) => {
-      event.preventDefault();
-      const kind = (event.currentTarget as HTMLElement).dataset.writingFilter as Kind;
-      save(kind);
-      void show(kind, true);
-    };
-    const onHashChange = () => void show(kindNow(), true);
-
-    void show(kindNow(), false);
-    cards.forEach((card) => card.addEventListener('click', onClick));
-    window.addEventListener('hashchange', onHashChange);
-    return () => {
-      cards.forEach((card) => card.removeEventListener('click', onClick));
-      window.removeEventListener('hashchange', onHashChange);
-    };
-  });
-</script>
 
 <style>
   /* ---------- the top: the same sizes as the Lab (.wrap.reviews in reviews.css sets the heading and lede) ---------- */
@@ -297,66 +205,18 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   .writing-top p {
     margin: 0;
   }
-  /* ---------- the filter: two cards side by side; the current one gets the accent ---------- */
-  .writing-filter {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .writing-filter-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    transition:
-      border-color 0.2s,
-      background 0.2s;
-  }
-  .writing-filter-card:hover {
-    border-color: var(--muted);
-  }
-  .writing-filter-card[aria-current='true'] {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  }
-  .writing-filter-name {
-    font: 600 15px/1.2 var(--font-display);
-    color: var(--fg);
-  }
-  /* one 20px line on both cards (the height of the icon row), so they're the same height */
-  .writing-filter-meta {
-    overflow: hidden;
-    font: 400 11px/20px var(--font-mono);
-    color: var(--muted);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  /* the reviews card's row of app icons */
-  .writing-filter-icons {
+  /* ---------- the reviews card's row of app icons ---------- */
+  .review-icons {
     display: flex;
     align-items: center;
     gap: 5px;
   }
-  .writing-filter-icons img,
-  .writing-filter-icons i {
+  .review-icons img,
+  .review-icons i {
     display: block;
     width: 20px;
     height: 20px;
     border-radius: 5px;
-    outline: 1px solid var(--icon-ring);
-    outline-offset: -1px;
-  }
-  .writing-filter-icons .writing-filter-meta {
-    margin-left: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .writing-filter-card {
-      transition: none;
-    }
   }
 
   /* ---------- the sign-up at the end: one line over it, no line under (the footer has its own) ---------- */
