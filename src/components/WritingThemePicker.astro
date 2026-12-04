@@ -1,0 +1,98 @@
+---
+// A menu for trying moods on the writing pages, shown on Vercel preview links and the dev server only (never on
+// aniqa.dev). Picking one sets data-writing-theme on <html>, which swaps the colours in tokens.css. The choice is
+// kept in this browser (localStorage), so it follows you from page to page; ?theme=lamplight in the address sets it
+// too, for sending a link. Delete this file, its line in Base.astro and the trial moods once a mood is chosen.
+const THEMES = [
+  { id: '', name: 'Sea glass (now)' },
+  { id: 'twilight', name: 'Twilight' },
+  { id: 'plum', name: 'Plum' },
+  { id: 'lamplight', name: 'Lamplight' },
+  { id: 'deep-water', name: 'Deep water' },
+  { id: 'ink', name: 'Ink' },
+  { id: 'paper', name: 'Paper (light)' },
+  { id: 'sage', name: 'Sage (light)' },
+];
+---
+
+{/* ---------- before the page draws: put the saved mood on <html>, so there's no flash of the old one ---------- */}
+<script is:inline>
+  (function () {
+    var KEY = 'writing-theme';
+    function saved() {
+      try {
+        var fromAddress = new URLSearchParams(location.search).get('theme');
+        if (fromAddress !== null) localStorage.setItem(KEY, fromAddress);
+        return localStorage.getItem(KEY) || '';
+      } catch (error) {
+        return '';
+      }
+    }
+    function apply() {
+      var theme = saved();
+      if (theme) document.documentElement.dataset.writingTheme = theme;
+      else delete document.documentElement.dataset.writingTheme;
+      var menu = document.querySelector('[data-writing-theme-menu]');
+      if (menu) menu.value = theme;
+    }
+    apply();
+    // view transitions swap <html>'s attributes for the next page's, so put the mood back after each one
+    document.addEventListener('astro:after-swap', apply);
+    document.addEventListener('astro:page-load', apply);
+  })();
+</script>
+
+<label class="theme-picker">
+  <span>Mood</span>
+  <select data-writing-theme-menu aria-label="Try a mood for the writing pages">
+    {THEMES.map((theme) => <option value={theme.id}>{theme.name}</option>)}
+  </select>
+</label>
+
+<script>
+  // ---------- picking a mood: save it and apply it straight away ----------
+  import { onPage } from '../scripts/page';
+
+  onPage(() => {
+    const menu = document.querySelector<HTMLSelectElement>('[data-writing-theme-menu]');
+    if (!menu) return;
+    const onChange = () => {
+      try {
+        localStorage.setItem('writing-theme', menu.value);
+      } catch {
+        // private browsing can refuse storage; the mood still changes on this page
+      }
+      if (menu.value) document.documentElement.dataset.writingTheme = menu.value;
+      else delete document.documentElement.dataset.writingTheme;
+    };
+    menu.addEventListener('change', onChange);
+    return () => menu.removeEventListener('change', onChange);
+  });
+</script>
+
+<style>
+  /* ---------- a small pill in the bottom-left corner, out of the way of the pet ---------- */
+  .theme-picker {
+    position: fixed;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font: 500 11px/1 var(--font-mono);
+    color: var(--muted);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  }
+  .theme-picker select {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming in when the menu opens */
+    color: var(--fg);
+  }
+</style>
