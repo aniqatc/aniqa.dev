@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the fog dusk of /writing */
+  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the sea glass dusk of /writing */
   mode: 'portfolio' | 'lab' | 'writing';
   /** page name; omit on the home pages */
   title?: string;
@@ -40,7 +40,7 @@ const imageAlt = ogImage
   : mode === 'lab'
     ? 'Lab. A digital sketchbook, on aniqa.dev'
     : 'Aniqa. I build small things for the web.';
-const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#3a4443' }[mode];
+const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1a1e1f' }[mode];
 ---
 
 <!doctype html>
