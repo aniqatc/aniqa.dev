@@ -1,6 +1,6 @@
 # aniqa.dev
 
-Aniqa's portfolio (`aniqa.dev`, dark) and lab (`aniqa.dev/lab`, light). One Astro 7 site, plain CSS, strict TypeScript, on Vercel. Every page is static except the likes, subscribe and launch sign-up APIs. The header switch is Now · Writing · Lab, three moods: night (`portfolio`), slate dusk (`writing`, for /writing, its posts and its reviews) and day (`lab`), set by `mode` on `Base.astro` with the colours in `tokens.css`. Every page shares one column, `--column` (720px) in `tokens.css`. `README.md` is the human guide; this file covers what isn't obvious from the code.
+Aniqa's portfolio (`aniqa.dev`, dark) and lab (`aniqa.dev/lab`, light). One Astro 7 site, plain CSS, strict TypeScript, on Vercel. Every page is static except the likes, subscribe and launch sign-up APIs. The header switch is Now · Writing · Lab, three moods: night (`portfolio`), fog dusk (`writing`, for /writing, its posts and its reviews) and day (`lab`), set by `mode` on `Base.astro` with the colours in `tokens.css`. Every page shares one column, `--column` (720px) in `tokens.css`. `README.md` is the human guide; this file covers what isn't obvious from the code.
 
 ## Commands
 
