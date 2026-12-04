@@ -63,3 +63,74 @@
   --pet-line: var(--pop);
   color-scheme: dark;
 }
+
+/* ---------- Trial moods for writing, picked with the theme menu on preview links only (WritingThemePicker.astro).
+   None of these show on aniqa.dev; delete the ones that lose once a mood is chosen. ---------- */
+:root[data-mode='writing'][data-writing-theme='twilight'] {
+  --bg: #1d1f33;
+  --surface: #26294a;
+  --line: #34365a;
+  --fg: #ecebf7;
+  --body: #d3d3e6;
+  --muted: #a3a4c4;
+  --accent: #b9b0f5;
+}
+:root[data-mode='writing'][data-writing-theme='plum'] {
+  --bg: #221a22;
+  --surface: #2c222c;
+  --line: #3d2f3c;
+  --fg: #f1e9ef;
+  --body: #dacfd7;
+  --muted: #b19fae;
+  --accent: #f0a6c2;
+}
+:root[data-mode='writing'][data-writing-theme='lamplight'] {
+  --bg: #1f1c19;
+  --surface: #28241f;
+  --line: #383229;
+  --fg: #efe9e1;
+  --body: #d8d0c5;
+  --muted: #a89d8f;
+  --accent: #f0bf74;
+}
+:root[data-mode='writing'][data-writing-theme='deep-water'] {
+  --bg: #0f1f22;
+  --surface: #16292d;
+  --line: #21373c;
+  --fg: #e4f0f1;
+  --body: #c8d8da;
+  --muted: #8eaab0;
+  --accent: #79d3e6;
+}
+:root[data-mode='writing'][data-writing-theme='ink'] {
+  --bg: #141a24;
+  --surface: #1b2330;
+  --line: #263042;
+  --fg: #e6ebf3;
+  --body: #cbd3df;
+  --muted: #93a0b4;
+  --accent: #9cc8f2;
+}
+:root[data-mode='writing'][data-writing-theme='paper'] {
+  --bg: #f4eee3;
+  --surface: #ece4d6;
+  --line: #e0d6c5;
+  --fg: #2a241c;
+  --body: #3f372c;
+  --muted: #76695a;
+  --accent: #b4532a;
+  --pet-line: var(--ink);
+  color-scheme: light;
+}
+:root[data-mode='writing'][data-writing-theme='sage'] {
+  --bg: #e8ede6;
+  --surface: #dee5db;
+  --line: #d2dacf;
+  --fg: #1e2620;
+  --body: #333d35;
+  --muted: #5f6d62;
+  --accent: #2f7a52;
+  --pet-line: var(--ink);
+  color-scheme: light;
+}
+
