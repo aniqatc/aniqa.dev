@@ -65,7 +65,8 @@
 }
 
 /* ---------- Trial moods for writing, picked with the theme menu on preview links only (WritingThemePicker.astro).
-   None of these show on aniqa.dev; delete the ones that lose once a mood is chosen. ---------- */
+   None of these show on aniqa.dev; delete the ones that lose once a mood is chosen.
+   Every one keeps the site's lagoon for its accent: --pop on the dark ones, --pop-lab on the light ones. ---------- */
 :root[data-mode='writing'][data-writing-theme='twilight'] {
   --bg: #1d1f33;
   --surface: #26294a;
@@ -73,7 +74,7 @@
   --fg: #ecebf7;
   --body: #d3d3e6;
   --muted: #a3a4c4;
-  --accent: #b9b0f5;
+  --accent: var(--pop);
 }
 :root[data-mode='writing'][data-writing-theme='plum'] {
   --bg: #221a22;
@@ -82,7 +83,7 @@
   --fg: #f1e9ef;
   --body: #dacfd7;
   --muted: #b19fae;
-  --accent: #f0a6c2;
+  --accent: var(--pop);
 }
 :root[data-mode='writing'][data-writing-theme='lamplight'] {
   --bg: #1f1c19;
@@ -91,7 +92,7 @@
   --fg: #efe9e1;
   --body: #d8d0c5;
   --muted: #a89d8f;
-  --accent: #f0bf74;
+  --accent: var(--pop);
 }
 :root[data-mode='writing'][data-writing-theme='deep-water'] {
   --bg: #0f1f22;
@@ -100,7 +101,7 @@
   --fg: #e4f0f1;
   --body: #c8d8da;
   --muted: #8eaab0;
-  --accent: #79d3e6;
+  --accent: var(--pop);
 }
 :root[data-mode='writing'][data-writing-theme='ink'] {
   --bg: #141a24;
@@ -109,7 +110,7 @@
   --fg: #e6ebf3;
   --body: #cbd3df;
   --muted: #93a0b4;
-  --accent: #9cc8f2;
+  --accent: var(--pop);
 }
 :root[data-mode='writing'][data-writing-theme='paper'] {
   --bg: #f4eee3;
@@ -118,7 +119,7 @@
   --fg: #2a241c;
   --body: #3f372c;
   --muted: #76695a;
-  --accent: #b4532a;
+  --accent: var(--pop-lab);
   --pet-line: var(--ink);
   color-scheme: light;
 }
@@ -129,8 +130,11 @@
   --fg: #1e2620;
   --body: #333d35;
   --muted: #5f6d62;
-  --accent: #2f7a52;
+  --accent: var(--pop-lab);
   --pet-line: var(--ink);
   color-scheme: light;
 }
 
+:root[data-mode='writing'][data-writing-theme='sea-glass-lagoon'] {
+  --accent: var(--pop);
+}
