@@ -59,6 +59,9 @@ const experiments = defineCollection({
     headsUp: z.string().optional(),
     v1: z.url().optional(), // the first version's full URL (a CodePen), shown as "v1 ↗" in Links
     favorite: z.boolean().default(false), // one of my favorites: pinned in the Favorites group at the top of the lab
+    // a post's slug (src/content/writing/<slug>) with the full story; the entry ends with "How I made it →" to it.
+    // The entry itself stays short (one paragraph); anything longer belongs in the post.
+    story: z.string().optional(),
   }),
 });
 
