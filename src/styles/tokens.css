@@ -1,4 +1,4 @@
-/* One site, three moods. Portfolio + case studies = night; writing = dusk (sea glass); lab archive, lab notes +
+/* One site, three moods. Portfolio + case studies = night; writing = dusk (fog); lab archive, lab notes +
    experiments = day.
    Base.astro sets data-mode on <html>. */
 :root {
@@ -50,16 +50,17 @@
   color-scheme: light;
 }
 
-/* dusk: /writing and its posts. Sea glass: a cool grey-green page with lagoon turned a little greener and softer
-   for the accent, and soft off-white text for long reading. The pet and the logo dot keep the site's lagoon. */
+/* dusk: /writing and its posts. Fog: a mid grey-green page, halfway between night and the lab's day, so the
+   switch reads dark → middle → light. Sea glass for the accent, soft off-white text for long reading. The pet and the
+   logo dot keep the site's lagoon. */
 :root[data-mode='writing'] {
-  --bg: #1a1e1f;
-  --surface: #222829;
-  --line: #313939;
-  --fg: #e7ecea;
-  --body: #ccd4d1;
-  --muted: #93a09c;
-  --accent: #8fd6c4;
+  --bg: #3a4443;
+  --surface: #435050;
+  --line: #52605e;
+  --fg: #eef1ef;
+  --body: #d6dedb;
+  --muted: #b3c0bc;
+  --accent: #a6e3d3;
   --pet-line: var(--pop);
   color-scheme: dark;
 }
