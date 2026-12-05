@@ -39,7 +39,7 @@ npm run new -- --yes --kind experiment --sketch none --title "World Clock" --typ
   --repo world-clock --summary "…"
 ```
 
-Then write `index.md` in Aniqa's voice (read `experiments/world-clock/index.md` first): Why I built it, What I learned (3–5 numbered, technique then what it did), and optionally Revisited. The voice rules and "don't invent facts" from the new-project skill apply.
+Then write `index.md` in Aniqa's voice (read `experiments/world-clock/index.md` first): one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. The voice rules and "don't invent facts" from the new-project skill apply.
 
 Go to section 4.
 
@@ -57,7 +57,7 @@ This creates `index.md` and a starter sketch that already runs. The starter is `
    - **`sketch.astro`:** plain HTML and a `<style>` block, rendered into the stage. A study's script goes in a `<script>` using `onPage()`, and looks for its own `[data-study="<slug>"]` first so it does nothing on other pages.
    - **Colours:** read them from the stage with `colours(stage)` (`src/lib/sketch.ts`), not from the page, so the sketch follows the lab theme and Night. With `themes: true`, return `recolor()` to read them again and redraw. CSS art and studies use `var(--bg)`, `var(--fg)`, `var(--accent)` and follow on their own.
    - **Extra files:** shaders and helpers can sit in the same folder.
-3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, Idea and Notes (numbered, N.1, N.2…). If it started somewhere else (a CodePen), add a Revisited section with R.1 linking the first version as "v1". Write in Aniqa's voice. Leave bracketed placeholders for anything only she knows.
+3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, and one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. If it started somewhere else (a CodePen), set `v1` to that URL (it shows as v1 ↗ in Links). Write in Aniqa's voice. Leave bracketed placeholders for anything only she knows.
 
 ## 4. Take the screenshot
 

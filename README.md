@@ -135,7 +135,7 @@ npm run new -- --kind project --title "Title" --slug slug
 ```
 
 1. Edit `src/content/projects/<slug>/index.md`. Fill in `released`, `type`, `stack`, `blurb`, `summary`, and `order`.
-2. Write `Why`, `What it does`, and `What I learned` in first person. Keep each point specific and short. Add `Hardest part` or dated `Revisited` only when you have something useful to add.
+2. Write `## Notes`: at most three short points in first person. That's the only section. A longer story goes in a post; set `story:` to its slug.
 3. Add the screenshot and alt text. The screenshot script captures the live site in dark mode.
 
 ### Lab note that links out
@@ -145,7 +145,7 @@ npm run new -- --kind experiment --sketch none --title "Title" --slug slug
 ```
 
 1. In `src/content/experiments/<slug>/index.md`, fill in `live` (the site host) and `repo` (the GitHub repository name, if public).
-2. Write `Why I built it` and `What I learned`. Keep the notes brief and specific. If this is a CodePen migration, put its URL in `v1` and describe the migration in `Revisited`.
+2. Write `## Notes`: at most three short points. If this is a CodePen migration, put its URL in `v1`.
 3. Run `npm run screenshots -- <slug>` to capture the live site in light mode. Add alt text describing the screenshot.
 
 ### On-site experiment
@@ -155,7 +155,7 @@ npm run new -- --kind experiment --sketch canvas --title "Title" --slug slug
 ```
 
 1. Choose `canvas`, `css`, `p5`, or `three` in `--sketch`. The scaffold creates `sketch.ts` for canvas, p5, and Three.js, or `sketch.astro` for CSS art. Install p5.js or Three.js if needed, then restart the dev server.
-2. In `index.md`, fill in the type, stack, summary, and optional `hint`. Write an `Idea` and a few short `Notes` about what you tried, tuned, or learned.
+2. In `index.md`, fill in the type, stack, summary, and optional `hint`. Write `## Notes`: at most three short points about what you tried, tuned, or learned.
 3. Set `stage: frame` for a fixed stage or `stage: fit` when the stage should grow with the sketch. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
 
 ### CSS or JavaScript study
@@ -165,8 +165,8 @@ npm run new -- --kind experiment --sketch study --title "Title" --slug slug
 ```
 
 1. Edit `sketch.astro` to build the study. Use the shared controls and styles in `src/styles/demo.css`.
-2. In `index.md`, set `type` to `CSS study` or `JS study`, and fill in the summary and hint. Write an `Idea` and `Notes` that explain the concept, the technique, and what you noticed while testing it.
-3. For a CodePen migration, put the original URL in `v1` and add a dated `Revisited` note. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
+2. In `index.md`, set `type` to `CSS study` or `JS study`, and fill in the summary and hint. Write `## Notes`: at most three short points on the concept, the technique, and what you noticed while testing it.
+3. For a CodePen migration, put the original URL in `v1`. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
 
 ### App review
 

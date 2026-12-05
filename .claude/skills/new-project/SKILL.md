@@ -45,19 +45,15 @@ npm run new -- --yes --kind project --title "Weather" --type Dashboard --stack "
 
 ## 3. Write the case study
 
-Replace the template text in `index.md`. Match the voice of the existing entries: read `projects/playground/index.md` and `projects/weather/index.md` first.
+Replace the template text in `index.md`. Match the voice of the existing entries: read `projects/rflect/index.md` and `experiments/weather/index.md` first.
 
 - **Voice:** first person, plain and specific. Short sentences. British spelling: practise (verb), colour, neighbourhood, recognise.
 - **blurb:** one line, about 15 words, for the card.
 - **summary:** two sentences on what it is and what you can do with it. No hype.
-- **Why:** the real reason, often what skill it was for. One short paragraph.
-- **What I learned:** 3–5 numbered items. Each names a technique, then what it let the project do: "Sharded search data: the 42 MB city list split into 520 files, so the browser only downloads the one for what you're typing."
-- **Hardest part** (optional): one problem and how it was solved.
-- **Revisited** (optional): dated items, "Oct 2026: what changed.", from the changelog or commits.
-- **What it does:** 3–4 one-line key features from the README's feature list, covering what the summary doesn't. Skip it when the project has its own parts section (Playground's widgets).
-- **Extra sections:** if the project is made of parts the README lists (Playground's eight widgets), add a `## The widgets`-style section after Why: a numbered list of `**Name**: what it does.` Any `##` heading becomes a section.
+- **Notes:** the only section. At most three numbered points, each a sentence or two: something to try, a detail people would miss, or how it was built. Pick them from the README: a key feature, a technique and what it let the project do ("Sharded search data: the 42 MB city list split into 520 files, so the browser only downloads the one for what you're typing."), or the hardest problem and how it was solved. No Why, What I learned, Hardest part or Revisited headings.
+- **story** (optional): the slug of a post about how she made it; the page ends with "How I made it →". The longer story (why, what she learned, later changes) goes there, in her own words, through the new-post skill.
 
-**Don't invent facts.** If the README doesn't say, write a `[bracketed note for Aniqa]` and list those gaps in your reply. Delete optional sections with nothing real to say.
+**Don't invent facts.** If the README doesn't say, write a `[bracketed note for Aniqa]` and list those gaps in your reply. Fewer than three notes is fine.
 
 ## 4. Take the screenshot
 

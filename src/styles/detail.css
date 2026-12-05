@@ -204,7 +204,7 @@
   padding-left: 1.2em;
   color: var(--body);
 }
-/* numbered lists: 01, 02… on case studies; L.1 / R.1 on lab notes; N.1 on experiments */
+/* numbered lists: 01, 02… by default; N.1, N.2… on the Notes of every lab entry and project */
 .sec ol {
   list-style: none;
   margin: 0;
@@ -228,17 +228,10 @@
   letter-spacing: 0.06em;
   color: var(--accent);
 }
-.d-nb [data-sec='what-i-learned'] ol > li::before {
-  content: 'L.' counter(n);
-}
-.d-nb [data-sec='revisited'] ol > li::before {
-  content: 'R.' counter(n);
-}
-.d-xp [data-sec='notes'] ol > li::before {
+.d-nb [data-sec='notes'] ol > li::before,
+.d-xp [data-sec='notes'] ol > li::before,
+.d-cs [data-sec='notes'] ol > li::before {
   content: 'N.' counter(n);
-}
-.d-xp [data-sec='revisited'] ol > li::before {
-  content: 'R.' counter(n);
 }
 
 /* ---------- Previous / next ---------- */

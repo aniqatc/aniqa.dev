@@ -12,16 +12,7 @@ screenshotAlt: 'Index Tiles in Day mode with tile 7 selected: five variable slid
 summary: Sixteen tiles use their index to set colour, angle, corner radius and spin timing. Adjust the shared values, pick a tile, and see how its properties are calculated.
 ---
 
-## Idea
-
-I wanted to see how one index could drive several CSS properties, and how changing the base hue and hue step shifts the HSL colors across all sixteen tiles.
-
 ## Notes
 
 1. Each tile gets a different `--i` value. `calc()` uses it to set the hue, angle, corner radius, spin duration and delay.
 2. Changing one shared value updates all sixteen tiles. Picking a tile shows the values behind its style.
-
-## Revisited
-
-1. Oct 2023: first made on CodePen ([v1](https://codepen.io/aniqatc/pen/dywwaWR)).
-2. Nov 2026: rebuilt for the lab with adjustable values and details for each tile.
