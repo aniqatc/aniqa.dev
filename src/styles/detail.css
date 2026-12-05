@@ -166,7 +166,7 @@
   transition: border-color 0.6s;
 }
 /* reviews, case studies, posts, lab notes and experiments: the heading sits above its text, no side column,
-   so the text runs the full width of the page (the side column left a wide empty margin on the left) */
+   and the text runs the full width of the column on every page, so they all line up the same way */
 .d-rv .sec,
 .d-cs .sec,
 .d-wr .sec,
@@ -185,7 +185,6 @@
 }
 .sec p {
   margin: 0;
-  max-width: 62ch;
   font-size: 14px;
   line-height: 1.7;
   color: var(--body);
@@ -203,24 +202,13 @@
 .sec ul {
   margin: 0;
   padding-left: 1.2em;
-  max-width: 64ch;
   color: var(--body);
-}
-/* case studies and posts: the text runs the full width of the column, not 62ch */
-.d-cs .sec p,
-.d-cs .sec ul,
-.d-cs .sec ol,
-.d-wr .sec p,
-.d-wr .sec ul,
-.d-wr .sec ol {
-  max-width: none;
 }
 /* numbered lists: 01, 02… on case studies; L.1 / R.1 on lab notes; N.1 on experiments */
 .sec ol {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 64ch;
   counter-reset: n;
 }
 .sec ol > li {
@@ -423,7 +411,6 @@ body.fs-lock {
   margin: 0;
 }
 .heads-up p:not(.label) {
-  max-width: 62ch;
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--body);
