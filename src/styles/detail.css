@@ -497,3 +497,27 @@ body.fs-lock {
   margin: 0;
 }
 
+/* ---------- a post from X (a quote ending in an x.com link, md-sections.mjs): a quiet card, not a pulled quote ---------- */
+.sec blockquote.x-post {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font: 400 15px/1.55 var(--font-body);
+  color: var(--fg);
+}
+.sec blockquote.x-post .x-post-by {
+  font: 400 11px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.sec blockquote.x-post .x-post-by a {
+  color: var(--muted);
+  border: 0;
+}
+.sec blockquote.x-post .x-post-by a:hover {
+  color: var(--accent);
+}
+

@@ -307,6 +307,34 @@ const isItalicLine = (node) => {
 
 /** @type {import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins'][number]} */
 // This plugin processes the Markdown AST to wrap each `## Heading` and its following content in a `<section>` element.
+// ---------- A post from X: a quote whose last line is a link to x.com (or twitter.com) ----------
+// > The post's words, pasted in.
+// >
+// > [@aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
+// becomes a quiet card (styled in detail.css): the words, then the handle and date as a link that opens the post on
+// X in a new tab. No script from X, so nothing tracks readers and it matches the page in both moods.
+const X_LINK = /^https?:\/\/(www\.)?(x|twitter)\.com\//i;
+
+/**
+ * Marks a quote as a post from X when its last paragraph holds a link to x.com, and sets that link to open in a
+ * new tab with ↗ after it.
+ * @param quote A blockquote element.
+ * @returns The same quote, marked or not.
+ */
+const asPostFromX = (quote) => {
+  const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
+  const byline = paragraphs.at(-1);
+  const link = byline?.children.find(
+    (child) => child.type === 'element' && child.tagName === 'a' && X_LINK.test(String(child.properties?.href ?? '')),
+  );
+  if (!link || paragraphs.length < 2) return quote;
+  quote.properties = { ...quote.properties, className: ['x-post'] };
+  byline.properties = { ...byline.properties, className: ['x-post-by'] };
+  link.properties = { ...link.properties, target: '_blank', rel: 'noopener' };
+  link.children.push({ type: 'text', value: ' ↗' });
+  return quote;
+};
+
 export const sections = {
   name: 'sections',
   // This hook is called after the Markdown AST has been processed
@@ -317,7 +345,8 @@ export const sections = {
     // Iterate over each child node of the root
     for (const child of root.children) {
       // Create a plain copy of the current child node.
-      const node = plain(child);
+      let node = plain(child);
+      if (node.type === 'element' && node.tagName === 'blockquote') node = asPostFromX(node);
 
       // If the node is an `h2` heading, start a new section.
       if (node.type === 'element' && node.tagName === 'h2') {

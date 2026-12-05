@@ -22,6 +22,12 @@ A normal paragraph, written the way I talk. Short sentences read best on a phone
 
 > A quote, for something someone said, or a line from a review worth pulling out on its own.
 
+## A post from X
+
+> This is how a post from X shows up: its words in a quiet card, with the handle and date underneath linking to it.
+>
+> [@aniqatc · Dec 5, 2026](https://x.com/aniqatc)
+
 ## One picture
 
 ![The Little Doors calendar open from the menu bar, 25 doors in red, green and gold](./screen.png)
