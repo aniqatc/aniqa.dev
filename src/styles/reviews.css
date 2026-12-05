@@ -325,18 +325,23 @@
 .d-rv .sec .update-tag {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   box-sizing: border-box;
-  height: 20px;
+  height: 18px;
   margin: 0 1px 0 4px;
-  padding: 0 8px;
+  padding: 0 6px;
   vertical-align: middle;
   transform: translateY(-1px);
-  border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--accent) 8%, transparent);
-  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--fg);
   font: 500 10.5px/1 var(--font-mono);
   white-space: nowrap;
+}
+/* the word ("Fixed", "Shipped") in the accent, then the version in the text colour */
+.d-rv .sec .update-tag b {
+  font-weight: 500;
+  color: var(--accent);
 }
 
 /* a clip (<video>) under a point gets the same frame */

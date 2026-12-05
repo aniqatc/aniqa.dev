@@ -117,11 +117,16 @@ const updateTag = (node) => {
     return undefined;
   const text = node.children[0].value.trim();
   if (!UPDATE_TAG.test(text)) return undefined;
+  // "Fixed in 1.3.7" → the word ("Fixed", in the accent) and the version, in a small outlined tag
+  const [, word, version] = /^(\S+)\s+in\s+(.+)$/.exec(text) ?? [, text, ''];
   return {
     type: 'element',
     tagName: 'span',
-    properties: { className: ['update-tag'] },
-    children: [{ type: 'text', value: `${text} ✓` }],
+    properties: { className: ['update-tag'], title: text },
+    children: [
+      { type: 'element', tagName: 'b', properties: {}, children: [{ type: 'text', value: word }] },
+      { type: 'text', value: version },
+    ],
   };
 };
 
@@ -210,14 +215,17 @@ const LEADING_JOINER = /^(and|but|so|or|then)\s+/i;
 
 /**
  * Takes the words a picture note underlines off the end of what comes before it, and returns them.
- *   - an **bold** or _italic_ bit right before it, like "**Tools.**" or "_(I won't)_": that whole bit
+ *   - an **bold** or _italic_ bit right before it, like "**Tools.**" or "_(I won't)_", or an update tag like
+ *     `Fixed in 1.3.7`: that whole bit
  *   - otherwise the phrase at the end of the text before it: back to the last comma, full stop or bracket, without a
  *     leading "and" or "but", and at most MAX_NOTE_WORDS words
  * @param out The children so far; the words are removed from the end of it.
  * @returns The nodes to underline, or [] when there are none (a line that starts with the picture, or code before it).
  */
 const wordsForNote = (out) => {
-  const isFormatted = (node) => node?.type === 'element' && ['em', 'strong'].includes(node.tagName);
+  const isFormatted = (node) =>
+    node?.type === 'element' &&
+    (['em', 'strong'].includes(node.tagName) || node.properties.className?.includes('update-tag'));
   const last = out.at(-1);
   if (isFormatted(last)) return [out.pop()];
   if (last?.type === 'text' && /^\s+$/.test(last.value) && isFormatted(out.at(-2))) {
@@ -245,7 +253,15 @@ const wordsForNote = (out) => {
  */
 const asWordsNote = (note, words) => ({
   ...note,
-  properties: { ...note.properties, className: ['picture-note', 'picture-note-words'] },
+  properties: {
+    ...note.properties,
+    // an update tag keeps its own box instead of the dotted line (pictures.css)
+    className: [
+      'picture-note',
+      'picture-note-words',
+      ...(words[0].properties?.className?.includes('update-tag') ? ['picture-note-tag'] : []),
+    ],
+  },
   children: [...words, note.children.find((child) => child.tagName === 'img')],
 });
 

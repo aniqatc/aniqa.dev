@@ -146,6 +146,13 @@
     content: none;
   }
 }
+:is(.d-rv, .d-cs, .d-wr) .sec .picture-note.picture-note-tag {
+  padding-bottom: 0;
+  background-image: none;
+}
+:is(.d-rv, .d-cs, .d-wr) .sec .picture-note.picture-note-tag:hover .update-tag {
+  border-color: var(--accent);
+}
 /* a chip with the punctuation after it (md-sections.mjs), so a line never starts with a full stop */
 :is(.d-rv, .d-cs, .d-wr) .sec .picture-note-glue {
   white-space: nowrap;
