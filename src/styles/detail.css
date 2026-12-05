@@ -165,7 +165,9 @@
   border-top: 1px solid var(--line);
   transition: border-color 0.6s;
 }
-/* case studies, lab notes and experiments: the heading sits above its text, no side column */
+/* reviews, case studies, posts, lab notes and experiments: the heading sits above its text, no side column,
+   so the text runs the full width of the page (the side column left a wide empty margin on the left) */
+.d-rv .sec,
 .d-cs .sec,
 .d-wr .sec,
 .d-nb .sec,
