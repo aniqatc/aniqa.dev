@@ -120,14 +120,20 @@
   background: none;
   color: var(--fg);
   font: inherit;
-  text-decoration: underline dotted var(--accent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+  /* the dotted line is drawn as a background, not text-decoration, so it looks the same in every browser
+     (Safari draws a thin dotted underline very faintly) and follows the words onto a second line */
+  padding-bottom: 3px;
+  background-image: radial-gradient(circle, var(--accent) 1.1px, transparent 1.5px);
+  background-position: 0 100%;
+  background-size: 5px 3px;
+  background-repeat: repeat-x;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   transition: color 0.15s;
 }
 :is(.d-rv, .d-cs, .d-wr) .sec .picture-note.picture-note-words:hover,
 :is(.d-rv, .d-cs, .d-wr) .sec .picture-note.picture-note-words:focus-visible {
-  background: none;
+  border-color: transparent;
   color: var(--accent);
 }
 :is(.d-rv, .d-cs, .d-wr) .sec .picture-note.picture-note-words:focus-visible {
