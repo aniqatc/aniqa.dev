@@ -66,7 +66,7 @@ const { name, line, more, button, logo, brand } = await plugFor(slug);
 </aside>
 
 <style>
-  /* ---------- one row: icon, words, button (stacked on phones) ---------- */
+  /* ---------- one row: icon, words, button, in a box tinted with the app's colour ---------- */
   .plug {
     display: flex;
     align-items: center;
@@ -107,8 +107,18 @@ const { name, line, more, button, logo, brand } = await plugFor(slug);
     color: var(--body);
     white-space: nowrap;
   }
+  /* a launch's line is just the price: small mono, like the dates in the lists */
+  .plug:has(.plug-icon) .plug-blurb {
+    font: 400 11px/1.4 var(--font-mono);
+  }
+  /* one row on every screen: icon, name and price, then the button; a long project blurb may wrap under it */
+  .plug-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   @media (max-width: 560px) {
-    .plug {
+    .plug:not(:has(.plug-icon)) {
       flex-wrap: wrap;
     }
   }
