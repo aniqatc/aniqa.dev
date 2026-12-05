@@ -28,6 +28,9 @@ const STYLE = `
 .stage.fs .fw-opts .fw-fs{display:inline-block}
 .fw-opts [data-fw="fs-pause"]{margin-left:auto}
 .fw button:focus-visible,.fw input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* on a night page the scene's paper fades into the dark (detail.css), so the strip under it takes the night colours */
+:root:is([data-theme='night'],:not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night) .fw{background:transparent}
+:root:is([data-theme='night'],:not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night) .fw-ctl{--bg:#16151b;--line:#2e2b37;--fg:#ebe7f0;--muted:#9690a3;--accent:var(--pop);color:var(--fg);background:transparent;border-top-color:transparent;color-scheme:dark}
 @media (max-width:640px){.fw-ctl{padding:6px 10px 2px}.fw-row{gap:8px}.fw-when{min-width:0}.fw-date{font-size:13px}.fw .fw-opts{gap:0 10px;font-size:9.5px;letter-spacing:.06em}}
 `;
 
