@@ -484,3 +484,16 @@ body.fs-lock {
   font: inherit;
   color: inherit;
 }
+
+/* ---------- a quote in a post, review or case study: a pulled-out line, a little larger, with an accent bar ---------- */
+.sec blockquote {
+  margin: 8px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--accent);
+  font: 500 18px/1.5 var(--font-display);
+  color: var(--fg);
+}
+.sec blockquote p {
+  margin: 0;
+}
+
