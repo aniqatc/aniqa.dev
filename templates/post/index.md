@@ -41,7 +41,8 @@ Two pictures in one paragraph sit side by side, for phone screens:
 ![The first screen](./phone-1.png) ![The second screen](./phone-2.png)
 _One caption for both_
 
-A picture note is a small chip in the line that opens the picture ![What's in it](./detail.png 'note: its caption').
+A picture note: the words right before it open the picture, with a dotted underline (the phrase back to the last
+comma, up to six words, or a **bold** bit right before it) ![What's in it](./detail.png 'note: its caption').
 
 A looping clip plays like a GIF while it's on screen; the picture is its still. Keep clips in public/ (H.264, about 960px
 wide):

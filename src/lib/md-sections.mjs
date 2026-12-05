@@ -21,9 +21,11 @@ const isExternalLink = (node) =>
   /^https?:\/\//.test(String(node.properties.href ?? '')) &&
   !/^https?:\/\/(www\.)?aniqa\.dev(\/|$)/.test(String(node.properties.href));
 
-// A picture note: an image whose title is "note" (or "note: its caption") becomes a small chip in the line of
-// text that opens the picture full size (ImageLightbox.astro), instead of a framed picture under the point.
-// The <img> stays inside the chip, hidden, so Astro still finds and processes the file.
+// A picture note: an image whose title is "note" (or "note: its caption") opens the picture full size
+// (ImageLightbox.astro) from the words right before it, instead of a framed picture under the point. Those words get
+// a dotted accent underline (see wordsForNote below for which words). With no words before it (a line that starts
+// with the picture, or code right before it) it's a small picture chip instead.
+// The <img> stays inside, hidden, so Astro still finds and processes the file.
 const PICTURE_NOTE_TITLE = /^note(?::\s*(.*))?$/s;
 
 const PICTURE_ICON = {
@@ -173,28 +175,14 @@ const glueNotes = (children) => {
       out.push(n);
       continue;
     }
-    const glued = [];
-    // the last word of the text before, with its space before the chip, or a whole _italic_ or **bold** bit
-    // right before it, like "(I won't)"
-    const before = out.at(-1);
-    if (before?.type === 'element' && ['em', 'strong'].includes(before.tagName)) {
-      glued.push(out.pop());
-    } else if (
-      before?.type === 'text' &&
-      /^\s+$/.test(before.value) &&
-      ['em', 'strong'].includes(out.at(-2)?.tagName)
-    ) {
-      glued.push(...out.splice(-2));
-    } else if (before?.type === 'text') {
-      const match = /\S+\s*$/.exec(before.value);
-      if (match) {
-        before.value = before.value.slice(0, match.index);
-        if (!before.value) out.pop();
-        glued.push({ type: 'text', value: match[0] });
-      }
+    // ---------- the words before it open the picture ----------
+    const words = wordsForNote(out);
+    if (words.length) {
+      out.push(asWordsNote(n, words));
+      continue;
     }
-    glued.push(n);
-    // punctuation straight after the chip: . , : ; ) and the like
+    // ---------- no words: a chip, kept with the punctuation after it so a line never starts with a full stop ----------
+    const glued = [n];
     const after = children[i + 1];
     if (after?.type === 'text') {
       const match = /^[.,:;!?)\]…’”]+/.exec(after.value);
@@ -213,6 +201,53 @@ const glueNotes = (children) => {
   }
   return out;
 };
+
+// the most words a note underlines when it takes them from plain text: enough for a phrase, not a sentence
+const MAX_NOTE_WORDS = 6;
+// a phrase starts after one of these, so "…overwhelm me, but each one is opt-in" underlines "each one is opt-in"
+const PHRASE_BREAK = /[.,;:!?()—–]/;
+const LEADING_JOINER = /^(and|but|so|or|then)\s+/i;
+
+/**
+ * Takes the words a picture note underlines off the end of what comes before it, and returns them.
+ *   - an **bold** or _italic_ bit right before it, like "**Tools.**" or "_(I won't)_": that whole bit
+ *   - otherwise the phrase at the end of the text before it: back to the last comma, full stop or bracket, without a
+ *     leading "and" or "but", and at most MAX_NOTE_WORDS words
+ * @param out The children so far; the words are removed from the end of it.
+ * @returns The nodes to underline, or [] when there are none (a line that starts with the picture, or code before it).
+ */
+const wordsForNote = (out) => {
+  const isFormatted = (node) => node?.type === 'element' && ['em', 'strong'].includes(node.tagName);
+  const last = out.at(-1);
+  if (isFormatted(last)) return [out.pop()];
+  if (last?.type === 'text' && /^\s+$/.test(last.value) && isFormatted(out.at(-2))) {
+    out.pop();
+    return [out.pop()];
+  }
+  if (last?.type !== 'text') return [];
+  const text = last.value.replace(/\s+$/, '');
+  const breakAt = Math.max(...[...text].map((character, index) => (PHRASE_BREAK.test(character) ? index : -1)));
+  let phrase = text.slice(breakAt + 1).trimStart().replace(LEADING_JOINER, '');
+  const allWords = phrase.split(/\s+/).filter(Boolean);
+  if (!allWords.length) return [];
+  phrase = allWords.slice(-MAX_NOTE_WORDS).join(' ');
+  const kept = text.slice(0, text.lastIndexOf(phrase));
+  if (kept) last.value = kept;
+  else out.pop();
+  return [{ type: 'text', value: phrase }];
+};
+
+/**
+ * Turns a picture note chip into underlined words: the words, then the hidden picture.
+ * @param note The chip from pictureNote().
+ * @param words The nodes from wordsForNote().
+ * @returns The note, ready to go in the line.
+ */
+const asWordsNote = (note, words) => ({
+  ...note,
+  properties: { ...note.properties, className: ['picture-note', 'picture-note-words'] },
+  children: [...words, note.children.find((child) => child.tagName === 'img')],
+});
 
 // Creates a plain copy of a node, with external links modified to open in a new tab.
 const plain = (n) => {
