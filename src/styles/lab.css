@@ -67,7 +67,7 @@
 .year {
   margin: 0;
   padding: 40px 4px 10px;
-  border-bottom: 1px solid var(--fg);
+  border-bottom: 1px solid var(--rule);
   transition: border-color 0.6s;
 }
 .year:first-of-type {
@@ -208,108 +208,9 @@
   color: var(--fg);
 }
 
-/* the dashed next-entry row closes the list, so the oldest row drops its line */
+/* the sign-up row's own line closes the list, so the oldest row drops its line */
 .archive ol:last-of-type .row:last-child {
   border-bottom: 0;
-}
-
-/* ---------- Next entry: the list ends with an email sign-up ---------- */
-.next-entry {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-  column-gap: 16px;
-  align-items: center;
-  margin-top: 6px;
-  padding: 12px 12px 12px 3px;
-  border: 1px dashed var(--line);
-  background: var(--surface);
-}
-/* lines up with the title, like the numbers in the rows above */
-.next-entry-number {
-  align-self: start;
-  font: 400 10px/calc(14.5px * 1.2) var(--font-mono);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.next-entry-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.next-entry-title {
-  font: 500 14.5px/1.2 var(--font-body);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.next-entry-note {
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.next-entry-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.next-entry-email {
-  width: 200px;
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 12.5px var(--font-body);
-}
-.next-entry-email::placeholder {
-  color: var(--muted);
-}
-.next-entry-email:focus-visible,
-.next-entry-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.next-entry-button {
-  height: 34px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--fg);
-  color: var(--bg);
-  font: 500 10px/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-/* while the address is on its way */
-.next-entry-button:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-.next-entry-button:hover {
-  background: var(--accent);
-}
-/* the same height as the field, so the row doesn't move when it swaps in */
-.next-entry-thanks[hidden] {
-  display: none;
-}
-/* it takes the form's place in the grid, and the heart stays on the same line as the words */
-.next-entry-thanks {
-  grid-column: 3;
-  display: block;
-  align-content: center;
-  min-height: 34px;
-  font: 500 10.5px/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-.next-entry-thanks .signup-heart {
-  display: inline-block;
-  margin-left: 6px;
 }
 
 /* ---------- Floating preview (desktop only) ---------- */
@@ -381,9 +282,6 @@
   .row {
     grid-template-columns: 2rem minmax(0, 1fr) 3rem 7.5rem 2.75rem;
   }
-  .next-entry {
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
-  }
   .row .k {
     display: none;
   }
@@ -402,21 +300,6 @@
   }
   .shelf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* the form wraps under the text */
-  .next-entry {
-    grid-template-columns: 1.4rem minmax(0, 1fr);
-    column-gap: 8px;
-    row-gap: 12px;
-  }
-  .next-entry-form,
-  .next-entry-thanks {
-    grid-column: 2;
-  }
-  .next-entry-email {
-    flex: 1;
-    width: auto;
-    min-width: 0;
   }
   .row .t {
     font-size: 14px;

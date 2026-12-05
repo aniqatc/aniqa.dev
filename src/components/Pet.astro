@@ -35,7 +35,7 @@
     background: radial-gradient(closest-side, rgba(0, 0, 0, 0.4), transparent);
     pointer-events: none;
   }
-  :root[data-mode='lab'] .pet-shadow {
+  :root:is([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .pet-shadow {
     background: radial-gradient(closest-side, rgba(0, 0, 0, 0.2), transparent);
   }
 
@@ -106,7 +106,7 @@
     animation: trail-fall 1.6s ease-in forwards;
   }
   /* white flakes would vanish on the light lab, so they get the pet's lightest shade and a faint edge */
-  :root[data-mode='lab'] .pet-trail-snow {
+  :root:is([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .pet-trail-snow {
     background: var(--pet-light);
     box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 25%, transparent);
   }

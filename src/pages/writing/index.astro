@@ -1,10 +1,10 @@
 ---
 // /writing: everything Aniqa writes, as plain lists. Posts first, by year, newest at the top; then the app reviews,
 // each with its app's icon (the old /reviews page forwards to #reviews). It ends with the sign-up for new posts
-// and reviews. Every row is the same: the name on the left, the day on the right, a hairline between rows.
+// and reviews (SignupRow.astro). Every row is the same: the name on the left, the day on the right, a hairline between rows.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import SignupBox from '../../components/SignupBox.astro';
+import SignupRow from '../../components/SignupRow.astro';
 import { getReviews, logoFor, reviewHref } from '../../lib/reviews';
 import { getPosts, type Post } from '../../lib/writing';
 
@@ -86,12 +86,7 @@ const fullDay = (date: string) =>
     }
 
     {/* ---------- the call to action: new posts and reviews by email ---------- */}
-    <SignupBox
-      heading="Get new posts"
-      text="New posts and app reviews in your inbox, or follow along by RSS at the bottom of the page."
-      placeholder="Your email"
-      tag="writing"
-    />
+    <SignupRow label="Updates" tag="writing" thanks="Thanks! You’ll get the next one." />
   </main>
 </Base>
 

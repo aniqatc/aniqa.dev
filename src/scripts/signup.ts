@@ -1,4 +1,4 @@
-// The email sign-ups (UpdatesSignup on the portfolio intro and /writing, NextEntry at the end of the lab).
+// The email sign-ups (UpdatesSignup: the portfolio intro, and SignupRow at the end of /writing and the lab).
 // Each form is marked with data-signup, and its parts with data-signup-email, -fields, -button and -thanks.
 //
 // A valid address goes to /api/subscribe (src/pages/api/subscribe.ts), which adds it to Buttondown with the
