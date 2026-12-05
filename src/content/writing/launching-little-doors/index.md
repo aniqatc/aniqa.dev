@@ -8,9 +8,8 @@ launch:
   name: 'Little Doors: Christmas'
   logo: ./logo.png
   brand: '#c0392b'
-  price: '$2.99'
-  # TODO(Aniqa): change when the 100 launch keys are gone (then $5.99; Golden Key $5.99 now, $10.99 after)
-  priceNote: 'Launch price, first 100 keys'
+  price: '$5.99'
+  priceNote: 'Sale'
   requires: 'macOS 13 or later'
   getUrl: https://littledoors.app/christmas
   getLabel: 'Get it on sale'
