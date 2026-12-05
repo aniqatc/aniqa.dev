@@ -5,6 +5,7 @@ stack: Pointer Events / JS
 released: 2023-11
 updated: 2026-11-06
 stage: fit
+themes: true # its colours all come from the stage, so it follows the site's light / dark button
 v1: https://codepen.io/aniqatc/pen/NWodPMO
 hint: Drag the ball · turn the offset off
 screenshotAlt: 'Drag and Drop’s stage: Grab offset, Keep inside and Throw checkboxes above a dotted board with a ball in the middle, its top-left corner marked with its left and top.'
