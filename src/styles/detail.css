@@ -298,7 +298,7 @@
    the dark at the edges. CSS art and studies keep their light box. Our street's own controls take the night
    colours (scene.js). ---------- */
 :root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night):has(canvas) {
-  border-color: transparent;
+  border-color: #2e2b37; /* night's --line: the stage itself carries day colours */
   background: transparent;
 }
 :root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night) canvas {
