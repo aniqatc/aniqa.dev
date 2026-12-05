@@ -42,7 +42,7 @@ const fullDay = (date: string) =>
       {
         postYears.map(([year, yearPosts]) => (
           <section class="writing-year" aria-label={year}>
-            <h3 class="writing-year-label">{year}</h3>
+            <h3 class="writing-year-label writing-list-head">{year}</h3>
             <ol class="writing-rows">
               {yearPosts.map((post) => (
                 <li>
@@ -62,7 +62,7 @@ const fullDay = (date: string) =>
     {
       reviews.length > 0 && (
         <section class="writing-section" id="reviews" aria-labelledby="reviews-h">
-          <h2 class="label" id="reviews-h">App reviews</h2>
+          <h2 class="label writing-list-head" id="reviews-h">App reviews</h2>
           <ol class="writing-rows">
             {reviews.map((review) => {
               const logo = logoFor(review);
@@ -127,7 +127,18 @@ const fullDay = (date: string) =>
   .writing-year {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+  }
+  .writing-year + .writing-year {
+    margin-top: 22px;
+  }
+  /* the label right above a list (a year, App reviews) gets the darker rule, like the Lab's years */
+  .writing-list-head {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.6s;
+  }
+  .writing-section > .writing-list-head {
+    margin-bottom: -18px; /* sit on the list, not the section's gap */
   }
   .writing-year-label {
     margin: 0;
@@ -140,15 +151,14 @@ const fullDay = (date: string) =>
     color: var(--muted);
   }
 
-  /* ---------- a row: the name on the left, the day on the right, a hairline above each ---------- */
+  /* ---------- a row: the name on the left, the day on the right, a hairline under each ---------- */
   .writing-rows {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--line);
   }
   .writing-rows > li {
-    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
   .writing-row {
     display: flex;
