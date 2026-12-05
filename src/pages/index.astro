@@ -6,16 +6,8 @@ import NowBuilding from '../components/NowBuilding.astro';
 import UpdatesSignup from '../components/UpdatesSignup.astro';
 import { SHIPPED } from '../lib/now';
 import { getImage } from 'astro:assets';
-import { getLab, getSelected, real } from '../lib/projects';
+import { getLab, real } from '../lib/projects';
 import { screenshotFor } from '../lib/screenshots';
-
-// The Work row: Selected work (src/content/projects), each linking to its case study, in the same dotted list as
-// Shipped and Building
-const selectedWork = (await getSelected()).map((project) => ({
-  title: project.data.title,
-  blurb: project.data.blurb,
-  href: `/work/${project.id}`,
-}));
 
 // The Lab row: a folder with the two newest lab screenshots peeking out, tinted mint so they sit on the dark page
 const FOLDER_PAGES = 2;
@@ -33,7 +25,7 @@ const folderImages = (
 
 ---
 
-{/* Home: just the intro, centred on the page: Shipped, Building, Work (Selected work), Writing, and the Lab row
+{/* Home: just the intro, centred on the page: Shipped (with Selected work), Building, Writing, and the Lab row
     with a folder of its newest screenshots peeking out. */}
 <Base mode="portfolio">
   <main class="wrap pf">
@@ -46,9 +38,8 @@ const folderImages = (
       </p>
       <p class="intro-role label">Software engineer in New York</p>
       <dl class="intro-list">
-        <NowBuilding label="Shipped" items={SHIPPED} />
+        <NowBuilding label="Shipped" items={SHIPPED} marker="check" />
         <NowBuilding />
-        <NowBuilding label="Work" items={selectedWork} />
         <LatestWriting />
         <div class="intro-row lab-row">
           <dt class="label">Lab</dt>

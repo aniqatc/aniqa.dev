@@ -165,8 +165,10 @@ const writing = defineCollection({
     announce: z.boolean().default(false),
     // a project's slug (src/content/projects/<slug>) to end the post with a small card for it, e.g. weather
     plug: z.string().optional(),
-    // ---------- A launch post: something people buy. Ends the post with LaunchCard.astro: the app's icon, name and
-    // price, Get it / Gift it, and an email sign-up to its own Loops list. Files sit next to index.md. ----------
+    // ---------- A launch post: something people buy. Ends the post with its app's small card (PostPlug.astro): the
+    // icon in a box tinted with `brand`, `shortName` (else `name`), the price line and Get it ↗. Other posts show the
+    // same card with `plug: <this post's slug>`. Files sit next to index.md. `giftUrl` and `signup` (a Loops list,
+    // src/pages/api/launch-signup.ts) are kept for a launch that wants them back; nothing shows them now. ----------
     launch: z
       .object({
         name: z.string(), // the product's name, e.g. "Little Doors: Christmas"
