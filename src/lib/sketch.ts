@@ -19,7 +19,7 @@
 //   };
 // }
 //
-// With `themes: true` in index.md the page has a Day / Night switch: read colours with colours(stage)
+// With `themes: true` in index.md the stage follows the site's light / dark button: read colours with colours(stage)
 
 // The Sketch interface defines the lifecycle methods that a sketch can implement.
 export interface Sketch {

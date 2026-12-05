@@ -81,7 +81,7 @@
 }
 
 /* ---------- a lab sketch's stage keeps its real, daytime colours whatever the page's mood, so a picture like Our
-   street never gets turned dark; a stage switched to Night with its own Day / Night buttons (themes: true) gets
+   street never gets turned dark; a stage made for both moods (themes: true) follows the site and gets
    .night and the night colours above. ---------- */
 .stage:not(.night) {
   --bg: #f1efea;
