@@ -6,13 +6,13 @@ tags: [Mac, Launch]
 # ---------- the card at the end: Get it, Gift it, and the next edition's email list ----------
 launch:
   name: 'Little Doors: Christmas'
+  shortName: 'Little Doors'
   logo: ./logo.png
   brand: '#c0392b'
   price: '$5.99'
   priceNote: 'Sale'
   requires: 'macOS 13 or later'
   getUrl: https://littledoors.app/christmas
-  getLabel: 'Get it on sale'
   giftUrl: https://littledoors.app/christmas/gift
   signup:
     loopsList: cmwl2qnl501vv0j0p4h3g896h # Loops: "New editions and updates"
