@@ -310,50 +310,35 @@ h1 .dot.peek {
   align-items: center;
   gap: 20px;
 }
-.switch {
+.nav-links {
   display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 500 11.5px/1 var(--font-mono);
+  gap: 18px;
+  font: 500 12px/1 var(--font-mono);
   letter-spacing: 0.04em;
-  transition: border-color 0.6s;
 }
-.switch a {
-  padding: 7px 13px;
-  border-radius: 999px;
+.nav-links a {
+  padding: 6px 0 5px;
+  border-bottom: 1.5px solid transparent;
   color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
-.switch a:hover {
+.nav-links a:hover {
   color: var(--fg);
 }
-/* three tabs (Now · Writing · Lab) and the theme button on a narrow phone: a little tighter, and GitHub ↗ steps
-   aside (it's in Contact in the footer), so everything fits on one line */
+.nav-links a[aria-current='page'] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+/* a narrow phone: the links a little closer, so they and the theme button fit on one line */
 @media (max-width: 420px) {
   .nav {
-    gap: 10px;
+    gap: 14px;
   }
-  .switch a {
-    padding: 7px 10px;
+  .nav-links {
+    gap: 14px;
   }
-  .gh {
-    display: none;
-  }
-}
-.switch a[aria-current='page'] {
-  background: var(--fg);
-  color: var(--bg);
-  transition:
-    background-color 0.6s,
-    color 0.6s;
-}
-.gh {
-  font: 500 11.5px/1 var(--font-mono);
-  color: var(--muted);
-}
-.gh:hover {
-  color: var(--accent);
 }
 @keyframes wig {
   0%,
@@ -574,9 +559,6 @@ footer a:hover {
   }
 }
 @media (max-width: 520px) {
-  .gh {
-    display: none;
-  }
   /* phone footer: the links in one centered row, with © and RSS under them */
   footer .wrap {
     justify-content: center;

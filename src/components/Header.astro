@@ -1,7 +1,6 @@
 ---
 import Pet from './Pet.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { CONTACT } from '../lib/contact';
 
 interface Props {
   mode: 'portfolio' | 'lab' | 'writing';
@@ -19,23 +18,12 @@ const onWriting = Astro.url.pathname.startsWith('/writing');
       <i aria-hidden="true" title="Click me"></i>aniqa.dev
     </a>
     <nav class="nav" aria-label="Site">
-      <span class="switch">
-        <a
-          href="/"
-          aria-current={onLab || onWriting ? undefined : 'page'}
-        >
-          Now
-        </a>
-        <a href="/writing" aria-current={onWriting ? 'page' : undefined}>
-          Writing
-        </a>
-        <a href="/lab" aria-current={onLab ? 'page' : undefined}>
-          Lab
-        </a>
+      {/* plain links; the page you're on is bright with an accent underline */}
+      <span class="nav-links">
+        <a href="/" aria-current={onLab || onWriting ? undefined : 'page'}>Now</a>
+        <a href="/writing" aria-current={onWriting ? 'page' : undefined}>Writing</a>
+        <a href="/lab" aria-current={onLab ? 'page' : undefined}>Lab</a>
       </span>
-      <a class="gh" href={CONTACT.github} target="_blank" rel="noopener">
-        GitHub ↗
-      </a>
       <ThemeToggle />
     </nav>
   </div>

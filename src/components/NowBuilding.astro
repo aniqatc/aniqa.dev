@@ -1,5 +1,5 @@
 ---
-// Portfolio intro: a dotted list under a label. Used for Shipped and Building; edit both lists in
+// Portfolio intro: a list under a label, each item marked with a pulsing dot (Building) or a check (Shipped); edit both lists in
 // src/lib/now.ts. The section hides itself when its list is empty.
 import NowTitle from './NowTitle.astro';
 import { BUILDING, type NowItem } from '../lib/now';
@@ -7,8 +7,10 @@ import { BUILDING, type NowItem } from '../lib/now';
 interface Props {
   label?: string; // the row's label on the left
   items?: NowItem[]; // the list to show; Building's by default
+  /** what marks each item: a pulsing dot for things in progress, a check for things that are out */
+  marker?: 'pulse' | 'check';
 }
-const { label = 'Building', items = BUILDING } = Astro.props;
+const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
 ---
 
 {items.length > 0 && (
@@ -18,17 +20,20 @@ const { label = 'Building', items = BUILDING } = Astro.props;
       <ul class="building">
         {items.map(({ title, blurb, href, status }) => (
           <li class:list={{ 'building-highlight': status }}>
-            <i class="dot-on" aria-hidden="true" />
+            {marker === 'check' ? (
+              <svg class="marker-check" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 6.4l2.3 2.3 4.7-5.2" />
+              </svg>
+            ) : (
+              <i class="dot-on" aria-hidden="true" />
+            )}
             <div>
               <div class="building-title-row">
                 <b>
                   <NowTitle title={title} href={href} />
                 </b>
                 {status && (
-                  <span class="building-status">
-                    <i aria-hidden="true" />
-                    {status}
-                  </span>
+                  <span class="building-status">{status}</span>
                 )}
               </div>
               <span>{blurb}</span>
@@ -51,18 +56,29 @@ const { label = 'Building', items = BUILDING } = Astro.props;
   }
   li {
     display: grid;
-    grid-template-columns: 7px minmax(0, 1fr);
+    grid-template-columns: 12px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
   }
+  /* ---------- the markers: a pulsing dot (Building), a check (Shipped) ---------- */
   .dot-on {
     width: 7px;
     height: 7px;
-    margin-top: 5px;
+    margin: 5px 0 0 2px;
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
     animation: building-pulse 2s ease-in-out infinite;
+  }
+  .marker-check {
+    width: 12px;
+    height: 12px;
+    margin-top: 2px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   li b {
     display: block;
@@ -84,9 +100,8 @@ const { label = 'Building', items = BUILDING } = Astro.props;
   .building-status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     height: 20px;
-    padding: 0 9px 0 8px;
+    padding: 0 9px;
     border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -95,14 +110,6 @@ const { label = 'Building', items = BUILDING } = Astro.props;
     text-transform: uppercase;
     color: var(--accent);
     white-space: nowrap;
-  }
-  /* the same pulsing dot as the list, sized for the pill */
-  .building-status i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: building-pulse 2s ease-in-out infinite;
   }
   /* the blurb under each title (only the direct child, so spans inside its links keep their own styles) */
   li > div > span {
@@ -119,7 +126,7 @@ const { label = 'Building', items = BUILDING } = Astro.props;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .building-status i {
+    .dot-on {
       animation: none;
     }
   }

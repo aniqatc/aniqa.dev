@@ -16,6 +16,11 @@ export const SHIPPED: NowItem[] = [
     href: 'https://littledoors.app',
     status: 'Launched',
   },
+  {
+    title: 'Rflect',
+    blurb: 'A journal that lives in your terminal.',
+    href: '/work/rflect',
+  },
 ];
 
 /** "Now building" in the portfolio intro */
