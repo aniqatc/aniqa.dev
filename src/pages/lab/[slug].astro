@@ -110,16 +110,6 @@ const entryLinks = [
           data-sketch={hasScript ? entry.id : undefined}
         >
           {Art && <Art />}
-          {themes && (
-            <span class="stage-theme label" role="group" aria-label="Stage colours">
-              <button type="button" data-theme-set="day" aria-pressed="true">
-                Day
-              </button>
-              <button type="button" data-theme-set="night" aria-pressed="false">
-                Night
-              </button>
-            </span>
-          )}
           {!fit && (
             <button type="button" class="fs-exit label">
               Exit · Esc

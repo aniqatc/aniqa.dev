@@ -51,6 +51,8 @@
         // private browsing can refuse storage; the mood still changes on this page
       }
       sync(button);
+      // lets anything on the page that follows the mood catch up (a lab stage with themes: sketch-runner.ts)
+      document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
     };
     button.addEventListener('click', onClick);
     return () => button.removeEventListener('click', onClick);
