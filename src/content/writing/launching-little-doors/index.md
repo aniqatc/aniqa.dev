@@ -45,7 +45,7 @@ _The calendar, open from the menu bar_
    ![A browser window covered in frost, melting away where the pointer moves](./gallery-frost.jpg 'clip: /launches/little-doors/frost.mp4')
    _Melting the frost with the pointer_
 
-4. Make it yours: change the tree's size and colours, pick the snowman's hat and scarf, name the stockings, and save a look to come back to. When you need a clean screen, Hide all puts everything away with one shortcut ![The bottom of the calendar: Save a look on the left, and Hide all with its Control-Option-H shortcut and a switch on the right](./hide-all.jpg 'note: Save a look and Hide all').
+4. Make it yours: change the tree's size and colours, pick the snowman's hat and scarf, name the stockings, and save a look to come back to. When you need a clean screen, Hide all ![The bottom of the calendar: Save a look on the left, and Hide all with its Control-Option-H shortcut and a switch on the right](./hide-all.jpg 'note: Save a look and Hide all') puts everything away with one shortcut.
 
    ![The tree's settings next to a plain tree on the desktop: Small, Medium and Large sizes, six pot colours and six bow colours](./tree-settings.jpg)
    _The tree's settings: its size, pot and bow_
