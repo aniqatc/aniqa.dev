@@ -14,20 +14,14 @@ repo: repo-name # repo under github.com/aniqatc; delete if private
 # favorite: true # optional: one of my favorites, pinned in the Favorites group at the top of the lab
 screenshotAlt: What's on screen in screenshot.png. # take it with npm run screenshots
 summary: Two sentences for the top of the lab note. What it is and what it does.
+# story: post-slug # optional: a post about how you made it, linked at the end as How I made it →
 ---
 
-## Why I built it
+## Notes
 
-Why you built it, in a short paragraph.
+<!-- At most three. Each one a sentence or two: something to try, a detail people would miss, or how it was built.
+     Anything longer (the idea, what you learned, later changes) goes in a post: set story: in the header. -->
 
-## What I learned
-
-1. A specific technique, with what it let you do.
-2. Another one.
-3. Another one.
-
-<!-- Optional: dated list of later changes -->
-
-## Revisited
-
-1. Oct 2026: what changed.
+1. Something to try.
+2. A detail people would miss.
+3. How it was built.

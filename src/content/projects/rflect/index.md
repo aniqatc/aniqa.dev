@@ -14,19 +14,8 @@ screenshotAlt: 'Rflect’s help screen in a macOS Terminal window, listing its o
 summary: A command-line journal with guided prompts, moods, streaks and writing stats. Published on npm.
 ---
 
-## Why
-
-Not everything has to be a website. I wanted to build something that lives in the terminal.
-
-## What it does
+## Notes
 
 1. Guided prompts in five categories: growth, gratitude, mindfulness, questions and quotes.
-2. Tag and mood each entry, then find entries by date, tag, prompt type or mood.
-3. Streaks, word counts, writing goals and a monthly mood calendar.
-4. Everything stays on your computer, so it works offline.
-
-## What I learned
-
-1. Commands people can remember, built with Commander and Inquirer: write, show, prompts, tags, moods, stats and config.
-2. Storing entries as local files in ~/.rflect, and working out stats from them.
-3. Testing with Jest, and versioning and publishing a package to npm.
+2. Streaks, word counts, writing goals and a monthly mood calendar.
+3. Everything stays on your computer, so it works offline.

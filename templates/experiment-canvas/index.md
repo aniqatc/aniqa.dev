@@ -14,13 +14,14 @@ hint: Move to stir · click to scatter # shown under the canvas
 # favorite: true # optional: one of my favorites, pinned in the Favorites group at the top of the lab
 screenshotAlt: What's on screen in screenshot.png. # take it with npm run screenshots
 summary: Two sentences for the top of the page. What it does and how to play with it.
+# story: post-slug # optional: a post about how you made it, linked at the end as How I made it →
 ---
-
-## Idea
-
-What you were curious about, and what you tried first.
 
 ## Notes
 
-1. Something you tuned until it felt right, like a speed or a fade amount.
-2. A dead end, or what you would try next.
+<!-- At most three. Each one a sentence or two: something to try, a detail people would miss, or how it was built.
+     Anything longer (the idea, what you learned, later changes) goes in a post: set story: in the header. -->
+
+1. Something to try.
+2. A detail people would miss.
+3. How it was built.
