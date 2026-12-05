@@ -34,33 +34,10 @@
   max-width: 40ch;
 }
 
-/* stats on the left, random entry on the right, under one thin line */
-/* .lab-top .lab-stats so the row beats .lab-top > div's column */
-.lab-top .lab-stats {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px 28px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  transition: border-color 0.6s;
-}
-.lab-stats .facts {
-  flex: 0 1 auto;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: start;
-  gap: 8px 40px;
-}
-.lab-stats .facts > div {
-  padding-top: 0;
-  border-top: 0;
-}
-
-/* No. / Project / Type / Year / Links / Like */
+/* No. / Name / Type / Like: what it is stays on every screen; its links are on its own page */
 .row {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) 8rem 3rem 8rem 3rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto 3rem;
   column-gap: 16px;
   align-items: center;
 }
@@ -127,21 +104,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.row .y {
-  font: 400 10.5px/1 var(--font-mono);
-  color: var(--muted);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.row .l {
-  justify-content: flex-end;
-  font: 400 10px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.row .l a {
-  line-height: 44px;
-}
 /* ---------- Favorites: a group above the years ---------- */
 /* the sparkle: next to a favorite's title in its year, and on the Favorites heading */
 .sparkle {
@@ -201,12 +163,6 @@
   color: var(--accent);
 }
 /* the heading reads like a year, with the sparkle in front */
-.year.year-favorites {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--fg);
-}
 
 /* the sign-up row's own line closes the list, so the oldest row drops its line */
 .archive ol:last-of-type .row:last-child {
@@ -278,25 +234,15 @@
   }
 }
 
-@media (max-width: 860px) {
-  .row {
-    grid-template-columns: 2rem minmax(0, 1fr) 3rem 7.5rem 2.75rem;
-  }
-  .row .k {
-    display: none;
-  }
-}
+
 @media (max-width: 560px) {
   .wrap.lab {
     padding-block: 44px 56px;
     gap: 20px;
   }
   .row {
-    grid-template-columns: 1.4rem minmax(0, 1fr) 6.4rem 2.6rem;
-    column-gap: 8px;
-  }
-  .row .y {
-    display: none;
+    grid-template-columns: 1.4rem minmax(0, 1fr) auto 2.6rem;
+    column-gap: 10px;
   }
   .shelf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -304,16 +250,5 @@
   .row .t {
     font-size: 14px;
   }
-  .row .t .chip {
-    font-size: 8px;
-    padding: 2px 4px;
-  }
-  .row .l {
-    gap: 10px;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-  }
-  .lab-top .facts {
-    gap: 16px;
-  }
+
 }
