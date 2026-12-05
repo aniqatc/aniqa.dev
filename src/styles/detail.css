@@ -406,55 +406,6 @@ body.fs-lock {
   touch-action: auto;
   padding: 24px;
 }
-.stage.stage-fit.stage-with-themes {
-  padding-top: 44px;
-}
-
-/* Day / Night (themes: true): a small version of the Portfolio / Lab switch in the stage's top-right corner, in the
-   same place on every experiment. Night gives the stage the portfolio's colours
-   (.night in tokens.css), so the switch turns with it; the rest of the page stays light. */
-.stage-theme {
-  position: absolute;
-  right: 12px;
-  top: 7px;
-  z-index: 2;
-  display: inline-flex;
-  padding: 2px;
-  gap: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  transition:
-    background-color 0.5s ease,
-    border-color 0.5s ease;
-}
-.stage-theme button {
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.stage-theme button:hover {
-  color: var(--accent);
-}
-.stage-theme button[aria-pressed='true'] {
-  background: var(--fg);
-  color: var(--bg);
-}
-.stage-theme button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-/* in fullscreen the Exit button takes the corner, so the switch moves left of it */
-.stage.fs .stage-theme {
-  top: calc(env(safe-area-inset-top, 0px) + 13px);
-  right: 128px;
-}
 
 /* headsUp: "Before you start", for the rare entry that needs it */
 .heads-up {
@@ -487,9 +438,6 @@ body.fs-lock {
   }
   .stage.stage-fit {
     padding: 16px;
-  }
-  .stage.stage-fit.stage-with-themes {
-    padding-top: 40px;
   }
 }
 @media (max-width: 560px) {

@@ -1,4 +1,4 @@
-// Experiment pages: Fullscreen for a framed stage, the Day / Night switch (themes: true), and for a JavaScript sketch
+// Experiment pages: Fullscreen for a framed stage, Day / Night following the site's mood (themes: true), and for a JavaScript sketch
 // (src/content/experiments/<slug>/sketch.ts) load it into the stage and wire up Pause / Restart. Each sketch is its own bundle, so a page only downloads its
 // own sketch (and p5 or three if it uses them). Everything is torn down before the next page swaps in.
 import { STAGE_PAUSE, STAGE_THEME, type Sketch, type StartSketch } from '../lib/sketch';
@@ -55,20 +55,28 @@ onPage(() => {
     );
   }
 
-  // Day / Night: .night gives the stage the portfolio's colours (tokens.css). A JavaScript sketch redraws through
-  // recolor(); CSS art and studies follow the colours on their own, or listen for the stage:theme event. The switch
-  // sits in the stage's top-right corner.
-  const themeBtns = stage.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
-  themeBtns.forEach((b) =>
-    b.addEventListener('click', () => {
-      const night = b.dataset.themeSet === 'night';
-      if (stage.classList.contains('night') === night) return;
-      stage.classList.toggle('night', night);
-      themeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      sketch?.recolor?.();
-      stage.dispatchEvent(new CustomEvent(STAGE_THEME, { detail: { night } }));
-    }),
-  );
+  // ---------- Day / Night: a stage made for both (themes: true) follows the site's mood ----------
+  // The header's sun / moon button (ThemeToggle.astro) sets the mood for the whole site; such a stage takes .night
+  // (the night colours in tokens.css) whenever the page is at night. A JavaScript sketch redraws through recolor();
+  // CSS art and studies follow the colours on their own, or listen for the stage:theme event. A stage without
+  // themes keeps its daytime colours.
+  const followsSite = stage.classList.contains('stage-with-themes');
+  /** Whether the page is at night: the visitor's pick, else the page's own mood (the lab is day). */
+  const siteIsNight = () => {
+    const root = document.documentElement;
+    if (root.dataset.theme === 'night' || root.dataset.theme === 'day') return root.dataset.theme === 'night';
+    return root.dataset.mode !== 'lab';
+  };
+  const matchSite = () => {
+    if (!followsSite) return;
+    const night = siteIsNight();
+    if (stage.classList.contains('night') === night) return;
+    stage.classList.toggle('night', night);
+    sketch?.recolor?.();
+    stage.dispatchEvent(new CustomEvent(STAGE_THEME, { detail: { night } }));
+  };
+  matchSite();
+  document.addEventListener('themechange', matchSite, { signal });
 
   // Pause / Play is in the caption for everything that moves on its own. A study (sketch.astro) that loops marks
   // itself with data-pausable and listens for stage:pause; a JavaScript sketch is wired below once it loads.
