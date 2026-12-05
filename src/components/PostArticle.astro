@@ -3,7 +3,7 @@
 // or ReviewArticle).
 // The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
 // tags. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
-// the series list, the app's card (a launch post's own, or the `plug`), newer / older posts, and the Updates row.
+// the series list, the app's card (a launch post's own, or the `plug`), the Updates row, and newer / older posts.
 import { render } from 'astro:content';
 import '../styles/pictures.css';
 import Detail from '../layouts/Detail.astro';
@@ -50,13 +50,13 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
 
   <Content />
 
-  {/* ---------- the end: series, the app's card, newer / older, then Updates last, right before the footer ---------- */}
+  {/* ---------- the end: series, the app's card, Updates, then newer / older ---------- */}
   <footer class="post-end">
     {parts && <SeriesList post={post} parts={parts} />}
     {/* a launch post shows its own app's card; any other post the card it names in `plug` */}
     {(launch || plug) && <PostPlug slug={launch ? post.id : plug!} />}
-    <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
     <SignupRow />
+    <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
   </footer>
   <ImageLightbox />
   <LoopingClips />
