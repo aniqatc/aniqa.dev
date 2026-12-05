@@ -307,13 +307,18 @@ const isItalicLine = (node) => {
 
 /** @type {import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins'][number]} */
 // This plugin processes the Markdown AST to wrap each `## Heading` and its following content in a `<section>` element.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { X_PEOPLE } from './x-people.mjs';
+
 // ---------- A post from X: a quote whose last line is a link to x.com (or twitter.com) ----------
 // > The post's words, pasted in.
 // >
-// > [Aniqa @aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
-// becomes a card like a post (styled in detail.css): a round avatar (the name's first letter, or a picture put in the
-// last line before the link: ![](./avatar.jpg)), the name and @handle, the date linking to the post on X in a new
-// tab, then the words. No script from X, so nothing tracks readers and it matches the page in both moods.
+// > [@aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
+// becomes a card like a post (styled in detail.css): a round avatar, the name and @handle, the date linking to the
+// post on X in a new tab, then the words. The name and photo come from X_PEOPLE (x-people.mjs) by handle; a name
+// written before the handle ("Sam @sam · …") or a picture before the link (![](./avatar.jpg)) wins over it, and
+// anyone else gets the first letter in the avatar. No script from X, so nothing tracks readers.
 const X_LINK = /^https?:\/\/(www\.)?(x|twitter)\.com\//i;
 // "Aniqa @aniqatc · Dec 4, 2026" → name, handle, date (the name and date are optional)
 const X_BYLINE = /^\s*(.*?)\s*(@\w+)\s*(?:·\s*(.+?))?\s*$/;
@@ -345,8 +350,16 @@ const asPostFromX = (quote) => {
     .filter((child) => child.type === 'text')
     .map((child) => child.value)
     .join('');
-  const [, name = '', handle = '', date = ''] = X_BYLINE.exec(linkText) ?? [];
-  const avatarPicture = byline.children.find((child) => child.type === 'element' && child.tagName === 'img');
+  const [, writtenName = '', handle = '', date = ''] = X_BYLINE.exec(linkText) ?? [];
+  const person = X_PEOPLE[handle.toLowerCase()];
+  const name = writtenName || person?.name || '';
+  // a picture in the line wins; else the person's photo, if the file is there
+  const listedPhoto =
+    person?.photo && existsSync(join(process.cwd(), 'public', person.photo))
+      ? { type: 'element', tagName: 'img', properties: { src: person.photo }, children: [] }
+      : undefined;
+  const avatarPicture =
+    byline.children.find((child) => child.type === 'element' && child.tagName === 'img') ?? listedPhoto;
   const shownName = name || handle;
 
   // ---------- the top row: avatar, name over handle, then the date linking to the post ----------

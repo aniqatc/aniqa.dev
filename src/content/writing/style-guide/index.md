@@ -26,7 +26,7 @@ A normal paragraph, written the way I talk. Short sentences read best on a phone
 
 > This is how a post from X shows up: a card with the name and handle on top, the date linking to the post, then the words.
 >
-> [Aniqa @aniqatc · Dec 5, 2026](https://x.com/aniqatc)
+> [@aniqatc · Dec 5, 2026](https://x.com/aniqatc)
 
 ## One picture
 
