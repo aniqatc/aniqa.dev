@@ -1,41 +1,56 @@
 ---
-// The call to action at the end of a page, the same everywhere and saying the same thing: "Updates", the email field
-// and button (the home page's Updates row, which looks the same). One list for everything new: posts, reviews, lab
-// entries and projects, tagged `updates`. Used at the end of /writing, the lab and every post.
+// The call to action at the end of a page, the same everywhere and saying the same thing: a card with a soft glow,
+// "Updates", one line, then the email field and button. One list for everything new: posts, reviews, lab entries and
+// projects, tagged `updates`. Used at the end of /writing, the lab and every post. (The home page keeps its own row.)
 import UpdatesSignup from './UpdatesSignup.astro';
 
 ---
 
-<section class="signup-row" aria-label="Updates">
-  <h2 class="label">Updates</h2>
+<section class="signup-card" aria-labelledby="signup-card-label">
+  <div class="signup-card-text">
+    <h2 class="label" id="signup-card-label">Updates</h2>
+    <p class="signup-card-line">New posts, sketches and launches, by email.</p>
+  </div>
   <UpdatesSignup />
 </section>
 
 <style>
-  /* ---------- the label in a narrow column, the form beside it; stacked on phones ---------- */
-  .signup-row {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 16px;
-    align-items: baseline;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--rule); /* the same darker rule as the heads of the lists above it */
+  /* ---------- a card with a soft two-colour glow (the same family as the launch plug's tint): the label and one line,
+     then the field and button. The card gives the page one clear ending, without a divider above it ---------- */
+  .signup-card {
+    --signup-glow-start: var(--accent);
+    --signup-glow-end: #9d7bff; /* violet, opposite the accent's corner */
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 20px 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--signup-glow-start) 22%, transparent), transparent 60%),
+      radial-gradient(90% 140% at 100% 100%, color-mix(in srgb, var(--signup-glow-end) 20%, transparent), transparent 60%),
+      var(--surface);
     transition: border-color 0.6s;
   }
-  .signup-row h2 {
+  .signup-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .signup-card-text h2,
+  .signup-card-line {
     margin: 0;
   }
-  /* the field and button stay on one line however narrow the column: the field gives way, never the button */
-  .signup-row :global(.updates-signup-fields) {
+  .signup-card-line {
+    font: 600 17px/1.35 var(--font-display);
+    color: var(--fg);
+  }
+  /* the field and button stay on one line however narrow the card: the field gives way, never the button */
+  .signup-card :global(.updates-signup-fields) {
     flex-wrap: nowrap;
   }
-  .signup-row :global(.updates-signup-email) {
+  .signup-card :global(.updates-signup-email) {
     flex-basis: 0;
-  }
-  @media (max-width: 650px) {
-    .signup-row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
   }
 </style>
