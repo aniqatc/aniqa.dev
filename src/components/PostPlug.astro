@@ -19,7 +19,7 @@ const { slug } = Astro.props;
 type Plug = {
   name: string;
   line: string;
-  more: { href: string; label: string };
+  more?: { href: string; label: string };
   button?: { href: string; label: string };
   logo?: ImageMetadata;
   brand?: string;
@@ -28,11 +28,11 @@ type Plug = {
 async function plugFor(slug: string): Promise<Plug> {
   const post = await getEntry('writing', slug);
   if (post?.data.launch) {
-    const { name, logo, brand, price, priceNote, getUrl, getLabel } = post.data.launch;
+    // a launch: the icon in its brand-tinted box, the short name, the price and Get it; nothing else
+    const { name, shortName, logo, brand, price, priceNote, getUrl, getLabel } = post.data.launch;
     return {
-      name,
+      name: shortName ?? name,
       line: [price, priceNote].filter(Boolean).join(' · ') || post.data.summary,
-      more: { href: `/writing/${post.id}`, label: 'The launch post →' },
       button: { href: getUrl, label: getLabel },
       logo,
       brand,
@@ -59,7 +59,7 @@ const { name, line, more, button, logo, brand } = await plugFor(slug);
   <div class="plug-text">
     <p class="plug-name">{name}</p>
     <p class="plug-blurb">
-      {line} <a href={more.href}>{more.label}</a>
+      {line} {more && <a href={more.href}>{more.label}</a>}
     </p>
   </div>
   {button && <GetItButton href={button.href} label={button.label} />}

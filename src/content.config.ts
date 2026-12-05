@@ -170,6 +170,7 @@ const writing = defineCollection({
     launch: z
       .object({
         name: z.string(), // the product's name, e.g. "Little Doors: Christmas"
+        shortName: z.string().optional(), // a shorter name for the small card at the end of other posts, e.g. "Little Doors"
         logo: image(), // its icon
         brand: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex colour like #8b7cf6'), // tints the card
         price: z.string().optional(), // e.g. "$2.99"
