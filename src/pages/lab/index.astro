@@ -6,7 +6,7 @@ import Facts from '../../components/Facts.astro';
 import FavoritesShelf from '../../components/FavoritesShelf.astro';
 import HoverPreview from '../../components/HoverPreview.astro';
 import LabRow from '../../components/LabRow.astro';
-import NextEntry from '../../components/NextEntry.astro';
+import SignupRow from '../../components/SignupRow.astro';
 import Sparkle from '../../components/Sparkle.astro';
 import { badgeFor, updatedSet } from '../../lib/badges';
 import { byYear, fmtMonth, getLab, pad, stats } from '../../lib/projects';
@@ -74,8 +74,9 @@ const facts = [
           </ol>
         </>
       ))}
-      <NextEntry number={lab.length + 1} />
     </section>
+    {/* ---------- the call to action: the next entry by email ---------- */}
+    <SignupRow label="Updates" tag="updates" thanks="Thanks! You’ll hear when the next one lands." />
   </main>
   <HoverPreview entries={lab} />
 </Base>

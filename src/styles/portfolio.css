@@ -124,6 +124,10 @@ body:has(.pf) > main {
   /* the lab is light, the home page is dark: greyscale, flipped dark, then tinted toward the mint accent */
   filter: grayscale(1) invert(1) brightness(0.75) sepia(1) hue-rotate(140deg) saturate(1.6);
 }
+/* by day (the visitor picked light with the header's button), the screenshots show in their real colours */
+:root[data-theme='day'] .lab-folder-page img {
+  filter: none;
+}
 /* the back page: tilted left and dimmed, with the same mint edge, so the front page stands clear of it */
 .lab-folder-page:nth-child(1) {
   left: 16px;

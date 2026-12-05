@@ -1,0 +1,50 @@
+---
+// The call to action at the end of a page, the same everywhere: a small label on the left, the email field and
+// button on the right, under a hairline (the home page's Updates row). /writing ends with one tagged `writing`, the
+// lab with one tagged `updates`; the home page keeps its own Updates row, which looks the same.
+import UpdatesSignup from './UpdatesSignup.astro';
+
+interface Props {
+  /** the label on the left, e.g. "Updates" */
+  label: string;
+  /** the Buttondown tag that keeps the lists apart: `updates` or `writing` */
+  tag: string;
+  placeholder?: string;
+  thanks?: string;
+}
+
+const { label, tag, placeholder = 'Your email', thanks } = Astro.props;
+---
+
+<section class="signup-row" aria-label={label}>
+  <h2 class="label">{label}</h2>
+  <UpdatesSignup placeholder={placeholder} tag={tag} {...(thanks ? { thanks } : {})} />
+</section>
+
+<style>
+  /* ---------- the label in a narrow column, the form beside it; stacked on phones ---------- */
+  .signup-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 26px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .signup-row h2 {
+    margin: 0;
+  }
+  /* the field and button stay on one line however narrow the column: the field gives way, never the button */
+  .signup-row :global(.updates-signup-fields) {
+    flex-wrap: nowrap;
+  }
+  .signup-row :global(.updates-signup-email) {
+    flex-basis: 0;
+  }
+  @media (max-width: 650px) {
+    .signup-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>
