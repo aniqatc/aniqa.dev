@@ -55,7 +55,7 @@ const experiments = defineCollection({
     // with a sketch: "frame" is a fixed 16:9 stage (square on phones) with Fullscreen, for canvas, p5, three
     // and CSS art; "fit" grows to its content and has no Fullscreen, for studies with controls
     stage: z.enum(['frame', 'fit']).default('frame'),
-    themes: z.boolean().default(false), // with a sketch: a Day / Night switch under the stage
+    themes: z.boolean().default(false), // with a sketch: it works in both moods, so its stage follows the site's light / dark button
     // a "Before you start" box above the figure, for something the reader needs to know first
     // ("Made for a mouse", "The live site is down"). Use it rarely.
     headsUp: z.string().optional(),

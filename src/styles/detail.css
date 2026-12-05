@@ -399,7 +399,7 @@ body.fs-lock {
 .stage-art {
   cursor: auto;
 }
-/* stage: fit (studies): the stage grows to its content instead of a fixed 16:9, with room for Day / Night if it has it */
+/* stage: fit (studies): the stage grows to its content instead of a fixed 16:9 */
 .stage.stage-fit {
   aspect-ratio: auto;
   cursor: auto;
