@@ -293,6 +293,18 @@
     border-color 0.5s ease,
     color 0.5s ease;
 }
+/* ---------- a sketch on a night page (the site's mood, or the visitor's pick): the sketch keeps its daytime colours
+   (tokens.css), but a drawing on a canvas loses its box: no border or background, and its paper fades softly into
+   the dark at the edges. CSS art and studies keep their light box. Our street's own controls take the night
+   colours (scene.js). ---------- */
+:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night):has(canvas) {
+  border-color: transparent;
+  background: transparent;
+}
+:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night) canvas {
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 58%, transparent 100%);
+}
 .stage canvas {
   position: absolute;
   inset: 0;
