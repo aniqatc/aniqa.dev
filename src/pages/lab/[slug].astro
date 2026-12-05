@@ -10,27 +10,22 @@ import LikeButton from '../../components/LikeButton.astro';
 import Badge from '../../components/Badge.astro';
 import '../../styles/demo.css';
 import { badgeFor, updatedSet } from '../../lib/badges';
-import { fmtMonth, folderLink, getLab, labKind, links, pad, type LabEntry } from '../../lib/projects';
+import { fmtMonth, folderLink, getLab, links, pad, type LabEntry } from '../../lib/projects';
 
-// One page per lab entry: a site (a screenshot of it, linking out) or a sketch (running on the page).
-// Older / newer stay within the entry's kind, so paging through sketches only shows sketches.
+// One page per lab entry: a lab note, or the experiment layout when it has a sketch.
 export async function getStaticPaths() {
   const lab = await getLab();
   const updated = updatedSet(lab);
-  return lab.map((entry) => {
-    const sameKind = lab.filter((other) => labKind(other) === labKind(entry));
-    const index = sameKind.indexOf(entry);
-    return {
-      params: { slug: entry.id },
-      props: {
-        entry,
-        total: lab.length,
-        older: sameKind[index - 1],
-        newer: sameKind[index + 1],
-        badge: badgeFor(entry, updated),
-      },
-    };
-  });
+  return lab.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      total: lab.length,
+      older: lab[i - 1],
+      newer: lab[i + 1],
+      badge: badgeFor(entry, updated),
+    },
+  }));
 }
 
 interface Props {
@@ -79,12 +74,12 @@ const entryLinks = [
   variant={isExperiment ? 'xp' : 'nb'}
   title={title}
   lede={summary}
-  back={isExperiment ? { href: '/lab', label: '← Sketches' } : { href: '/lab#sites', label: '← Sites' }}
+  back={{ href: '/lab', label: '← Archive' }}
   position={`${pad(entry.n)} / ${pad(total)}`}
 >
   <LikeButton slot="actions" slug={entry.id} title={title} big />
   <Fragment slot="eyebrow">
-    {isExperiment ? 'Sketch' : 'Site'} <b>{no}</b>
+    {isExperiment ? 'Experiment' : 'Lab note'} <b>{no}</b>
     {example ? <span class="chip">Example entry</span> : <Badge badge={badge} />}
   </Fragment>
 
@@ -157,13 +152,12 @@ const entryLinks = [
     </>
   )}
 
-  {/* ---------- the full story, when there's a post for it ---------- */}
+  {/* the full story, when there's a post for it */}
   {story && <StoryLink slug={story} from={entry.id} />}
 
-  <PrevNext label={isExperiment ? 'More sketches' : 'More sites'} labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
+  <PrevNext label="More entries" labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
 </Detail>
 
 <script>
   import '../../scripts/sketch-runner';
 </script>
-

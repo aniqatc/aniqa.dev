@@ -35,16 +35,6 @@ export async function getLab(): Promise<LabEntry[]> {
   return lab.sort(byRelease).map((p, i) => ({ ...p, n: i + 1 }));
 }
 
-// ---------- a lab entry's kind: a sketch runs on the page, a site lives at its own address ----------
-// A sketch has sketch.ts (canvas, p5, three) or sketch.astro (CSS art, a study) next to its index.md.
-const SKETCH_FILES = {
-  ...import.meta.glob('../content/experiments/*/sketch.ts'),
-  ...import.meta.glob('../content/experiments/*/sketch.astro'),
-};
-export type LabKind = 'sketches' | 'sites';
-export const labKind = (entry: LabEntry): LabKind =>
-  Object.keys(SKETCH_FILES).some((file) => file.split('/').at(-2) === entry.id) ? 'sketches' : 'sites';
-
 // Groups lab entries by year, with the newest year first and the newest entry first within each year.
 export function byYear<T extends Entry>(entries: T[]): [string, T[]][] {
   const groups = new Map<string, T[]>();

@@ -1,5 +1,6 @@
 ---
 import Pet from './Pet.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { CONTACT } from '../lib/contact';
 
 interface Props {
@@ -35,6 +36,7 @@ const onWriting = Astro.url.pathname.startsWith('/writing');
       <a class="gh" href={CONTACT.github} target="_blank" rel="noopener">
         GitHub ↗
       </a>
+      <ThemeToggle />
     </nav>
   </div>
 </header>

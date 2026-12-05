@@ -24,7 +24,7 @@
   --column: 720px;
 }
 
-/* night: the portfolio, and an experiment stage switched to Night on the lab (themes: true) */
+/* night: the portfolio and writing, and an experiment stage switched to Night on the lab (themes: true) */
 :root,
 .night {
   --bg: #16151b;
@@ -50,16 +50,28 @@
   color-scheme: light;
 }
 
-/* dusk: /writing and its posts. Twilight: a deep indigo page, between night's plum-black and the lab's day, with the
-   site's lagoon for the accent (as on night) and soft off-white text for long reading. */
-:root[data-mode='writing'] {
-  --bg: #1d1f33;
-  --surface: #26294a;
-  --line: #34365a;
-  --fg: #ecebf7;
-  --body: #d3d3e6;
-  --muted: #a3a4c4;
+/* ---------- the visitor's choice from the header's sun / moon button (ThemeToggle.astro) ----------
+   Each page opens in its own mood (night for Now and Writing, day for the Lab); a choice made with the button is
+   kept in this browser and set as data-theme on <html>, which wins over the page's own mood. */
+:root[data-theme='night'] {
+  --bg: #16151b;
+  --surface: #1f1d26;
+  --line: #2e2b37;
+  --fg: #ebe7f0;
+  --body: #cfcad6;
+  --muted: #9690a3;
   --accent: var(--pop);
   --pet-line: var(--pop);
   color-scheme: dark;
+}
+:root[data-theme='day'] {
+  --bg: #f1efea;
+  --surface: #e7e4dc;
+  --line: #d6d2c8;
+  --fg: #1b1a20;
+  --body: #34323a;
+  --muted: #6a6571;
+  --accent: var(--pop-lab);
+  --pet-line: var(--ink);
+  color-scheme: light;
 }

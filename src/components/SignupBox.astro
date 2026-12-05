@@ -1,0 +1,45 @@
+---
+// The call to action at the end of a page: a heading, one line, and an email sign-up, in a soft box. The Writing page
+// ends with one (tagged `writing`); the Lab's NextEntry.astro is its sibling, with the next entry's number.
+import UpdatesSignup from './UpdatesSignup.astro';
+
+interface Props {
+  heading: string;
+  text: string;
+  placeholder?: string;
+  /** the Buttondown tag that keeps the lists apart: `updates` or `writing` */
+  tag: string;
+}
+
+const { heading, text, placeholder = 'Your email', tag } = Astro.props;
+---
+
+<section class="signup-box" aria-label={heading}>
+  <h2 class="signup-box-heading">{heading}</h2>
+  <p class="signup-box-text">{text}</p>
+  <UpdatesSignup placeholder={placeholder} tag={tag} />
+</section>
+
+<style>
+  /* ---------- a soft box: the heading, a line, then the field and button ---------- */
+  .signup-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .signup-box-heading {
+    margin: 0;
+    font: 700 20px/1.2 var(--font-display);
+    color: var(--fg);
+  }
+  .signup-box-text {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+</style>
