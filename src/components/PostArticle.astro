@@ -12,7 +12,6 @@ import LoopingClips from './LoopingClips.astro';
 import PostPlug from './PostPlug.astro';
 import PrevNext from './PrevNext.astro';
 import SeriesList from './SeriesList.astro';
-import SignupRow from './SignupRow.astro';
 import { fmtDay } from '../lib/reviews';
 import { readingMinutes, seriesFor, seriesLabel, type Post } from '../lib/writing';
 
@@ -50,12 +49,11 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
 
   <Content />
 
-  {/* ---------- the end: series, the app's card, Updates, then newer / older ---------- */}
+  {/* ---------- the end: series, the app's card, then newer / older ---------- */}
   <footer class="post-end">
     {parts && <SeriesList post={post} parts={parts} />}
     {/* a launch post shows its own app's card; any other post the card it names in `plug` */}
     {(launch || plug) && <PostPlug slug={launch ? post.id : plug!} />}
-    <SignupRow />
     <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
   </footer>
   <ImageLightbox />

@@ -3,7 +3,6 @@ import '../../styles/lab.css';
 import Base from '../../layouts/Base.astro';
 import HoverPreview from '../../components/HoverPreview.astro';
 import LabRow from '../../components/LabRow.astro';
-import SignupRow from '../../components/SignupRow.astro';
 import { byYear, getLab } from '../../lib/projects';
 
 const lab = await getLab();
@@ -36,8 +35,6 @@ const lab = await getLab();
         </>
       ))}
     </section>
-    {/* ---------- the call to action: the next entry by email ---------- */}
-    <SignupRow />
   </main>
   <HoverPreview entries={lab} />
 </Base>
