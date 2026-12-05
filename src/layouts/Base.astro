@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" the twilight dusk of /writing */
+  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" is /writing (night, with its own tab) */
   mode: 'portfolio' | 'lab' | 'writing';
   /** page name; omit on the home pages */
   title?: string;
@@ -40,7 +40,7 @@ const imageAlt = ogImage
   : mode === 'lab'
     ? 'Lab. A digital sketchbook, on aniqa.dev'
     : 'Aniqa. I build small things for the web.';
-const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1d1f33' }[mode];
+const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#16151b' }[mode];
 ---
 
 <!doctype html>
@@ -53,6 +53,25 @@ const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#1d1f33' }[
     <meta name="author" content="Aniqa" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={themeColor} />
+    {/* ---------- the visitor's light / dark choice, on <html> before the page draws (ThemeToggle.astro) ---------- */}
+    <script is:inline>
+      (function () {
+        function applyTheme() {
+          var theme = null;
+          try {
+            theme = localStorage.getItem('theme');
+          } catch (error) {}
+          if (theme === 'night' || theme === 'day') document.documentElement.dataset.theme = theme;
+          else delete document.documentElement.dataset.theme;
+        }
+        applyTheme();
+        // view transitions swap <html>'s attributes for the next page's, so put the choice back after each one
+        if (!window.__themeListener) {
+          window.__themeListener = true;
+          document.addEventListener('astro:after-swap', applyTheme);
+        }
+      })();
+    </script>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

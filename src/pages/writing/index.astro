@@ -1,276 +1,170 @@
 ---
-// /writing: everything Aniqa writes. Posts first, newest at the top, then the app reviews as a wall of app icons
-// (the old /reviews page, which now forwards here). A star on an icon marks an app she's still using.
-// Two cards under the lede (Posts, App reviews) switch the page between the two: one is always picked, Posts first.
-// #reviews opens on the reviews.
-import '../../styles/reviews.css';
+// /writing: everything Aniqa writes, as plain lists. Posts first, by year, newest at the top; then the app reviews,
+// each with its app's icon (the old /reviews page forwards to #reviews). It ends with the sign-up for new posts
+// and reviews. Every row is the same: the name on the left, the day on the right, a hairline between rows.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import KindCard from '../../components/KindCard.astro';
-import KindSwitch from '../../components/KindSwitch.astro';
-import ReviewTile from '../../components/ReviewTile.astro';
-import UpdatesSignup from '../../components/UpdatesSignup.astro';
-import { getReviews, logoFor, updatedLately } from '../../lib/reviews';
-import { getPosts, listByYear } from '../../lib/writing';
+import SignupBox from '../../components/SignupBox.astro';
+import { getReviews, logoFor, reviewHref } from '../../lib/reviews';
+import { getPosts, type Post } from '../../lib/writing';
 
 const posts = await getPosts();
-const reviews = (await getReviews()).reverse(); // newest first; the newest gets a dot on its icon
-const newestReview = reviews[0];
-// the legend lists only the marks that are on the wall right now: still using (a star), updated lately
-const anyStillUsing = reviews.some((review) => review.data.stillUsing);
-const anyUpdated = reviews.some(updatedLately);
-// the post list: by year, each series folded into one row that opens (src/lib/writing.ts)
-const years = listByYear(posts);
-// "Dec 24": a day without the year, for the Posts card and the list (the year is the list's heading)
+const reviews = (await getReviews()).reverse(); // newest first
+
+// ---------- the posts, by year: [["2026", [post, …]], …], newest year first (posts come newest first) ----------
+const postYears: [string, Post[]][] = [];
+for (const post of posts) {
+  const year = post.data.date.slice(0, 4);
+  const group = postYears.find(([groupYear]) => groupYear === year);
+  if (group) group[1].push(post);
+  else postYears.push([year, [post]]);
+}
+
+// "Dec 24": a day without the year (the year is the list's heading); a review keeps its year
 const shortDay = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-// a series' days: "Dec 1–24" in one month, "Nov 28–Dec 3" across two, "Dec 1" for one part
-const dayRange = (first: string, last: string) => {
-  if (first === last) return shortDay(first);
-  const sameMonth = first.slice(0, 7) === last.slice(0, 7);
-  return `${shortDay(first)}–${sameMonth ? Number(last.slice(8, 10)) : shortDay(last)}`;
-};
-// the reviews card's preview: the newest few app icons, then how many more
-const PREVIEW_ICONS = 4;
-const previewReviews = reviews.slice(0, PREVIEW_ICONS);
-const moreReviews = reviews.length - previewReviews.length;
-const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z';
+const fullDay = (date: string) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
 
 <Base mode="writing" title="Writing" description="Aniqa writes about building things, and reviews apps made by indie makers.">
-  <link slot="head" rel="alternate" type="application/rss+xml" title="Aniqa’s writing" href="/writing/rss.xml" />
-  <main class="wrap reviews writing">
-    {/* ---------- the top ---------- */}
+  <main class="wrap writing">
+    {/* ---------- the top: the name and one line ---------- */}
     <header class="writing-top">
       <h1>Writing<span class="dot">.</span></h1>
       <p class="lede">Notes on building things, and reviews of apps by other solo makers.</p>
-      {/* ---------- the switch: Posts or App reviews, Posts first (KindSwitch.astro) ---------- */}
-      <KindSwitch defaultKind="posts" label="Show posts or app reviews">
-        <KindCard kind="posts" name="Posts">
-          {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-          {posts[0] && ` · latest ${shortDay(posts[0].data.date)}`}
-        </KindCard>
-        {
-          reviews.length > 0 && (
-            <KindCard kind="reviews" name="App reviews">
-              <span class="review-icons" aria-label={`${reviews.length} reviews`}>
-                {previewReviews.map((review) => {
-                  const logo = logoFor(review);
-                  return logo ? (
-                    <Image src={logo} alt="" widths={[40, 80]} sizes="20px" />
-                  ) : (
-                    <i style={`background:${review.data.brand}`} />
-                  );
-                })}
-              </span>
-              {moreReviews > 0 && `+${moreReviews}`}
-            </KindCard>
-          )
-        }
-      </KindSwitch>
-
     </header>
 
-    {/* ---------- posts ---------- */}
-    <section class="review-group" id="posts" data-kind-group="posts" aria-labelledby="posts-h">
-      {/* the Posts card above names it, so the heading is for screen readers only */}
-      <h2 class="sr-only" id="posts-h">Posts</h2>
+    {/* ---------- posts, by year ---------- */}
+    <section class="writing-section" id="posts" aria-labelledby="posts-h">
+      <h2 class="label" id="posts-h">Posts</h2>
+      {posts.length === 0 && <p class="writing-empty">The first post is on its way.</p>}
       {
-        posts.length === 0 ? (
-          <p class="writing-empty">The first post is on its way.</p>
-        ) : (
-          <div class="writing-years">
-            {years.map(({ year, rows }) => (
-              <section class="writing-year" aria-label={year}>
-                <h3 class="writing-year-label">{year}</h3>
-                <ol class="writing-rows">
-                  {rows.map((row) =>
-                    row.kind === 'post' ? (
-                      // ---------- a post on its own: the title, then the day on the right ----------
-                      <li>
-                        <a class="writing-row" href={`/writing/${row.post.id}`}>
-                          <span class="writing-row-title">{row.post.data.title}</span>
-                          <span class="writing-row-date">
-                            {shortDay(row.post.data.date)}
-                          </span>
-                        </a>
-                      </li>
-                    ) : (
-                      // ---------- a series: one row with its name and how many parts, opening to the parts ----------
-                      <li>
-                        <details class="writing-series">
-                          <summary class="writing-row">
-                            <span class="writing-row-title">
-                              {row.name} <span class="writing-series-count">· {row.parts.length} {row.parts.length === 1 ? 'part' : 'parts'}</span>
-                            </span>
-                            <span class="writing-row-date writing-series-range">
-                              {dayRange(row.parts.at(-1)!.data.date, row.parts[0].data.date)}
-                              <svg class="writing-series-chevron" viewBox="0 0 12 12" aria-hidden="true">
-                                <path d="M3 4.5l3 3 3-3" />
-                              </svg>
-                            </span>
-                          </summary>
-                          <ol class="writing-parts">
-                            {row.parts.map((part) => (
-                              <li>
-                                <a class="writing-part" href={`/writing/${part.id}`}>
-                                  <span class="writing-part-title">
-                                    <span class="writing-part-number">{part.data.series!.part}</span>
-                                    {part.data.title}
-                                  </span>
-                                  <span class="writing-row-date">
-                                    {shortDay(part.data.date)}
-                                  </span>
-                                </a>
-                              </li>
-                            ))}
-                          </ol>
-                        </details>
-                      </li>
-                    ),
-                  )}
-                </ol>
-              </section>
-            ))}
-          </div>
-        )
+        postYears.map(([year, yearPosts]) => (
+          <section class="writing-year" aria-label={year}>
+            <h3 class="writing-year-label">{year}</h3>
+            <ol class="writing-rows">
+              {yearPosts.map((post) => (
+                <li>
+                  <a class="writing-row" href={`/writing/${post.id}`}>
+                    <span class="writing-row-title">{post.data.title}</span>
+                    <span class="writing-row-date">{shortDay(post.data.date)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
       }
     </section>
 
-    {/* ---------- app reviews: the wall; the legend explains its marks ---------- */}
+    {/* ---------- app reviews: the same rows, each with its app's icon ---------- */}
     {
       reviews.length > 0 && (
-        <section class="review-group" id="reviews" data-kind-group="reviews" aria-labelledby="reviews-h">
-          <div class="review-group-head">
-            <h2 class="sr-only" id="reviews-h">
-              App reviews
-            </h2>
-            <ul class="review-legend" aria-label="What the marks mean">
-              <li>
-                <i class="review-legend-dot" aria-hidden="true" />
-                Newest
-              </li>
-              {anyStillUsing && (
+        <section class="writing-section" id="reviews" aria-labelledby="reviews-h">
+          <h2 class="label" id="reviews-h">App reviews</h2>
+          <ol class="writing-rows">
+            {reviews.map((review) => {
+              const logo = logoFor(review);
+              return (
                 <li>
-                  <i class="review-legend-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="review-legend-star">
-                      <path d={STAR} />
-                    </svg>
-                  </i>
-                  Still using
+                  <a class="writing-row" href={reviewHref(review)}>
+                    <span class="writing-row-app">
+                      <span class="writing-row-icon" style={`--brand:${review.data.brand}`} aria-hidden="true">
+                        {logo ? <Image src={logo} alt="" widths={[56, 112]} sizes="28px" /> : review.data.app.charAt(0)}
+                      </span>
+                      <span class="writing-row-title">{review.data.app}</span>
+                    </span>
+                    <span class="writing-row-date">{fullDay(review.data.date)}</span>
+                  </a>
                 </li>
-              )}
-              {anyUpdated && (
-                <li>
-                  <i class="review-legend-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" class="review-legend-updated">
-                      <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
-                    </svg>
-                  </i>
-                  Updated lately
-                </li>
-              )}
-            </ul>
-          </div>
-          <ol class="review-wall">
-            {reviews.map((review) => (
-              <ReviewTile review={review} newest={review === newestReview} />
-            ))}
+              );
+            })}
           </ol>
         </section>
       )
     }
 
-    {/* ---------- the end: one mailing list for posts and reviews ---------- */}
-    <section class="writing-signup" aria-labelledby="writing-signup-h">
-      <h2 class="label" id="writing-signup-h">Updates</h2>
-      <UpdatesSignup placeholder="Your email, for new posts and reviews" tag="writing" />
-    </section>
+    {/* ---------- the call to action: new posts and reviews by email ---------- */}
+    <SignupBox
+      heading="Get new posts"
+      text="New posts and app reviews in your inbox, or follow along by RSS at the bottom of the page."
+      placeholder="Your email"
+      tag="writing"
+    />
   </main>
 </Base>
 
-
 <style>
-  /* ---------- the top: the same sizes as the Lab (.wrap.reviews in reviews.css sets the heading and lede) ---------- */
-  /* ---------- the spacing: tighter than the reviews pages, so the cards and list read as one block ---------- */
-  .wrap.reviews.writing {
-    gap: 28px;
+  /* ---------- the page: the name, then the lists, with even space between ---------- */
+  .writing {
+    padding-block: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  /* the same heading and lede sizes as the Lab */
+  .writing h1 {
+    font-size: clamp(44px, 6vw, 72px);
+  }
+  .writing .lede {
+    max-width: 44ch;
+    font-size: 17px;
+    color: var(--muted);
   }
   .writing-top {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
   .writing-top h1,
   .writing-top p {
     margin: 0;
   }
-  /* ---------- the reviews card's row of app icons ---------- */
-  .review-icons {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .review-icons img,
-  .review-icons i {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-  }
-
-  /* ---------- the sign-up at the end: one line over it, no line under (the footer has its own) ---------- */
-  .writing-signup {
+  .writing-section {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+    gap: 18px;
   }
-  .writing-signup h2 {
+  .writing-section > h2 {
     margin: 0;
   }
-
-  .writing-empty {
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  /* ---------- the list: a small year label, then one line per post or series ---------- */
-  .writing-years {
+  .writing-year {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 6px;
   }
   .writing-year-label {
-    margin: 0 0 6px;
+    margin: 0;
     font: 500 11px/1 var(--font-mono);
     letter-spacing: 0.12em;
     color: var(--muted);
   }
-  .writing-rows,
-  .writing-parts {
+  .writing-empty {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ---------- a row: the name on the left, the day on the right, a hairline above each ---------- */
+  .writing-rows {
     margin: 0;
     padding: 0;
     list-style: none;
+    border-bottom: 1px solid var(--line);
   }
   .writing-rows > li {
     border-top: 1px solid var(--line);
   }
-
-  /* a row: the title on the left, the day on the right, on one baseline */
   .writing-row {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 16px;
     padding: 12px 0;
-    cursor: pointer;
   }
   .writing-row-title {
     min-width: 0;
-    font: 600 15px/1.35 var(--font-display);
+    font: 600 16px/1.35 var(--font-display);
     color: var(--fg);
     transition: color 0.2s;
   }
@@ -279,86 +173,40 @@ const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9
   }
   .writing-row-date {
     flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font: 400 11px/1.4 var(--font-mono);
     color: var(--muted);
   }
 
-  /* ---------- a series: the row opens to its parts ---------- */
-  .writing-series summary {
-    list-style: none;
-  }
-  .writing-series summary::-webkit-details-marker {
-    display: none;
-  }
-  .writing-series-count {
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .writing-series-range {
-    color: var(--accent);
-  }
-  .writing-series-chevron {
-    width: 12px;
-    height: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.2s;
-  }
-  .writing-series[open] .writing-series-chevron {
-    transform: rotate(180deg);
-  }
-  /* the parts: indented under a thin accent line, newest first, fading in as the row opens */
-  .writing-parts {
-    margin: 0 0 12px;
-    padding-left: 14px;
-    border-left: 1.5px solid var(--accent);
-  }
-  .writing-series[open] .writing-parts {
-    animation: writing-parts-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  @keyframes writing-parts-in {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-  }
-  .writing-part {
+  /* a review's row: its app icon, then the app's name */
+  .writing-row-app {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 5px 0;
-  }
-  .writing-part-title {
+    align-items: center;
+    gap: 12px;
     min-width: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--body);
-    transition: color 0.2s;
   }
-  .writing-part:hover .writing-part-title {
-    color: var(--accent);
+  .writing-row-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--brand);
+    outline: 1px solid var(--icon-ring);
+    outline-offset: -1px;
+    font: 800 13px/1 var(--font-display);
+    color: #fff;
   }
-  .writing-part-number {
-    margin-right: 8px;
-    font: 400 11px/1 var(--font-mono);
-    color: var(--muted);
+  .writing-row-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
   @media (prefers-reduced-motion: reduce) {
-    .writing-row-title,
-    .writing-part-title,
-    .writing-series-chevron {
+    .writing-row-title {
       transition: none;
-    }
-    .writing-series[open] .writing-parts {
-      animation: none;
     }
   }
 </style>
