@@ -310,16 +310,29 @@ const isItalicLine = (node) => {
 // ---------- A post from X: a quote whose last line is a link to x.com (or twitter.com) ----------
 // > The post's words, pasted in.
 // >
-// > [@aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
-// becomes a quiet card (styled in detail.css): the words, then the handle and date as a link that opens the post on
-// X in a new tab. No script from X, so nothing tracks readers and it matches the page in both moods.
+// > [Aniqa @aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
+// becomes a card like a post (styled in detail.css): a round avatar (the name's first letter, or a picture put in the
+// last line before the link: ![](./avatar.jpg)), the name and @handle, the date linking to the post on X in a new
+// tab, then the words. No script from X, so nothing tracks readers and it matches the page in both moods.
 const X_LINK = /^https?:\/\/(www\.)?(x|twitter)\.com\//i;
+// "Aniqa @aniqatc · Dec 4, 2026" → name, handle, date (the name and date are optional)
+const X_BYLINE = /^\s*(.*?)\s*(@\w+)\s*(?:·\s*(.+?))?\s*$/;
+
+/** A text node. */
+const textNode = (value) => ({ type: 'text', value });
+/** An element with a class and children. */
+const element = (tagName, className, children, properties = {}) => ({
+  type: 'element',
+  tagName,
+  properties: { className: [className], ...properties },
+  children,
+});
 
 /**
- * Marks a quote as a post from X when its last paragraph holds a link to x.com, and sets that link to open in a
- * new tab with ↗ after it.
+ * Turns a quote into a post from X when its last paragraph holds a link to x.com: the byline becomes the card's top
+ * row (avatar, name and handle, date link) and the rest of the quote is the post's words.
  * @param quote A blockquote element.
- * @returns The same quote, marked or not.
+ * @returns The card, or the quote unchanged.
  */
 const asPostFromX = (quote) => {
   const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
@@ -328,11 +341,35 @@ const asPostFromX = (quote) => {
     (child) => child.type === 'element' && child.tagName === 'a' && X_LINK.test(String(child.properties?.href ?? '')),
   );
   if (!link || paragraphs.length < 2) return quote;
-  quote.properties = { ...quote.properties, className: ['x-post'] };
-  byline.properties = { ...byline.properties, className: ['x-post-by'] };
-  link.properties = { ...link.properties, target: '_blank', rel: 'noopener' };
-  link.children.push({ type: 'text', value: ' ↗' });
-  return quote;
+  const linkText = link.children
+    .filter((child) => child.type === 'text')
+    .map((child) => child.value)
+    .join('');
+  const [, name = '', handle = '', date = ''] = X_BYLINE.exec(linkText) ?? [];
+  const avatarPicture = byline.children.find((child) => child.type === 'element' && child.tagName === 'img');
+  const shownName = name || handle;
+
+  // ---------- the top row: avatar, name over handle, then the date linking to the post ----------
+  const avatar = avatarPicture
+    ? element('span', 'x-post-avatar', [{ ...avatarPicture, properties: { ...avatarPicture.properties, alt: '' } }])
+    : element('span', 'x-post-avatar', [textNode(shownName.replace(/^@/, '').charAt(0).toUpperCase())]);
+  const who = element('span', 'x-post-who', [
+    element('span', 'x-post-name', [textNode(shownName)]),
+    ...(name ? [element('span', 'x-post-handle', [textNode(handle)])] : []),
+  ]);
+  const dateLink = element('a', 'x-post-date', [textNode(`${date || 'View on X'} ↗`)], {
+    href: link.properties.href,
+    target: '_blank',
+    rel: 'noopener',
+    ariaLabel: `${shownName}'s post on X${date ? `, ${date}` : ''}`,
+  });
+  const head = element('div', 'x-post-head', [{ ...avatar, properties: { ...avatar.properties, ariaHidden: 'true' } }, who, dateLink]);
+
+  return {
+    ...quote,
+    properties: { ...quote.properties, className: ['x-post'] },
+    children: [head, ...quote.children.filter((child) => child !== byline)],
+  };
 };
 
 export const sections = {

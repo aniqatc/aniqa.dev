@@ -499,27 +499,62 @@ body.fs-lock {
   margin: 0;
 }
 
-/* ---------- a post from X (a quote ending in an x.com link, md-sections.mjs): a quiet card, not a pulled quote ---------- */
+/* ---------- a post from X (a quote ending in an x.com link, md-sections.mjs): a card like a post ---------- */
 .sec blockquote.x-post {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--surface);
+  background: transparent;
   font: 400 15px/1.55 var(--font-body);
   color: var(--fg);
 }
-.sec blockquote.x-post .x-post-by {
+/* the top row: avatar, name over handle, the date on the right */
+.sec .x-post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec .x-post-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  font: 600 13px/1 var(--font-display);
+  color: var(--bg);
+}
+.sec .x-post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.sec .x-post-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sec .x-post-name {
+  font: 600 14px/1.25 var(--font-display);
+  color: var(--fg);
+}
+.sec .x-post-handle,
+.sec .x-post-date {
   font: 400 11px/1.4 var(--font-mono);
   color: var(--muted);
 }
-.sec blockquote.x-post .x-post-by a {
-  color: var(--muted);
+.sec .x-post-date {
+  margin-left: auto;
   border: 0;
+  white-space: nowrap;
 }
-.sec blockquote.x-post .x-post-by a:hover {
+.sec .x-post-date:hover {
   color: var(--accent);
 }
-
