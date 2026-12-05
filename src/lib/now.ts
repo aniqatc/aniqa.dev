@@ -18,7 +18,7 @@ export const SHIPPED: NowItem[] = [
   },
   {
     title: 'Rflect',
-    blurb: 'A journal that lives in your terminal.',
+    blurb: 'A daily guided journal that lives in your terminal.',
     href: '/work/rflect',
   },
 ];

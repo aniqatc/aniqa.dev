@@ -6,7 +6,7 @@ released: 2024-12
 live: www.npmjs.com/package/rflect
 repo: rflect-cli
 order: 2
-blurb: A journal that lives in your terminal.
+blurb: A daily guided journal that lives in your terminal.
 # its landing page, after npm ↗ and Code ↗
 extraLinks:
   - { label: 'Site', href: 'https://rflect.aniqa.dev' }
