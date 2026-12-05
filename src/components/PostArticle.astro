@@ -14,7 +14,7 @@ import LoopingClips from './LoopingClips.astro';
 import PostPlug from './PostPlug.astro';
 import PrevNext from './PrevNext.astro';
 import SeriesList from './SeriesList.astro';
-import UpdatesSignup from './UpdatesSignup.astro';
+import SignupRow from './SignupRow.astro';
 import { fmtDay } from '../lib/reviews';
 import { readingMinutes, seriesFor, seriesLabel, type Post } from '../lib/writing';
 
@@ -30,12 +30,6 @@ const { Content } = await render(post);
 const parts = await seriesFor(post);
 const eyebrow = seriesLabel(post, parts);
 
-// ---------- the sign-up's heading: the next part of the series, or just the next post ----------
-const nextPart = parts?.find(({ part }) => part === post.data.series!.part + 1);
-const signupTitle = nextPart ? `Get part ${nextPart.part} in your inbox` : 'Get the next post in your inbox';
-const signupText = nextPart
-  ? 'One email when each part goes up, then only when I write something new.'
-  : 'One email when I write something new. No more than that.';
 const meta = [fmtDay(date), `${readingMinutes(post)} min read`, ...tags].filter(Boolean).join(' · ');
 const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: entry.data.title };
 ---
@@ -62,13 +56,7 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
   <footer class="post-end">
     {launch && <LaunchCard post={post} />}
     {parts && <SeriesList post={post} parts={parts} />}
-    <section class="post-signup" aria-label={signupTitle}>
-      <p class="label">{signupTitle}</p>
-      <p class="post-signup-text">{signupText}</p>
-      <div class="post-signup-form">
-        <UpdatesSignup tag="writing" placeholder="Your email" thanks="Thanks! You’ll get the next one by email" />
-      </div>
-    </section>
+    <SignupRow />
     {plug && <PostPlug slug={plug} />}
     <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
   </footer>
@@ -97,21 +85,5 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
   }
   .post-end p {
     margin: 0;
-  }
-  .post-signup {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
-  .post-signup-text {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--body);
-  }
-  .post-signup-form {
-    max-width: 440px;
-    margin-top: 4px;
   }
 </style>

@@ -1,24 +1,14 @@
 ---
-// The call to action at the end of a page, the same everywhere: a small label on the left, the email field and
-// button on the right, under a hairline (the home page's Updates row). /writing ends with one tagged `writing`, the
-// lab with one tagged `updates`; the home page keeps its own Updates row, which looks the same.
+// The call to action at the end of a page, the same everywhere and saying the same thing: "Updates", the email field
+// and button (the home page's Updates row, which looks the same). One list for everything new: posts, reviews, lab
+// entries and projects, tagged `updates`. Used at the end of /writing, the lab and every post.
 import UpdatesSignup from './UpdatesSignup.astro';
 
-interface Props {
-  /** the label on the left, e.g. "Updates" */
-  label: string;
-  /** the Buttondown tag that keeps the lists apart: `updates` or `writing` */
-  tag: string;
-  placeholder?: string;
-  thanks?: string;
-}
-
-const { label, tag, placeholder = 'Your email', thanks } = Astro.props;
 ---
 
-<section class="signup-row" aria-label={label}>
-  <h2 class="label">{label}</h2>
-  <UpdatesSignup placeholder={placeholder} tag={tag} {...(thanks ? { thanks } : {})} />
+<section class="signup-row" aria-label="Updates">
+  <h2 class="label">Updates</h2>
+  <UpdatesSignup />
 </section>
 
 <style>

@@ -14,8 +14,8 @@ export const prerender = false;
 
 const apiKey = env('BUTTONDOWN_API_KEY');
 
-// the tags the forms use: updates (home page and lab) and writing (/writing, posts and reviews: one list for both)
-const TAGS = new Set(['updates', 'writing']);
+// every form uses one list: `updates` (posts, reviews, lab entries and projects alike)
+const TAGS = new Set(['updates']);
 // slowing down anyone hammering the route (only when Upstash is set up)
 const limiter = signupLimiter('subscribe');
 
