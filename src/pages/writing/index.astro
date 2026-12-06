@@ -98,13 +98,16 @@ const fullDay = (date: string) =>
     flex-direction: column;
     gap: 40px;
   }
-  /* the same heading and lede sizes as the Lab */
+  /* the main pages' shared type scale (--type-* in tokens.css), the same as the home page and the Lab */
   .writing h1 {
-    font-size: clamp(44px, 6vw, 72px);
+    font-size: var(--type-page-title);
+  }
+  .writing .label {
+    font-size: var(--type-meta);
   }
   .writing .lede {
     max-width: 44ch;
-    font-size: 17px;
+    font-size: var(--type-lede);
     color: var(--muted);
   }
   .writing-top {
@@ -142,8 +145,8 @@ const fullDay = (date: string) =>
   }
   .writing-year-label {
     margin: 0;
-    font: 500 11px/1 var(--font-mono);
-    letter-spacing: 0.12em;
+    font: 500 var(--type-meta)/1 var(--font-mono);
+    letter-spacing: 0.14em;
     color: var(--muted);
   }
   .writing-empty {
@@ -169,7 +172,7 @@ const fullDay = (date: string) =>
   }
   .writing-row-title {
     min-width: 0;
-    font: 500 13.5px/1.35 var(--font-body); /* the same size as the Lab's rows, near the home page's small type */
+    font: 500 var(--type-row)/1.35 var(--font-body);
     letter-spacing: -0.01em;
     color: var(--fg);
     transition: color 0.2s;
@@ -179,7 +182,7 @@ const fullDay = (date: string) =>
   }
   .writing-row-date {
     flex: none;
-    font: 400 10px/1.4 var(--font-mono);
+    font: 400 var(--type-meta)/1.4 var(--font-mono);
     color: var(--muted);
   }
 
