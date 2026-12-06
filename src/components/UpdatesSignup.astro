@@ -12,9 +12,8 @@ interface Props {
   thanks?: string;
   /** the Buttondown tag for these subscribers, e.g. "writing" */
   tag?: string;
-  /** 'stub': an outlined button, for the sign-up joined under a review's Try it card;
-   *  'line': no box, the field sits on a cyan-to-violet line with a text button (the home page's Updates row) */
-  variant?: 'default' | 'stub' | 'line';
+  /** 'stub': an outlined button, for the sign-up joined under a review's Try it card */
+  variant?: 'default' | 'stub';
   /** a launch post's slug: signs up to that launch's Loops list (src/pages/api/launch-signup.ts), not Buttondown */
   launch?: string;
 }
@@ -32,7 +31,7 @@ const endpoint = launch ? '/api/launch-signup' : '/api/subscribe';
 ---
 
 <form
-  class:list={['updates-signup', { 'updates-signup-stub': variant === 'stub', 'updates-signup-line': variant === 'line' }]}
+  class:list={['updates-signup', { 'updates-signup-stub': variant === 'stub' }]}
   aria-label="Get updates"
   action={launch ? endpoint : SIGNUP_ACTION}
   method="post"
@@ -55,7 +54,7 @@ const endpoint = launch ? '/api/launch-signup' : '/api/subscribe';
       required
     />
     <button class="updates-signup-button" type="submit" data-signup-button>
-      Notify me{variant === 'line' && <span aria-hidden="true"> →</span>}
+      Notify me
     </button>
   </span>
   <span class="updates-signup-thanks" role="status" data-signup-thanks hidden></span>
@@ -125,30 +124,6 @@ const endpoint = launch ? '/api/launch-signup' : '/api/subscribe';
     border-color: var(--accent);
     background: transparent;
     color: var(--accent);
-  }
-  /* the line: no borders or fills, one gradient line under the field and button (the Writing card's two colours) */
-  .updates-signup-line .updates-signup-fields {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--glow)) bottom / 100% 1px no-repeat;
-  }
-  .updates-signup-line .updates-signup-email {
-    flex-basis: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-  }
-  .updates-signup-line .updates-signup-button {
-    padding: 0;
-    background: transparent;
-    color: var(--accent);
-    transition: color 0.2s;
-  }
-  .updates-signup-line .updates-signup-button:hover {
-    background: transparent;
-    color: var(--fg);
   }
   .updates-signup-email:focus-visible,
   .updates-signup-button:focus-visible {

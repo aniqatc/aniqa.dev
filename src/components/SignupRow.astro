@@ -1,7 +1,7 @@
 ---
 // The call to action at the end of a page, the same everywhere and saying the same thing: a card with a soft glow,
 // "Updates", one line, then the email field and button. One list for everything new: posts, reviews, lab entries and
-// projects, tagged `updates`. Used at the end of /writing only. (The home page keeps its own row.)
+// projects, tagged `updates`. Used at the end of /writing and the lab. (The home page keeps its own row.)
 import UpdatesSignup from './UpdatesSignup.astro';
 
 ---
@@ -20,6 +20,7 @@ import UpdatesSignup from './UpdatesSignup.astro';
   .signup-card {
     --signup-glow-start: var(--accent);
     --signup-glow-end: var(--glow); /* violet, opposite the accent's corner */
+    --signup-glow-strength: 22%; /* by day; at night the glow is fainter (below) */
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -28,10 +29,14 @@ import UpdatesSignup from './UpdatesSignup.astro';
     border: 1px solid var(--line);
     border-radius: 14px;
     background:
-      radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--signup-glow-start) 22%, transparent), transparent 60%),
-      radial-gradient(90% 140% at 100% 100%, color-mix(in srgb, var(--signup-glow-end) 20%, transparent), transparent 60%),
+      radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--signup-glow-start) var(--signup-glow-strength), transparent), transparent 60%),
+      radial-gradient(90% 140% at 100% 100%, color-mix(in srgb, var(--signup-glow-end) var(--signup-glow-strength), transparent), transparent 60%),
       var(--surface);
     transition: border-color 0.6s;
+  }
+  /* at night bright colours glow harder on the dark page, so the card only hints at them */
+  :global(:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day']))) .signup-card {
+    --signup-glow-strength: 8%;
   }
   .signup-card-text {
     display: flex;
