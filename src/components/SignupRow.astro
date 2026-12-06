@@ -1,55 +1,42 @@
 ---
-// The call to action at the end of a page, the same everywhere and saying the same thing: a card with a soft glow,
-// "Updates", one line, then the email field and button. One list for everything new: posts, reviews, lab entries and
-// projects, tagged `updates`. Used at the end of /writing and the lab. (The home page keeps its own row.)
+// The call to action at the end of a page, the same everywhere and saying the same thing: a pill with a faint glow,
+// "Updates", then the email field and button. One list for everything new: posts, reviews, lab entries and
+// projects, tagged `updates`. Used at the end of the three main pages: the home page, /writing and the lab.
 import UpdatesSignup from './UpdatesSignup.astro';
 
 ---
 
 <section class="signup-card" aria-labelledby="signup-card-label">
-  <div class="signup-card-text">
-    <h2 class="label" id="signup-card-label">Updates</h2>
-    <p class="signup-card-line">New posts, sketches and launches, by email.</p>
-  </div>
+  <h2 class="label" id="signup-card-label">Updates</h2>
   <UpdatesSignup />
 </section>
 
 <style>
-  /* ---------- a card with a soft two-colour glow (the same family as the launch plug's tint): the label and one line,
-     then the field and button. The card gives the page one clear ending, without a divider above it ---------- */
+  /* ---------- one row in a card: the label, then the field and button. A faint glow in two corners (the accent, then
+     violet) is the only colour, so it stands apart from the lists above it without shouting ---------- */
   .signup-card {
     --signup-glow-start: var(--accent);
     --signup-glow-end: var(--glow); /* violet, opposite the accent's corner */
-    --signup-glow-strength: 22%; /* by day; at night the glow is fainter (below) */
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 12px;
-    padding: 20px 20px 22px;
+    --signup-glow-strength: 16%; /* by day; at night the glow is fainter (below) */
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 14px 14px 14px 18px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 999px;
     background:
-      radial-gradient(90% 140% at 0% 0%, color-mix(in srgb, var(--signup-glow-start) var(--signup-glow-strength), transparent), transparent 60%),
-      radial-gradient(90% 140% at 100% 100%, color-mix(in srgb, var(--signup-glow-end) var(--signup-glow-strength), transparent), transparent 60%),
+      radial-gradient(60% 220% at 0% 0%, color-mix(in srgb, var(--signup-glow-start) var(--signup-glow-strength), transparent), transparent 70%),
+      radial-gradient(60% 220% at 100% 100%, color-mix(in srgb, var(--signup-glow-end) var(--signup-glow-strength), transparent), transparent 70%),
       var(--surface);
     transition: border-color 0.6s;
   }
   /* at night bright colours glow harder on the dark page, so the card only hints at them */
   :global(:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day']))) .signup-card {
-    --signup-glow-strength: 8%;
+    --signup-glow-strength: 7%;
   }
-  .signup-card-text {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .signup-card-text h2,
-  .signup-card-line {
+  .signup-card h2 {
     margin: 0;
-  }
-  .signup-card-line {
-    font: 600 17px/1.35 var(--font-display);
-    color: var(--fg);
   }
   /* the field and button stay on one line however narrow the card: the field gives way, never the button */
   .signup-card :global(.updates-signup-fields) {
@@ -57,5 +44,14 @@ import UpdatesSignup from './UpdatesSignup.astro';
   }
   .signup-card :global(.updates-signup-email) {
     flex-basis: 0;
+  }
+  /* phones: the label above the field, in a rounded card instead of a pill */
+  @media (max-width: 650px) {
+    .signup-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+    }
   }
 </style>

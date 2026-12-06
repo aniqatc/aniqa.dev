@@ -7,7 +7,7 @@
   /* --pop is the accent on dark pages and on the pet; --pop-lab is the same hue darkened for text on the light lab */
   --pop: #79d3e6;
   --pop-lab: #177282; /* lagoon */
-  --glow: #9d7bff; /* violet: the second colour of the Updates glow (the card at the end of /writing and the lab) */
+  --glow: #9d7bff; /* violet: the second colour of the Updates glow (the card at the end of the home page, /writing and the lab) */
   --pet: var(--pop);
   /* darker shades of the pet for its wings, leaves, stems and stripes; they follow --pop */
   --pet-shade: color-mix(in oklab, var(--pet) 86%, #000);

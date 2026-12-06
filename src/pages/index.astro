@@ -3,7 +3,7 @@ import '../styles/portfolio.css';
 import Base from '../layouts/Base.astro';
 import LatestWriting from '../components/LatestWriting.astro';
 import NowBuilding from '../components/NowBuilding.astro';
-import UpdatesSignup from '../components/UpdatesSignup.astro';
+import SignupRow from '../components/SignupRow.astro';
 import { SHIPPED } from '../lib/now';
 import { getImage } from 'astro:assets';
 import { getLab, real } from '../lib/projects';
@@ -68,15 +68,9 @@ const folderImages = (
       </dl>
     </section>
 
-    <section class="updates" aria-label="Updates">
-      <dl class="intro-list updates-list">
-        <div class="intro-row">
-          <dt class="label">Updates</dt>
-          <dd>
-            <UpdatesSignup />
-          </dd>
-        </div>
-      </dl>
-    </section>
+    {/* ---------- the call to action: the same card as at the end of Writing and the Lab ---------- */}
+    <div class="updates">
+      <SignupRow />
+    </div>
   </main>
 </Base>
