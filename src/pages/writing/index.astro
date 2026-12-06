@@ -165,11 +165,12 @@ const fullDay = (date: string) =>
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 12px 0;
+    padding: 11px 0;
   }
   .writing-row-title {
     min-width: 0;
-    font: 600 16px/1.35 var(--font-display);
+    font: 500 13.5px/1.35 var(--font-body); /* the same size as the Lab's rows, near the home page's small type */
+    letter-spacing: -0.01em;
     color: var(--fg);
     transition: color 0.2s;
   }
@@ -178,7 +179,7 @@ const fullDay = (date: string) =>
   }
   .writing-row-date {
     flex: none;
-    font: 400 11px/1.4 var(--font-mono);
+    font: 400 10px/1.4 var(--font-mono);
     color: var(--muted);
   }
 
@@ -194,14 +195,14 @@ const fullDay = (date: string) =>
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
     overflow: hidden;
     background: var(--brand);
     outline: 1px solid var(--icon-ring);
     outline-offset: -1px;
-    font: 800 13px/1 var(--font-display);
+    font: 800 11px/1 var(--font-display);
     color: #fff;
   }
   .writing-row-icon img {
