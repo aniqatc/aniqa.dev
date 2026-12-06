@@ -16,9 +16,9 @@ body:has(.pf) {
   width: 100%;
   max-width: var(--home-width);
 }
-/* the Updates pill under the intro's last row */
+/* the Updates row under the intro's closing line, spaced like the rows above it */
 .pf > .updates {
-  margin-top: 24px;
+  padding-top: 18px;
 }
 /* one screen on desktop, no scrollbar: header, the two sides centred in what's left, then the footer */
 body:has(.pf) {
