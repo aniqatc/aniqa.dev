@@ -202,24 +202,6 @@ body:has(.pf) > main {
   color: var(--muted);
 }
 
-/* ---------- Updates: under the intro, its closing line the top of this row ---------- */
-
-/* no line under the email form */
-.updates-list {
-  margin: 0;
-  border-bottom: 0;
-}
-.updates-list .intro-row {
-  border-top: 0;
-}
-/* the field and button stay on one line however narrow the column: the field gives way, never the button */
-.pf .updates .updates-signup-fields {
-  flex-wrap: nowrap;
-}
-.pf .updates .updates-signup-email {
-  flex-basis: 0;
-}
-
 /* shorter laptop screens (under 820px tall): tighten the intro so the home page still fits one screen */
 @media (max-height: 820px) {
   .pf {
@@ -240,8 +222,7 @@ body:has(.pf) > main {
     /* less room under Updates, so the footer follows the page instead of floating below it */
     padding-block: 44px 20px;
   }
-  .intro .intro-row,
-  .updates .intro-row {
+  .intro .intro-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
