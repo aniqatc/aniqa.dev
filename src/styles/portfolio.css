@@ -36,15 +36,15 @@ body:has(.pf) > main {
   gap: 18px;
 }
 .intro h1 {
-  font-size: clamp(48px, 7vw, 80px);
+  font-size: var(--type-page-title);
 }
 .intro .lede {
-  font-size: 18px;
+  font-size: var(--type-lede);
   /* one sentence per line: the intro column is wide enough on desktop, and each line balances on its own when it wraps */
   max-width: none;
 }
 .pf .label {
-  font-size: 10px;
+  font-size: var(--type-meta);
 }
 .intro-role {
   margin: 0;

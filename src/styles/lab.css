@@ -1,14 +1,14 @@
 /* ---------- Lab archive ---------- */
 /* the same type scale as the portfolio home: heading, lede and labels match it */
 .wrap.lab h1 {
-  font-size: clamp(44px, 6vw, 72px);
+  font-size: var(--type-page-title);
 }
 .wrap.lab .lede {
-  font-size: 17px;
+  font-size: var(--type-lede);
 }
 .wrap.lab .label,
 .wrap.lab .facts dt {
-  font-size: 10px;
+  font-size: var(--type-meta);
 }
 .wrap.lab .facts dd {
   font-size: 11.5px;
@@ -69,7 +69,7 @@
   padding-left: 12px;
 }
 .row .n {
-  font: 400 10px/1 var(--font-mono);
+  font: 400 var(--type-meta)/1 var(--font-mono);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -81,7 +81,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font: 500 13.5px/1.2 var(--font-body); /* the same size as the Writing rows */
+  font: 500 var(--type-row)/1.2 var(--font-body);
   letter-spacing: -0.01em;
 }
 .row .t a {
@@ -96,7 +96,7 @@
   color: var(--accent);
 }
 .row .k {
-  font: 400 10px/1 var(--font-mono);
+  font: 400 var(--type-meta)/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -104,71 +104,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* ---------- Favorites: a group above the years ---------- */
-/* the sparkle: next to a favorite's title in its year, and on the Favorites heading */
-.sparkle {
-  flex: none;
-  width: 11px;
-  height: 11px;
-  fill: var(--accent);
-}
-/* the shelf: screenshot cards above the archive, three across */
-.shelf {
-  display: flex;
-  flex-direction: column;
-}
-.shelf-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 16px;
-  margin: 0;
-  padding: 16px 0 0;
-  list-style: none;
-}
-.shelf-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.shelf-card figure {
-  margin: 0 0 6px;
-  aspect-ratio: 16 / 10;
-  max-width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  transition:
-    border-color 0.2s,
-    transform 0.3s;
-}
-.shelf-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-.shelf-card b {
-  font: 500 14.5px/1.2 var(--font-body);
-  letter-spacing: -0.01em;
-  transition: color 0.2s;
-}
-.shelf-card:hover figure {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.shelf-card:hover b {
-  color: var(--accent);
-}
-/* the heading reads like a year, with the sparkle in front */
-
-/* the sign-up row's own line closes the list, so the oldest row drops its line */
-.archive ol:last-of-type .row:last-child {
-  border-bottom: 0;
-}
-
 /* ---------- Floating preview (desktop only) ---------- */
 .tip {
   position: fixed;
@@ -243,9 +178,6 @@
   .row {
     grid-template-columns: 1.4rem minmax(0, 1fr) auto 2.6rem;
     column-gap: 10px;
-  }
-  .shelf-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .row .t {
     font-size: 13px;

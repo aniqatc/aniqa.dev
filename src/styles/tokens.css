@@ -22,6 +22,11 @@
   --hdr: 52px;
   /* one column for every page: the header, the content and the footer share its edges */
   --column: 720px;
+  /* the type scale of the three main pages (home, Writing, Lab), so they stay in proportion with each other */
+  --type-page-title: clamp(44px, 6vw, 72px); /* the big h1 */
+  --type-lede: 17px; /* the sentence under it */
+  --type-row: 13.5px; /* a list row's name (Writing, Lab) */
+  --type-meta: 10px; /* small mono beside it: dates, numbers, types, and the labels */
 }
 
 /* night: the portfolio and writing, and an experiment stage switched to Night on the lab (themes: true) */
