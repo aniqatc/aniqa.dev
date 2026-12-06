@@ -1,5 +1,5 @@
 ---
-// The parts of a series at the end of a post: each one numbered, the one you're reading marked, and parts that
+// The parts of a series at the end of a post: each one numbered, the one you're reading marked with an accent bar, and parts that
 // are only announced (drafts with `announce: true`) listed with their date and no link yet.
 import { fmtDay } from '../lib/reviews';
 import type { Post, SeriesPart } from '../lib/writing';
@@ -19,11 +19,10 @@ const { post, parts } = Astro.props;
       parts.map(({ post: part, part: number, upcoming }) => {
         const here = part.id === post.id;
         return (
-          <li class:list={{ 'series-here': here, 'series-upcoming': upcoming }}>
+          <li class:list={{ 'series-here': here, 'series-upcoming': upcoming }} aria-current={here ? 'page' : undefined}>
             <span class="series-number">{String(number).padStart(2, '0')}</span>
             <span class="series-title">
               {here || upcoming ? part.data.title : <a href={`/writing/${part.id}`}>{part.data.title}</a>}
-              {here && <span class="series-note"> · you’re here</span>}
               {upcoming && <span class="series-note"> · {fmtDay(part.data.date)}</span>}
             </span>
           </li>
@@ -74,12 +73,14 @@ const { post, parts } = Astro.props;
     color: var(--fg);
     border-color: var(--accent);
   }
-  .series-here,
-  .series-here .series-number {
+  /* the part you're reading: an accent bar in the gutter beside it, its number in the accent, no extra words */
+  .series-here {
+    margin-left: -16px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent);
     color: var(--fg);
   }
-  .series-here .series-number,
-  .series-here .series-note {
+  .series-here .series-number {
     color: var(--accent);
   }
   .series-note {
