@@ -4,6 +4,7 @@ type: CSS study
 stack: CSS transitions / SVG / JS
 released: 2023-10
 updated: 2026-12-06
+themes: true
 stage: fit
 v1: https://codepen.io/aniqatc/pen/QWzoYMx
 hint: Hover the lanes or press Play · drag the handles

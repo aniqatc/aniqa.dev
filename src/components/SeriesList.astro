@@ -75,10 +75,19 @@ const { post, parts } = Astro.props;
   }
   /* the part you're reading: an accent bar in the gutter beside it, its number in the accent, no extra words */
   .series-here {
-    margin-left: -16px;
-    padding-left: 14px;
-    border-left: 2px solid var(--accent);
+    position: relative;
     color: var(--fg);
+  }
+  /* the bar sits in the gutter to the left, so the number and title stay lined up with the other parts */
+  .series-here::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: -12px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--accent);
   }
   .series-here .series-number {
     color: var(--accent);

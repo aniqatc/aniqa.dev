@@ -4,6 +4,7 @@ type: JS study
 stack: DOM events / JS
 released: 2023-10
 updated: 2026-12-06
+themes: true
 stage: fit
 v1: https://codepen.io/aniqatc/pen/RwvWyXa
 hint: Click any box · try stopPropagation()
