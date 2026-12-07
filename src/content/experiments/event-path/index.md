@@ -11,17 +11,8 @@ screenshotAlt: 'Event Path after a click on the innermost box: four nested boxes
 summary: Click any box and watch the click travel down to it and back up, one listener at a time.
 ---
 
-## Idea
-
-I wanted to see how an event can bubble up through the page, or travel the other way, down to what you clicked. So I drew it out, one listener at a time.
-
 ## Notes
 
 1. Every box has real capture and bubble listeners. The page records the order the browser calls them in, then replays it slowly.
 2. `event.target` stays the same the whole way; only `currentTarget` changes.
 3. Calling `stopPropagation()` in a box ends the trip there.
-
-## Revisited
-
-1. Oct 2023: first version, made on CodePen ([v1](https://codepen.io/aniqatc/pen/RwvWyXa)).
-2. Dec 2026: redesigned for the lab. One stack of boxes shows the whole trip, with numbered badges and a log of every call, and you can switch listeners and stop propagation.
