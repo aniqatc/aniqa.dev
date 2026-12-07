@@ -74,6 +74,14 @@ const OVERRIDES = {
       await page.click('[data-play]');
     },
   },
+  'experiments/event-path': {
+    // it opens with a click on the innermost box and replays it slowly: wait for the sentence at the end, so every
+    // badge and log row is there
+    whenReady: (page) =>
+      page.waitForFunction(() => !!document.querySelector('[data-summary]')?.textContent?.trim(), null, {
+        timeout: 15000,
+      }),
+  },
   'experiments/our-street': {
     // it opens on moving day, May 2024: hold the timeline on November 2026 (autumn, the three of us) and let the
     // season finish turning. The crop takes 5% off each side of the stage, so move the controls in past it.
