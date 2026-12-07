@@ -21,9 +21,8 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
         {items.map(({ title, blurb, href, status }) => (
           <li class:list={{ 'building-highlight': status }}>
             {marker === 'check' ? (
-              <svg class="marker-check" viewBox="0 0 14 14" aria-hidden="true">
-                <circle cx="7" cy="7" r="7" />
-                <path d="M4 7.2l2 2 4-4.4" />
+              <svg class="marker-check" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 6.4l2.3 2.3 4.7-5.2" />
               </svg>
             ) : (
               <i class="dot-on" aria-hidden="true" />
@@ -71,19 +70,13 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
     animation: building-pulse 2s ease-in-out infinite;
   }
-  /* shipped: a solid accent dot holding a check, the finished form of Building's pulsing dot */
   .marker-check {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
     margin-top: 2px;
-  }
-  .marker-check circle {
-    fill: var(--accent);
-  }
-  .marker-check path {
     fill: none;
-    stroke: var(--bg);
-    stroke-width: 1.6;
+    stroke: var(--accent);
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
