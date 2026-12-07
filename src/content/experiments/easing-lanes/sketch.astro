@@ -1,0 +1,633 @@
+---
+// Easing Lanes: seven dots cross the same track in the same time, each with a different
+// transition-timing-function. The dots move with plain CSS transitions; the script only draws the curves,
+// moves the marker along each one, and runs the curve editor for the last lane.
+
+/** each lane: its name, the timing function under it, and its cubic-bezier points (none for No transition) */
+const LANES = [
+  { key: 'none', name: 'No transition', timing: 'none' },
+  { key: 'linear', name: 'Linear', timing: 'linear', bezier: [0, 0, 1, 1] },
+  { key: 'ease', name: 'Ease', timing: 'ease', bezier: [0.25, 0.1, 0.25, 1] },
+  { key: 'ease-out', name: 'Ease-out', timing: 'ease-out', bezier: [0, 0, 0.58, 1] },
+  { key: 'ease-in', name: 'Ease-in', timing: 'ease-in', bezier: [0.42, 0, 1, 1] },
+  { key: 'ease-in-out', name: 'Ease-in-out', timing: 'ease-in-out', bezier: [0.42, 0, 0.58, 1] },
+  { key: 'custom', name: 'Custom', timing: '(0.70, 1.10, 0.30, -1.10)', bezier: [0.7, 1.1, 0.3, -1.1] },
+];
+/** starting points for the custom curve; the first one is the curve from the pen */
+const PRESETS = [
+  { name: 'Original pen', bezier: [0.7, 1.1, 0.3, -1.1] },
+  { name: 'Back out', bezier: [0.34, 1.56, 0.64, 1] },
+  { name: 'Snappy', bezier: [0.2, 0.9, 0.1, 1] },
+  { name: 'Anticipate', bezier: [0.6, -0.4, 0.4, 1] },
+];
+
+// the small curve next to each lane: time 0 → 1 runs x 4 → 60, progress 0 → 1 runs y 36 → 8
+const thumbX = (time: number) => 4 + time * 56;
+const thumbY = (progress: number) => 36 - progress * 28;
+const thumbPath = (bezier?: number[]) => {
+  if (!bezier) return `M${thumbX(0)} ${thumbY(0)} L${thumbX(0)} ${thumbY(1)} L${thumbX(1)} ${thumbY(1)}`;
+  const [x1, y1, x2, y2] = bezier;
+  return `M${thumbX(0)} ${thumbY(0)} C${thumbX(x1)} ${thumbY(y1)} ${thumbX(x2)} ${thumbY(y2)} ${thumbX(1)} ${thumbY(1)}`;
+};
+const cssBezier = (bezier: number[]) => `cubic-bezier(${bezier.map((value) => value.toFixed(2)).join(', ')})`;
+
+// the big editor: time 0 → 1 runs x 20 → 180, progress runs from 2 at the top (y 20) to −1.2 at the bottom
+const editorX = (time: number) => 20 + time * 160;
+const editorY = (progress: number) => 20 + (2 - progress) * 100;
+const AXIS_LABELS = [
+  { progress: 2, text: '2' },
+  { progress: 1, text: '1' },
+  { progress: 0, text: '0' },
+  { progress: -1, text: '−1' },
+];
+---
+
+<div class="demo" data-study="easing-lanes">
+  <div class="demo-bar">
+    <button class="demo-btn demo-act" type="button" aria-pressed="false" data-play>Play</button>
+    <label class="demo-range">
+      <span class="label">Duration</span>
+      <input type="range" min="0.25" max="3" step="0.25" value="1" data-duration />
+      <output class="demo-out duration-value" data-duration-value>1.00s</output>
+    </label>
+    <span class="label" data-hint>Or hover the lanes · Space to toggle</span>
+  </div>
+
+  <section class="lanes" aria-label="Timing function lanes" data-lanes>
+    {
+      LANES.map((lane, index) => (
+        <div
+          class:list={['lane', { 'lane-custom': lane.key === 'custom' }]}
+          data-lane={lane.key}
+          style={`--lane-colour: oklch(0.7 0.11 ${168 + index * 11}); --lane-timing: ${
+            lane.key === 'custom' ? 'var(--custom-timing)' : lane.bezier ? cssBezier(lane.bezier) : 'linear'
+          }`}
+        >
+          <div>
+            <div class="lane-name">{lane.name}</div>
+            <div class="lane-timing" data-lane-timing>
+              {lane.timing}
+            </div>
+          </div>
+          <svg class="lane-curve" viewBox="0 0 64 44" aria-hidden="true">
+            <rect class="lane-curve-frame" x="4" y="8" width="56" height="28" rx="2" />
+            <path class="lane-curve-path" d={thumbPath(lane.bezier)} data-lane-path />
+            <circle class="lane-curve-marker" r="3.5" cx={thumbX(0)} cy={thumbY(0)} data-lane-marker />
+          </svg>
+          <div class="track">
+            <div class="carriage">
+              <span class="dot" />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="editor" aria-labelledby="editor-heading">
+    <svg
+      class="editor-graph"
+      viewBox="0 0 200 340"
+      role="img"
+      aria-label="Cubic-bezier curve editor. Drag the two handles, or use the arrow keys."
+      data-editor
+    >
+      <rect class="editor-unit" x={editorX(0)} y={editorY(1)} width="160" height="100" rx="3" />
+      <line class="editor-grid" x1={editorX(0)} x2={editorX(1)} y1={editorY(2)} y2={editorY(2)} />
+      <line class="editor-grid" x1={editorX(0)} x2={editorX(1)} y1={editorY(-1)} y2={editorY(-1)} />
+      {
+        AXIS_LABELS.map((axis) => (
+          <text class="editor-axis" x="4" y={editorY(axis.progress) + 3}>
+            {axis.text}
+          </text>
+        ))
+      }
+      <text class="editor-axis" x={editorX(1) - 20} y={editorY(0) + 12}>time</text>
+      <line class="editor-arm" data-arm="first" />
+      <line class="editor-arm" data-arm="second" />
+      <path class="editor-curve" data-editor-curve />
+      <circle class="editor-handle" r="8" tabindex="0" aria-label="First handle" data-handle="first" />
+      <circle class="editor-handle" r="8" tabindex="0" aria-label="Second handle" data-handle="second" />
+    </svg>
+    <div class="editor-side">
+      <span class="label">The last lane</span>
+      <h2 class="editor-heading" id="editor-heading">Shape your own curve</h2>
+      <p>
+        Drag the two handles. The x axis is time and the y axis is progress. Pull a handle above 1 or below 0 and the
+        dot overshoots or winds back before it lands.
+      </p>
+      <div class="editor-readout">
+        <code class="demo-out" data-bezier-text>{cssBezier(PRESETS[0].bezier)}</code>
+        <button class="demo-btn" type="button" data-copy>Copy</button>
+      </div>
+      <div class="presets">
+        {
+          PRESETS.map((preset) => (
+            <button
+              class="demo-btn"
+              type="button"
+              aria-pressed={preset.name === 'Original pen' ? 'true' : 'false'}
+              data-preset={preset.bezier.join(',')}
+            >
+              {preset.name}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .demo {
+    --duration: 1s;
+    --custom-timing: cubic-bezier(0.7, 1.1, 0.3, -1.1);
+    --card: color-mix(in oklab, var(--surface) 45%, var(--bg));
+    --accent-soft: color-mix(in oklab, var(--accent) 16%, var(--bg));
+  }
+  .duration-value {
+    min-width: 44px;
+    text-align: right;
+  }
+
+  /* ---------- the lanes: name · curve · track ---------- */
+  .lanes {
+    display: grid;
+    gap: 4px;
+    /* each carriage is as wide as its track and slides a whole width over, so clip it here or the page scrolls
+       sideways; the margin leaves room for the ring round a dot at the end */
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: 150px 64px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .lane:last-child {
+    border-bottom: 0;
+  }
+  .lane-name {
+    font: 500 13px var(--font-body);
+  }
+  .lane-custom .lane-name::after {
+    content: ' · yours';
+    font: 500 10.5px var(--font-mono);
+    color: var(--accent);
+  }
+  .lane-timing {
+    font: 400 10.5px var(--font-mono);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .lane-curve {
+    width: 64px;
+    height: 44px;
+    overflow: visible;
+  }
+  .lane-curve-frame {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .lane-curve-path {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .lane-curve-marker {
+    fill: var(--lane-colour);
+    stroke: var(--bg);
+    stroke-width: 1.5;
+  }
+
+  /* the track: a line with an end stop. The carriage slides the dot across with the lane's own timing */
+  .track {
+    position: relative;
+    height: 28px;
+  }
+  .track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid var(--line);
+  }
+  .track::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 6px;
+    bottom: 6px;
+    border-right: 1.5px solid var(--line);
+  }
+  .carriage {
+    position: absolute;
+    inset: 0;
+    transition: transform var(--duration) var(--lane-timing);
+  }
+  [data-lane='none'] .carriage {
+    transition: none;
+  }
+  .dot {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--lane-colour);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lane-colour) 18%, transparent);
+  }
+  .lanes.is-across .carriage {
+    transform: translateX(calc(100% - 16px));
+  }
+
+  /* ---------- the editor for the custom lane ---------- */
+  .editor {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: start;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .editor-side {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .editor-side p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .editor-heading {
+    margin: 0;
+    font: 700 18px/1.2 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .editor-graph {
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    user-select: none;
+  }
+  .editor-unit {
+    fill: var(--accent-soft);
+    stroke: var(--line);
+  }
+  .editor-grid {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .editor-axis {
+    font: 400 9px var(--font-mono);
+    fill: var(--muted);
+  }
+  .editor-arm {
+    stroke: var(--muted);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  .editor-curve {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+  .editor-handle {
+    fill: var(--accent);
+    stroke: var(--card);
+    stroke-width: 2.5;
+    cursor: grab;
+  }
+  .editor-handle:active {
+    cursor: grabbing;
+  }
+  .editor-handle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .editor-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .editor-readout code {
+    flex: 1;
+    min-width: 0;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+
+  @media (max-width: 560px) {
+    .lane {
+      grid-template-columns: 1fr 64px;
+      row-gap: 8px;
+    }
+    .track {
+      grid-column: 1 / -1;
+    }
+    .editor {
+      grid-template-columns: 1fr;
+    }
+    .editor-graph {
+      max-width: 240px;
+      justify-self: center;
+    }
+  }
+</style>
+
+<script>
+  import { onPage } from '../../../scripts/page';
+
+  type Bezier = [number, number, number, number];
+
+  // onPage runs on every page change, so look for this study first and do nothing on other pages
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-study="easing-lanes"]');
+    if (!root) return;
+    // the found study, typed as always there: function declarations below don't keep the check above
+    const study: HTMLElement = root;
+    const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
+    const lanesBox = find<HTMLElement>('[data-lanes]');
+    const playButton = find<HTMLButtonElement>('[data-play]');
+    const durationInput = find<HTMLInputElement>('[data-duration]');
+    const durationValue = find<HTMLOutputElement>('[data-duration-value]');
+    const hint = find<HTMLElement>('[data-hint]');
+    const editor = find<SVGSVGElement>('[data-editor]');
+    const editorCurve = find<SVGPathElement>('[data-editor-curve]');
+    const firstArm = find<SVGLineElement>('[data-arm="first"]');
+    const secondArm = find<SVGLineElement>('[data-arm="second"]');
+    const firstHandle = find<SVGCircleElement>('[data-handle="first"]');
+    const secondHandle = find<SVGCircleElement>('[data-handle="second"]');
+    const bezierText = find<HTMLElement>('[data-bezier-text]');
+    const copyButton = find<HTMLButtonElement>('[data-copy]');
+    const presetButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+
+    // each lane's curve points, read from the markup (none for No transition)
+    const BEZIERS: Record<string, Bezier | null> = {
+      none: null,
+      linear: [0, 0, 1, 1],
+      ease: [0.25, 0.1, 0.25, 1],
+      'ease-out': [0, 0, 0.58, 1],
+      'ease-in': [0.42, 0, 1, 1],
+      'ease-in-out': [0.42, 0, 0.58, 1],
+      custom: [0.7, 1.1, 0.3, -1.1],
+    };
+    const lanes = [...root.querySelectorAll<HTMLElement>('[data-lane]')].map((element) => ({
+      key: element.dataset.lane!,
+      path: element.querySelector<SVGPathElement>('[data-lane-path]')!,
+      marker: element.querySelector<SVGCircleElement>('[data-lane-marker]')!,
+      timing: element.querySelector<HTMLElement>('[data-lane-timing]')!,
+    }));
+    const customLane = lanes.find((lane) => lane.key === 'custom')!;
+    let customBezier: Bezier = [0.7, 1.1, 0.3, -1.1];
+    const bezierFor = (key: string) => (key === 'custom' ? customBezier : BEZIERS[key]);
+
+    const twoPlaces = (value: number) => value.toFixed(2);
+    const cssBezier = (bezier: Bezier) => `cubic-bezier(${bezier.map(twoPlaces).join(', ')})`;
+
+    /* ---------- the bezier maths: for a moment in time, how far along is the dot? ---------- */
+    // one axis of the curve at t, with the curve's ends fixed at 0 and 1
+    const curveAt = (t: number, first: number, second: number) =>
+      3 * (1 - t) ** 2 * t * first + 3 * (1 - t) * t * t * second + t ** 3;
+    const slopeAt = (t: number, first: number, second: number) =>
+      3 * (1 - t) ** 2 * first + 6 * (1 - t) * t * (second - first) + 3 * t * t * (1 - second);
+    function progressAt(bezier: Bezier, time: number) {
+      if (time <= 0) return 0;
+      if (time >= 1) return 1;
+      // find the t where the curve's x is this time (Newton's method), then read its y
+      let t = time;
+      for (let step = 0; step < 8; step++) {
+        const error = curveAt(t, bezier[0], bezier[2]) - time;
+        const slope = slopeAt(t, bezier[0], bezier[2]);
+        if (Math.abs(error) < 1e-5 || Math.abs(slope) < 1e-6) break;
+        t -= error / slope;
+      }
+      // if that wandered off, halve the gap instead until it's close
+      if (t < 0 || t > 1 || Math.abs(curveAt(t, bezier[0], bezier[2]) - time) > 1e-3) {
+        let low = 0;
+        let high = 1;
+        t = time;
+        for (let step = 0; step < 30; step++) {
+          if (curveAt(t, bezier[0], bezier[2]) < time) low = t;
+          else high = t;
+          t = (low + high) / 2;
+        }
+      }
+      return curveAt(t, bezier[1], bezier[3]);
+    }
+
+    /* ---------- one clock for the markers on the small curves (the dots move with CSS) ---------- */
+    const thumbX = (time: number) => 4 + time * 56;
+    const thumbY = (progress: number) => 36 - progress * 28;
+    let across = false;
+    let startedFrom = 0;
+    let startedAt = 0;
+    let position = 0;
+    let frame = 0;
+    const durationSeconds = () => parseFloat(durationInput.value) || 1;
+
+    function placeMarkers(time: number) {
+      for (const lane of lanes) {
+        const bezier = bezierFor(lane.key);
+        // No transition jumps straight to the end
+        const x = bezier ? time : across ? 1 : 0;
+        const y = bezier ? progressAt(bezier, time) : across ? 1 : 0;
+        lane.marker.setAttribute('cx', String(thumbX(x)));
+        lane.marker.setAttribute('cy', String(thumbY(y)));
+      }
+    }
+    function tick(now: number) {
+      const target = across ? 1 : 0;
+      const distance = Math.abs(target - startedFrom);
+      const done = distance === 0 ? 1 : Math.min(1, (now - startedAt) / (durationSeconds() * 1000 * distance));
+      position = startedFrom + (target - startedFrom) * done;
+      placeMarkers(position);
+      if (done < 1) frame = requestAnimationFrame(tick);
+    }
+    function sendAcross(goAcross: boolean) {
+      if (goAcross === across) return;
+      across = goAcross;
+      startedFrom = position;
+      startedAt = performance.now();
+      lanesBox.classList.toggle('is-across', goAcross);
+      playButton.textContent = goAcross ? 'Back' : 'Play';
+      playButton.setAttribute('aria-pressed', String(goAcross));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    }
+
+    /* ---------- the editor ---------- */
+    const editorX = (time: number) => 20 + time * 160;
+    const editorY = (progress: number) => 20 + (2 - progress) * 100;
+    const timeFromX = (x: number) => (x - 20) / 160;
+    const progressFromY = (y: number) => 2 - (y - 20) / 100;
+    const clampTime = (value: number) => Math.min(1, Math.max(0, value));
+    const clampProgress = (value: number) => Math.min(2, Math.max(-1.2, value));
+    const setAttributes = (element: Element, attributes: Record<string, number>) => {
+      for (const name in attributes) element.setAttribute(name, String(attributes[name]));
+    };
+
+    // draws the custom curve everywhere it shows: the editor, its readout, the last lane and its dot's timing
+    function drawCustom() {
+      const [x1, y1, x2, y2] = customBezier;
+      editorCurve.setAttribute(
+        'd',
+        `M${editorX(0)} ${editorY(0)} C${editorX(x1)} ${editorY(y1)} ${editorX(x2)} ${editorY(y2)} ${editorX(1)} ${editorY(1)}`,
+      );
+      setAttributes(firstArm, { x1: editorX(0), y1: editorY(0), x2: editorX(x1), y2: editorY(y1) });
+      setAttributes(secondArm, { x1: editorX(1), y1: editorY(1), x2: editorX(x2), y2: editorY(y2) });
+      setAttributes(firstHandle, { cx: editorX(x1), cy: editorY(y1) });
+      setAttributes(secondHandle, { cx: editorX(x2), cy: editorY(y2) });
+      const css = cssBezier(customBezier);
+      bezierText.textContent = css;
+      customLane.timing.textContent = css.replace('cubic-bezier', '');
+      study.style.setProperty('--custom-timing', css);
+      customLane.path.setAttribute(
+        'd',
+        `M${thumbX(0)} ${thumbY(0)} C${thumbX(x1)} ${thumbY(y1)} ${thumbX(x2)} ${thumbY(y2)} ${thumbX(1)} ${thumbY(1)}`,
+      );
+      placeMarkers(position);
+      for (const button of presetButtons) {
+        const preset = button.dataset.preset!.split(',').map(Number);
+        const matches = preset.every((value, index) => Math.abs(value - customBezier[index]) < 0.005);
+        button.setAttribute('aria-pressed', String(matches));
+      }
+    }
+
+    // a handle: drag it, or move it with the arrow keys (0.01 a press, 0.1 with Shift)
+    function wireHandle(handle: SVGCircleElement, pointIndex: 0 | 2) {
+      const moveTo = (event: PointerEvent) => {
+        const point = editor.createSVGPoint();
+        point.x = event.clientX;
+        point.y = event.clientY;
+        const local = point.matrixTransform(editor.getScreenCTM()!.inverse());
+        customBezier[pointIndex] = +twoPlaces(clampTime(timeFromX(local.x)));
+        customBezier[pointIndex + 1] = +twoPlaces(clampProgress(progressFromY(local.y)));
+        drawCustom();
+      };
+      const letGo = () => {
+        handle.removeEventListener('pointermove', moveTo);
+        handle.removeEventListener('pointerup', letGo);
+      };
+      const grab = (event: PointerEvent) => {
+        handle.setPointerCapture(event.pointerId);
+        handle.addEventListener('pointermove', moveTo);
+        handle.addEventListener('pointerup', letGo);
+      };
+      const nudge = (event: KeyboardEvent) => {
+        const step = event.shiftKey ? 0.1 : 0.01;
+        const moves: Record<string, [number, number]> = {
+          ArrowLeft: [-step, 0],
+          ArrowRight: [step, 0],
+          ArrowUp: [0, step],
+          ArrowDown: [0, -step],
+        };
+        const move = moves[event.key];
+        if (!move) return;
+        event.preventDefault();
+        customBezier[pointIndex] = +twoPlaces(clampTime(customBezier[pointIndex] + move[0]));
+        customBezier[pointIndex + 1] = +twoPlaces(clampProgress(customBezier[pointIndex + 1] + move[1]));
+        drawCustom();
+      };
+      handle.addEventListener('pointerdown', grab);
+      handle.addEventListener('keydown', nudge);
+      return () => {
+        letGo();
+        handle.removeEventListener('pointerdown', grab);
+        handle.removeEventListener('keydown', nudge);
+      };
+    }
+
+    /* ---------- controls ---------- */
+    const togglePlay = () => sendAcross(!across);
+    const setDuration = () => {
+      study.style.setProperty('--duration', `${durationInput.value}s`);
+      durationValue.textContent = `${twoPlaces(durationSeconds())}s`;
+    };
+    // Space plays it too, unless you're on a control that uses Space itself
+    const spaceToToggle = (event: KeyboardEvent) => {
+      const onControl = (document.activeElement as HTMLElement | null)?.closest('input, button, [tabindex]');
+      if (event.code !== 'Space' || onControl) return;
+      event.preventDefault();
+      togglePlay();
+    };
+    const choosePreset = (event: Event) => {
+      const button = (event.currentTarget as HTMLButtonElement).dataset.preset!;
+      customBezier = button.split(',').map(Number) as Bezier;
+      drawCustom();
+    };
+    let copyTimer = 0;
+    const copyBezier = async () => {
+      try {
+        await navigator.clipboard.writeText(bezierText.textContent ?? '');
+        copyButton.textContent = 'Copied';
+      } catch {
+        // no clipboard access: select the text so it can be copied by hand
+        const range = document.createRange();
+        range.selectNodeContents(bezierText);
+        const selection = getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        copyButton.textContent = 'Selected';
+      }
+      clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => (copyButton.textContent = 'Copy'), 1400);
+    };
+
+    // with a mouse, pointing at the lanes plays them; on a touch screen, a tap does
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const playOnEnter = () => sendAcross(true);
+    const backOnLeave = () => sendAcross(false);
+    if (finePointer) {
+      lanesBox.addEventListener('pointerenter', playOnEnter);
+      lanesBox.addEventListener('pointerleave', backOnLeave);
+    } else {
+      hint.textContent = 'Or tap the lanes';
+      lanesBox.addEventListener('click', togglePlay);
+    }
+    playButton.addEventListener('click', togglePlay);
+    durationInput.addEventListener('input', setDuration);
+    document.addEventListener('keydown', spaceToToggle);
+    presetButtons.forEach((button) => button.addEventListener('click', choosePreset));
+    copyButton.addEventListener('click', copyBezier);
+    const unwireFirst = wireHandle(firstHandle, 0);
+    const unwireSecond = wireHandle(secondHandle, 2);
+    setDuration();
+    drawCustom();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(copyTimer);
+      lanesBox.removeEventListener('pointerenter', playOnEnter);
+      lanesBox.removeEventListener('pointerleave', backOnLeave);
+      lanesBox.removeEventListener('click', togglePlay);
+      playButton.removeEventListener('click', togglePlay);
+      durationInput.removeEventListener('input', setDuration);
+      document.removeEventListener('keydown', spaceToToggle);
+      presetButtons.forEach((button) => button.removeEventListener('click', choosePreset));
+      copyButton.removeEventListener('click', copyBezier);
+      unwireFirst();
+      unwireSecond();
+    };
+  });
+</script>

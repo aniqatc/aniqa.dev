@@ -1,0 +1,488 @@
+---
+// Event Path: click any box and watch the click travel down to it (capture) and back up (bubble).
+// Every box has real capture and bubble listeners. They record the order the browser calls them in, then the
+// page replays that order slowly, one listener at a time, with a numbered badge on each box and a log beside it.
+
+/** the nested boxes, outside in */
+const BOXES = ['box', 'outer', 'inner', 'center'];
+const STOP_OPTIONS = [{ value: '', label: 'Nowhere' }, ...BOXES.map((name) => ({ value: name, label: `.${name}` }))];
+---
+
+<div class="demo" data-study="event-path">
+  <div class="demo-bar">
+    <span class="demo-opts" role="group" aria-label="Which listeners are attached">
+      <span class="label">Listeners</span>
+      <button class="demo-btn" type="button" aria-pressed="true" data-mode="both">Both</button>
+      <button class="demo-btn" type="button" aria-pressed="false" data-mode="capture">Capture</button>
+      <button class="demo-btn" type="button" aria-pressed="false" data-mode="bubble">Bubble</button>
+    </span>
+    <span class="demo-opts" role="group" aria-label="Where stopPropagation() is called">
+      <span class="label">stopPropagation() in</span>
+      {
+        STOP_OPTIONS.map((option) => (
+          <button
+            class="demo-btn"
+            type="button"
+            aria-pressed={option.value === '' ? 'true' : 'false'}
+            data-stop-at={option.value}
+          >
+            {option.label}
+          </button>
+        ))
+      }
+    </span>
+    <label class="demo-range">
+      <span class="label">Step</span>
+      <input type="range" min="150" max="1200" step="50" value="500" data-step />
+      <output class="demo-out step-value" data-step-value>500ms</output>
+    </label>
+  </div>
+
+  <div class="event-layout">
+    <!-- the DOM tree: each box nested in the one before -->
+    <div class="tree">
+      <div class="node" data-depth="0" data-name="box" tabindex="0" role="button" aria-label="div.box">
+        <span class="node-tag">div.box</span><span class="badges"></span>
+        <div class="node" data-depth="1" data-name="outer" tabindex="0" role="button" aria-label="div.outer">
+          <span class="node-tag">div.outer</span><span class="badges"></span>
+          <div class="node" data-depth="2" data-name="inner" tabindex="0" role="button" aria-label="div.inner">
+            <span class="node-tag">div.inner</span><span class="badges"></span>
+            <div class="node" data-depth="3" data-name="center" tabindex="0" role="button" aria-label="div.center">
+              <span class="node-tag">div.center</span><span class="badges"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the log: every listener that ran, in order -->
+    <div class="event-log">
+      <span class="label">Listener calls, in order</span>
+      <ol class="calls" data-log></ol>
+      <p class="summary" data-summary></p>
+      <div class="legend">
+        <span style="--key-colour: var(--capture)"><i></i>↓ capture</span>
+        <span style="--key-colour: var(--accent)"><i></i>● at target</span>
+        <span style="--key-colour: var(--bubble)"><i></i>↑ bubble</span>
+        <span style="--key-colour: var(--stopped)"><i></i>stopped</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .demo {
+    /* one colour per phase; they carry meaning, so the study stays on one theme */
+    --capture: #4a6fd1;
+    --bubble: #1fa88f;
+    --stopped: #c9563a;
+    --card: color-mix(in oklab, var(--surface) 45%, var(--bg));
+  }
+  .step-value {
+    min-width: 52px;
+    text-align: right;
+  }
+
+  /* ---------- the boxes beside the log ---------- */
+  .event-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .tree {
+    width: 100%;
+    max-width: 340px;
+  }
+  /* each level is a shade deeper in the accent */
+  .node {
+    --tint: 6%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 30px 22px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid color-mix(in oklab, var(--fg) 22%, transparent);
+    background: color-mix(in oklab, var(--accent) var(--tint), var(--card));
+    transition:
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .node[data-depth='1'] {
+    --tint: 14%;
+  }
+  .node[data-depth='2'] {
+    --tint: 24%;
+  }
+  .node[data-depth='3'] {
+    --tint: 36%;
+    height: 76px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .node:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .node-tag {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font: 500 10.5px var(--font-mono);
+    color: var(--fg);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+  .node[data-depth='3'] .node-tag {
+    position: static;
+  }
+  .node.is-target > .node-tag::after {
+    content: '  ← target';
+    color: var(--accent);
+    opacity: 1;
+  }
+  /* the box whose listener is running right now */
+  .node.is-capturing {
+    box-shadow: 0 0 0 3px var(--capture);
+    border-color: var(--capture);
+  }
+  .node.is-bubbling {
+    box-shadow: 0 0 0 3px var(--bubble);
+    border-color: var(--bubble);
+  }
+  .node.is-stopping {
+    box-shadow: 0 0 0 3px var(--stopped);
+    border-color: var(--stopped);
+  }
+
+  /* numbered badges, one per listener call on that box */
+  .badges {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .badges :global(.badge) {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--badge-colour);
+    color: var(--card);
+    font: 500 10px/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    animation: event-badge-pop 0.25s ease-out;
+  }
+  @keyframes event-badge-pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- the log ---------- */
+  .event-log {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .calls {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .calls :global(li) {
+    display: grid;
+    grid-template-columns: 26px 18px 64px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font: 400 12px var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    animation: event-row-in 0.2s ease-out;
+  }
+  .calls :global(li.is-pending) {
+    opacity: 0.3;
+    animation: none;
+  }
+  .calls :global(li.is-now) {
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .calls :global(.call-number) {
+    color: var(--muted);
+  }
+  .calls :global(.call-phase) {
+    font-weight: 500;
+  }
+  .calls :global(li.phase-capture .call-arrow),
+  .calls :global(li.phase-capture .call-phase) {
+    color: var(--capture);
+  }
+  .calls :global(li.phase-bubble .call-arrow),
+  .calls :global(li.phase-bubble .call-phase) {
+    color: var(--bubble);
+  }
+  .calls :global(li.phase-target .call-arrow),
+  .calls :global(li.phase-target .call-phase) {
+    color: var(--accent);
+  }
+  .calls :global(.call-stopped) {
+    display: block;
+    font-size: 11px;
+    color: var(--stopped);
+  }
+  @keyframes event-row-in {
+    from {
+      transform: translateX(-4px);
+      opacity: 0;
+    }
+  }
+  .summary {
+    min-height: 2.6em;
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .summary :global(strong) {
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font: 400 11px var(--font-mono);
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--key-colour);
+  }
+
+  @media (max-width: 640px) {
+    .event-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tree {
+      margin-inline: auto;
+    }
+    .node {
+      padding: 28px 14px 14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node {
+      transition: none;
+    }
+    .badges :global(.badge),
+    .calls :global(li) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { onPage } from '../../../scripts/page';
+
+  type Phase = 'capture' | 'target' | 'bubble';
+  type Call = { node: HTMLElement; name: string; phase: Phase; target: HTMLElement; stopped: boolean };
+  type Bound = { node: HTMLElement; listener: (event: Event) => void; capture: boolean };
+
+  const PHASES: Record<Phase, { arrow: string; colour: string }> = {
+    capture: { arrow: '↓', colour: 'var(--capture)' },
+    target: { arrow: '●', colour: 'var(--accent)' },
+    bubble: { arrow: '↑', colour: 'var(--bubble)' },
+  };
+
+  // onPage runs on every page change, so look for this study first and do nothing on other pages
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-study="event-path"]');
+    if (!root) return;
+    const nodes = [...root.querySelectorAll<HTMLElement>('.node')];
+    const log = root.querySelector<HTMLOListElement>('[data-log]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const modeButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+    const stopButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-stop-at]')];
+    const stepInput = root.querySelector<HTMLInputElement>('[data-step]')!;
+    const stepValue = root.querySelector<HTMLOutputElement>('[data-step-value]')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let mode = 'both';
+    let stopAt = '';
+    let stepMilliseconds = 500;
+    let calls: Call[] = [];
+    let replayQueued = false;
+    let timers: number[] = [];
+    let bound: Bound[] = [];
+
+    /* ---------- the real listeners: each one notes when the browser called it ---------- */
+    const listenerFor = (node: HTMLElement, capture: boolean) => (event: Event) => {
+      const name = node.dataset.name!;
+      const call: Call = {
+        node,
+        name,
+        // at the clicked box itself both listeners run in the target phase
+        phase: event.eventPhase === Event.AT_TARGET ? 'target' : capture ? 'capture' : 'bubble',
+        target: (event.target as HTMLElement).closest<HTMLElement>('.node')!,
+        stopped: false,
+      };
+      if (stopAt === name) {
+        event.stopPropagation();
+        call.stopped = true;
+      }
+      calls.push(call);
+      // replay once every listener for this click has run. A timeout, not a microtask: with a real click the
+      // browser runs microtasks between listeners, which would replay after the first one
+      if (!replayQueued) {
+        replayQueued = true;
+        timers.push(window.setTimeout(replay, 0));
+      }
+    };
+    function attachListeners() {
+      bound.forEach(({ node, listener, capture }) => node.removeEventListener('click', listener, capture));
+      bound = [];
+      for (const node of nodes) {
+        for (const capture of [true, false]) {
+          if ((capture && mode === 'bubble') || (!capture && mode === 'capture')) continue;
+          const listener = listenerFor(node, capture);
+          node.addEventListener('click', listener, capture);
+          bound.push({ node, listener, capture });
+        }
+      }
+    }
+
+    /* ---------- the replay: one listener call per step ---------- */
+    const clearHighlights = () =>
+      nodes.forEach((node) => node.classList.remove('is-capturing', 'is-bubbling', 'is-stopping'));
+    function clearReplay() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      clearHighlights();
+      nodes.forEach((node) => {
+        node.classList.remove('is-target');
+        node.querySelector('.badges')!.textContent = '';
+      });
+      log.textContent = '';
+      summary.textContent = '';
+    }
+
+    function replay() {
+      replayQueued = false;
+      const thisClick = calls;
+      calls = [];
+      if (!thisClick.length) return;
+      clearReplay();
+      const target = thisClick[0].target;
+      target.classList.add('is-target');
+
+      // the whole log first, faded, then each row lights up in turn
+      const rows = thisClick.map((call, index) => {
+        const row = document.createElement('li');
+        row.className = `phase-${call.phase} is-pending`;
+        row.innerHTML = `<span class="call-number">${String(index + 1).padStart(2, '0')}</span><span class="call-arrow">${PHASES[call.phase].arrow}</span><span class="call-phase">${call.phase}</span><span>.${call.name}${call.stopped ? '<span class="call-stopped">stopPropagation()</span>' : ''}</span>`;
+        log.appendChild(row);
+        return row;
+      });
+      const wait = calm ? 0 : stepMilliseconds;
+
+      thisClick.forEach((call, index) => {
+        const showCall = () => {
+          rows.forEach((row) => row.classList.remove('is-now'));
+          rows[index].classList.remove('is-pending');
+          rows[index].classList.add('is-now');
+          clearHighlights();
+          call.node.classList.add(
+            call.stopped ? 'is-stopping' : call.phase === 'capture' ? 'is-capturing' : 'is-bubbling',
+          );
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = String(index + 1);
+          badge.style.setProperty('--badge-colour', call.stopped ? 'var(--stopped)' : PHASES[call.phase].colour);
+          call.node.querySelector('.badges')!.appendChild(badge);
+        };
+        timers.push(window.setTimeout(showCall, index * wait));
+      });
+
+      // then a sentence on what happened
+      const finish = () => {
+        clearHighlights();
+        rows.forEach((row) => row.classList.remove('is-now'));
+        const stopper = thisClick.find((call) => call.stopped);
+        const targetName = target.dataset.name;
+        const count = `${thisClick.length} listener${thisClick.length > 1 ? 's' : ''}`;
+        summary.innerHTML = stopper
+          ? `You clicked <strong>.${targetName}</strong>. <strong>.${stopper.name}</strong> called <code>stopPropagation()</code>, so ${count} ran and the rest never heard the click.`
+          : `You clicked <strong>.${targetName}</strong>. ${count} ran. <code>event.target</code> was <strong>.${targetName}</strong> every time; only <code>currentTarget</code> changed.`;
+      };
+      timers.push(window.setTimeout(finish, thisClick.length * wait));
+    }
+
+    /* ---------- controls ---------- */
+    // Enter or Space on a focused box sends it a real click
+    const clickWithKeyboard = (event: KeyboardEvent) => {
+      const node = event.currentTarget as HTMLElement;
+      if ((event.key === 'Enter' || event.key === ' ') && event.target === node) {
+        event.preventDefault();
+        node.click();
+      }
+    };
+    const chooseMode = (event: Event) => {
+      const chosen = event.currentTarget as HTMLButtonElement;
+      mode = chosen.dataset.mode!;
+      modeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === chosen)));
+      attachListeners();
+      clearReplay();
+      summary.textContent = 'Listeners changed. Click a box to see the new path.';
+    };
+    const chooseStop = (event: Event) => {
+      const chosen = event.currentTarget as HTMLButtonElement;
+      stopAt = chosen.dataset.stopAt ?? '';
+      stopButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === chosen)));
+      clearReplay();
+      summary.textContent = 'Click a box to see where the event stops.';
+    };
+    const setStep = () => {
+      stepMilliseconds = Number(stepInput.value);
+      stepValue.textContent = `${stepMilliseconds}ms`;
+    };
+
+    nodes.forEach((node) => node.addEventListener('keydown', clickWithKeyboard));
+    modeButtons.forEach((button) => button.addEventListener('click', chooseMode));
+    stopButtons.forEach((button) => button.addEventListener('click', chooseStop));
+    stepInput.addEventListener('input', setStep);
+    attachListeners();
+    setStep();
+    // an opening example: a click on the innermost box
+    const opening = window.setTimeout(() => nodes[nodes.length - 1].click(), calm ? 0 : 500);
+
+    return () => {
+      clearTimeout(opening);
+      timers.forEach(clearTimeout);
+      bound.forEach(({ node, listener, capture }) => node.removeEventListener('click', listener, capture));
+      nodes.forEach((node) => node.removeEventListener('keydown', clickWithKeyboard));
+      modeButtons.forEach((button) => button.removeEventListener('click', chooseMode));
+      stopButtons.forEach((button) => button.removeEventListener('click', chooseStop));
+      stepInput.removeEventListener('input', setStep);
+    };
+  });
+</script>
