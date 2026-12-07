@@ -63,6 +63,17 @@ const OVERRIDES = {
     // at rest every card is a plain word, so show all twenty mid-hover
     whenReady: (page) => page.check('[data-show-all]'),
   },
+  'experiments/easing-lanes': {
+    // at rest every dot sits at the start, so slow it to 3s and press Play: the shot after the 1.5s wait catches
+    // them spread out mid-race
+    whenReady: async (page) => {
+      await page.locator('[data-duration]').evaluate((range) => {
+        range.value = '3';
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      await page.click('[data-play]');
+    },
+  },
   'experiments/our-street': {
     // it opens on moving day, May 2024: hold the timeline on November 2026 (autumn, the three of us) and let the
     // season finish turning. The crop takes 5% off each side of the stage, so move the controls in past it.
