@@ -364,6 +364,8 @@ const AXIS_LABELS = [
   onPage(() => {
     const root = document.querySelector<HTMLElement>('[data-study="easing-lanes"]');
     if (!root) return;
+    // the found study, typed as always there: function declarations below don't keep the check above
+    const study: HTMLElement = root;
     const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
     const lanesBox = find<HTMLElement>('[data-lanes]');
     const playButton = find<HTMLButtonElement>('[data-play]');
@@ -499,7 +501,7 @@ const AXIS_LABELS = [
       const css = cssBezier(customBezier);
       bezierText.textContent = css;
       customLane.timing.textContent = css.replace('cubic-bezier', '');
-      root.style.setProperty('--custom-timing', css);
+      study.style.setProperty('--custom-timing', css);
       customLane.path.setAttribute(
         'd',
         `M${thumbX(0)} ${thumbY(0)} C${thumbX(x1)} ${thumbY(y1)} ${thumbX(x2)} ${thumbY(y2)} ${thumbX(1)} ${thumbY(1)}`,
@@ -559,7 +561,7 @@ const AXIS_LABELS = [
     /* ---------- controls ---------- */
     const togglePlay = () => sendAcross(!across);
     const setDuration = () => {
-      root.style.setProperty('--duration', `${durationInput.value}s`);
+      study.style.setProperty('--duration', `${durationInput.value}s`);
       durationValue.textContent = `${twoPlaces(durationSeconds())}s`;
     };
     // Space plays it too, unless you're on a control that uses Space itself
