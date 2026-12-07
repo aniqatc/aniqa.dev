@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Add a portfolio project (Selected work) to aniqa.dev, with npm run new, a case study drafted from the repo's README in Aniqa's voice, and its screenshot. Use when the user wants to add, write up or feature a project on the portfolio, or runs /new-project <repo or title>. For the lab, use new-experiment.
+description: Add a portfolio project (Selected work) to aniqa.dev, with npm run new, the facts from the repo's README and her own words for the text, and its screenshot. Use when the user wants to add, write up or feature a project on the portfolio, or runs /new-project <repo or title>. For the lab, use new-experiment.
 ---
 
 # New project (portfolio)
@@ -45,7 +45,7 @@ npm run new -- --yes --kind project --title "Weather" --type Dashboard --stack "
 
 ## 3. Write the case study
 
-Replace the template text in `index.md`. Match the voice of the existing entries: read `projects/rflect/index.md` and `experiments/weather/index.md` first.
+Replace the template text in `index.md`. **Every word is Aniqa's.** Don't write the summary, blurb, hint or notes for her. Ask her for them (she can dictate), and use her words as she gives them, fixing typos only. Until she has, fill each with a `[bracketed note for Aniqa]` saying what goes there, with the facts you found (from the README, commits and so on) inside the note so she has them to hand. The shape is below; `projects/rflect/index.md` shows it filled in.
 
 - **Voice:** first person, plain and specific. Short sentences. British spelling: practise (verb), colour, neighbourhood, recognise.
 - **blurb:** one line, about 15 words, for the card.

@@ -15,7 +15,7 @@ Confirm the app name, maker, address or store link, device, date tried, and what
 npm run new -- --yes --kind review --app "App name" --maker handle --live example.com
 ```
 
-Use `--device phone` or `--device tablet` for a mobile app, and `--device desktop` for a Mac app (its screenshot is only the app with no background, and the site draws the Mac screen around it; set `desktop: window`, `menubar` or `notch` in `index.md`). The maker handle is written without `@`. Edit `src/content/reviews/<slug>/index.md` and follow the template sections: First look, What I liked, Small ideas, Who it's for. Keep the writing plain, specific, and concise.
+Use `--device phone` or `--device tablet` for a mobile app, and `--device desktop` for a Mac app (its screenshot is only the app with no background, and the site draws the Mac screen around it; set `desktop: window`, `menubar` or `notch` in `index.md`). The maker handle is written without `@`. Edit `src/content/reviews/<slug>/index.md` and follow the template sections: First look, What I liked, Small ideas, Who it's for. **Every word is Aniqa's**: fill the sections with what she says or dictates, fixing typos only, never words of your own. Where she hasn't said anything yet, leave a `[bracketed note for Aniqa]`.
 
 ## 2. Add images
 

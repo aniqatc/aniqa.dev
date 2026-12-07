@@ -39,7 +39,7 @@ npm run new -- --yes --kind experiment --sketch none --title "World Clock" --typ
   --repo world-clock --summary "…"
 ```
 
-Then write `index.md` in Aniqa's voice (read `experiments/world-clock/index.md` first): one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. The voice rules and "don't invent facts" from the new-project skill apply.
+Then fill `index.md`. **Every word is Aniqa's.** Don't write the summary, blurb, hint or notes for her. Ask her for them (she can dictate), and use her words as she gives them, fixing typos only. Until she has, fill each with a `[bracketed note for Aniqa]` saying what goes there, with the facts you found (from the README, commits and so on) inside the note so she has them to hand. The shape: one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. "Don't invent facts" from the new-project skill applies.
 
 Go to section 4.
 
@@ -57,7 +57,7 @@ This creates `index.md` and a starter sketch that already runs. The starter is `
    - **`sketch.astro`:** plain HTML and a `<style>` block, rendered into the stage. A study's script goes in a `<script>` using `onPage()`, and looks for its own `[data-study="<slug>"]` first so it does nothing on other pages.
    - **Colours:** read them from the stage with `colours(stage)` (`src/lib/sketch.ts`), not from the page, so the sketch follows the lab theme and Night. With `themes: true`, return `recolor()` to read them again and redraw. CSS art and studies use `var(--bg)`, `var(--fg)`, `var(--accent)` and follow on their own.
    - **Extra files:** shaders and helpers can sit in the same folder.
-3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, and one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. If it started somewhere else (a CodePen), set `v1` to that URL (it shows as v1 ↗ in Links). Write in Aniqa's voice. Leave bracketed placeholders for anything only she knows.
+3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, and one `## Notes` section with at most three numbered points (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. If it started somewhere else (a CodePen), set `v1` to that URL (it shows as v1 ↗ in Links). **Every word is Aniqa's.** Don't write the summary, blurb, hint or notes for her. Ask her for them (she can dictate), and use her words as she gives them, fixing typos only. Until she has, fill each with a `[bracketed note for Aniqa]` saying what goes there, with the facts you found (from the README, commits and so on) inside the note so she has them to hand.
 
 ## 4. Take the screenshot
 
