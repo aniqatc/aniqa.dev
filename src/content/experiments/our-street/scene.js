@@ -1,10 +1,13 @@
 // Our Street: the scene itself. Everything is drawn on one canvas in code; there are no image files.
 // sketch.ts hands the stage to startScene(), which adds the canvas and a strip of controls (the timeline, then
 // Season / Time / Wind / Weather) and returns stop / pause / resume / restart for the stage buttons.
-// The stage's own Pause stops everything, timeline included, so the strip has no play button of its own:
-// dragging the timeline holds the date and letting go carries on from there; Season skips ahead to the next one.
-// Plain JavaScript on purpose: it grew through a lot of small prompted tweaks, and typing ~1,000 lines of drawing
-// code wouldn't make it any clearer. scene.d.ts gives sketch.ts its type.
+// There are two pauses. The stage's own Pause stops everything. The round button by the date only holds the
+// date: the scene plays on and the controls still work, and whatever was changed during a hold is put back when
+// the timeline plays again. Dragging the timeline also holds the date until you let go. Season skips ahead to the
+// next season, or during a hold changes the season in place.
+// This file is the source, so edit it directly. Plain JavaScript on purpose: it grew through a lot of small
+// prompted tweaks, and typing ~5,000 lines of drawing code wouldn't make it any clearer. scene.d.ts gives
+// sketch.ts its type.
 
 const STYLE = `
 .fw{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;cursor:default;background:var(--bg)}
