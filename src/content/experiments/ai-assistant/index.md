@@ -12,6 +12,6 @@ screenshotAlt: 'The AI coding assistant: a â€œYour personal AI coding assistantâ
 
 ## Notes
 
-1. Asking the model to reply in a fixed JSON shape, so code renders with Prism instead of parsing free text.
-2. Prompt context per mode, so you can paste code with no explanation.
-3. Chat commands that let you drive the whole site from the keyboard, or tap them from the `help` list.
+1. Each mode sends its own context with your snippet, so you can paste code without explaining what you want.
+2. The model replies in a fixed JSON shape, so the code renders with Prism syntax highlighting instead of me parsing free text.
+3. Chat commands let you run the whole site from the keyboard, or you can type help and tap one from the list.
