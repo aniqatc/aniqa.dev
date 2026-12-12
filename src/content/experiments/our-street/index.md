@@ -3,11 +3,9 @@ title: Our Street
 type: Interactive
 stack: Canvas / JS
 released: 2026-11
-hint: Drag the timeline
+hint: Drag the timeline · tap a tree
 screenshotAlt: 'Our Street in autumn: an isometric street with townhouses, a clubhouse, parked cars, a wood in fall colours and a family pushing a stroller, above a timeline set to November 2026 and Season, Time, Wind and Weather controls.'
 summary: Two and a half years of walks down our street, painted as one isometric scene where the seasons turn and our family grows from two to three.
-# the full idea and notes are in the post: the entry ends with How I made it → to it
-story: making-our-street
 ---
 
 ## Notes
