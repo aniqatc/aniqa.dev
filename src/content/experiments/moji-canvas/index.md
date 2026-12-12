@@ -12,6 +12,8 @@ summary: An emoji sticker canvas where you arrange, animate and share collages m
 
 ## Notes
 
-1. Save to your browser, download a PNG, or share a link anyone can keep editing. It works offline too.
-2. CSS keyframe animations with one speed variable, keeping dozens of loops off the JavaScript thread.
-3. Keeping it smooth with lots of stickers: animations pause above 40 and the canvas caps at 150.
+1. I wanted to take on a bigger React project, and a canvas full of draggable, animated stickers meant a lot of state to keep in sync. Passing it all through props got messy fast, so I moved it into two contexts and learned React Context properly.
+2. Keeping it smooth with lots of stickers was the hardest part. The animations are CSS keyframes that share one speed variable, so they stay off the JavaScript thread. They pause once you pass 40 stickers, and the canvas caps at 150.
+3. Anyone with a share link can keep editing the collage.
+4. I changed how collages are saved after launch, so the app quietly updates older ones when they open. That way the very first share links still work.
+5. You can build without a mouse: Enter adds a sticker, the arrow keys nudge it, and Delete removes it.
