@@ -10,6 +10,17 @@ screenshotAlt: 'The Playground home page in dark mode: the headline “Seven sma
 summary: Eight independent widgets, from a graphing calculator to a community bookmark board, each built to practise a different part of full-stack development.
 ---
 
+## The widgets
+
+1. **About**: what the playground is for, the stack and my GitHub activity grid.
+2. **Calculator**: evaluates expressions, graphs functions and saves the result as a PNG.
+3. **Digital footprint**: what a site can learn about you from your IP and browser, on a map.
+4. **Task manager**: tasks with priorities, due dates, tags and archive.
+5. **Financial markets**: currency rates and stocks with 7-day charts.
+6. **Lottery history**: search 20+ years of Powerball and Mega Millions draws for your numbers.
+7. **Repo card**: any GitHub repo as a card with its stats, saved as an image.
+8. **Community bookmarks**: submit a link; it gets a title, description and topic tags, and people vote on it.
+
 ## Notes
 
 1. Scheduled data instead of live calls. Free API tiers allow too few requests for every visitor, so node-cron refreshes stocks and currencies each weekday and lottery results monthly into MongoDB.
