@@ -3,15 +3,15 @@ title: Our Street
 type: Interactive
 stack: Canvas / JS
 released: 2026-11
-hint: Drag the timeline · tap a tree
+hint: Drag the timeline
 screenshotAlt: 'Our Street in autumn: an isometric street with townhouses, a clubhouse, parked cars, a wood in fall colours and a family pushing a stroller, above a timeline set to November 2026 and Season, Time, Wind and Weather controls.'
-summary: Two and a half years on our street as one walk. The date moves forward, the seasons turn, and the family walking down the road changes with it.
+summary: Two and a half years of walks down our street, painted as one isometric scene where the seasons turn and our family grows from two to three.
 # the full idea and notes are in the post: the entry ends with How I made it → to it
 story: making-our-street
 ---
 
 ## Notes
 
-1. The timeline runs from May 2024, when we moved in, to December 2026. It opens with a pink moving truck and boxes all over the lawn, then it's the two of us walking. A bump appears in October 2025, blue balloons go up when our son arrives at the end of June 2026, and after that it's a newborn in a blue swaddle, then a stroller.
-2. The street is busy too. A neighbor walks a dog, a car drives in and parks, a bunny hops across the road by the stop sign, and deer wander through the woods now and then. Tap a tree to shake some of its leaves off.
-3. I built it with Claude Fable 5.2 from photos of our community: aerial shots for the layout, and shots from our point of view on the walk. Then came lots of tweaking, with details I added by hand: the stop sign, our car, the street lights, the neighbor with the dog and a few other small touches.
+1. I built it with Claude Fable 5.2 from real street-level and aerial photos of our neighborhood. Then I added a handful of little things by hand to get the positioning right, like the stop sign, our car, the neighbor walking his dog on the sidewalk, and the moving boxes at the start.
+2. It starts in May 2024, when we first moved in. Scrub to June 2026 and look out for blue balloons. That's when our son shows up and turns us into a family of 3. He starts off in a blue swaddle and moves into a stroller after that.
+3. Seasons switch by rippling out from wherever we are on the road, and our outfits change with the weather. Time of day washes over the whole scene, with longer shadows at dawn and dusk and the lamps and windows lighting up at night.
