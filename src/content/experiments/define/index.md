@@ -11,6 +11,6 @@ screenshotAlt: 'Define: a dictionary search showing the word “Hello” with th
 
 ## Notes
 
-1. The Context API for settings, so any card can read the theme and font.
-2. Custom Tailwind variants (dark, ocean, forest), so each theme is styled right next to the default.
-3. Framer Motion variants that stagger the cards, so a new word builds in instead of popping in.
+1. I designed the four themes (light, dark, ocean and forest) and three typefaces (Reddit Sans, Source Serif 4 and Reddit Mono) myself and added related-word lookups alongside the definitions.
+2. The theme and font settings live in Context so every card can read them, and each theme is a custom Tailwind variant styled right next to the default.
+3. Framer Motion staggers the cards, so a new word builds in one card at a time instead of all at once.
