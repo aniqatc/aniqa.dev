@@ -14,4 +14,4 @@ screenshotAlt: 'The Hogwarts landing page: “Hogwarts School of Witchcraft and 
 
 This was one of my first complete landing pages, and most of the JavaScript went into the navigation. I used IntersectionObserver to make it stick to the top once you scroll past the hero, and event delegation so one listener handles every link.
 
-The houses work the same simple way. Their buttons and their content sit in matching arrays, so clicking a house shows its content by index.
+For the houses, I kept the buttons and their content in matching arrays, so clicking a house shows the content at the same index.
