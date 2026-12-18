@@ -12,8 +12,8 @@ screenshotAlt: 'The Valorant fan page in light mode: a grid of map cards from Lo
 
 ## Notes
 
-This was my first landing page. I picked a game with a strong look to practice laying out a whole page.
+This was my first landing page. I picked Valorant because the game has such a strong look, which made it good practice for laying out a whole page.
 
-The 24 agent cards use CSS Grid with auto-fit and minmax, so they reflow without a breakpoint for every screen. All the colors live in CSS variables, so the theme toggle only swaps one class.
+The 24 agent cards sit in a CSS grid with auto-fit and minmax, so they reflow to fit any screen without a breakpoint for each size. For the light and dark themes, I put every color in a CSS variable, so the toggle only has to swap one class.
 
-An empty touchstart listener makes phones show hover styles when you tap.
+Phones don't show hover styles when you tap, but an empty touchstart listener fixes that.
