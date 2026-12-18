@@ -16,6 +16,6 @@ summary: A command-line journal with guided prompts, moods, streaks and writing 
 
 ## Notes
 
-1. Guided prompts in five categories: growth, gratitude, mindfulness, questions and quotes.
-2. Streaks, word counts, writing goals and a monthly mood calendar.
+1. It gives you a guided prompt each day from five categories: growth, gratitude, mindfulness, questions and quotes.
+2. It keeps track of streaks, word counts and writing goals, plus a monthly mood calendar.
 3. Everything stays on your computer, so it works offline.

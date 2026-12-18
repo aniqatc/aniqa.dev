@@ -15,6 +15,6 @@ summary: Twenty ways for a link to react when you point at it, each made with on
 
 ## Notes
 
-1. Every effect is one trick: a growing background, a pseudo-element, a text shadow or a keyframe.
+1. I wanted a set of link hovers, and used it as practice: each one uses a different CSS trick, like a growing background, a pseudo-element, a text shadow or a keyframe.
 2. The countdown uses `@property`, so `--countdown` animates as a whole number from 8 to 0.
-3. Night is worth a look: Difference inverts the other way on a dark card, and Glow and Stack only really show up there.
+3. Try them at night. Difference inverts the other way on a dark card, and Glow and Stack really only show up there.

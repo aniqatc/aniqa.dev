@@ -14,6 +14,6 @@ summary: Twelve animated squares show what each CSS transform does. Pause them, 
 
 ## Notes
 
-1. I used the Web Animations API to run each tile through the original keyframes. The readout follows along and shows its current transform.
-2. Hover or focus a tile to pause it and check its value. Pause stops every tile; Speed slows them all down.
-3. Perspective only affects the last two tiles. Changing it keeps those animations at the same point, so they don't jump back to the start.
+1. I wanted to see what each CSS transform actually does. The dashed square marks where a tile starts, so it's easy to compare as it moves, stretches or turns.
+2. Each tile runs through its original keyframes with the Web Animations API, so the readout can follow along and show its current transform.
+3. Hover or focus a tile to pause it and read its value. Perspective only changes the last two tiles, and changing it keeps them where they were instead of jumping back to the start.

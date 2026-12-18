@@ -12,6 +12,6 @@ screenshotAlt: 'The NYC Travel landing page: “New York City” over a dark sky
 
 ## Notes
 
-1. Content from JSON: 27 hotels, the neighbourhoods and weather icons load from files I compiled.
-2. Two APIs side by side: weather on page load, flight data on search by airport code or your location.
-3. Many CSS layouts on one page, often nested: grid and flexbox in every section, and a horizontal scroll container for the destinations.
+1. It's a guide to my own city, and a reason to put two APIs and more ambitious layouts on one page. Weather loads with the page, and flight times load when you search an airport code or use your location.
+2. The 27 hotels, the neighborhoods and the weather icons all come from JSON files I put together.
+3. Almost every section nests grid and flexbox, and the destinations scroll sideways.
