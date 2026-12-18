@@ -14,6 +14,6 @@ summary: Drag the ball. The page draws the offset you need so it doesn't jump to
 
 ## Notes
 
-1. I wanted to see how drag and drop works by building it myself, before I knew the browser has its own. `left` and `top` place the ball by its top-left corner, so it has to remember where you grabbed it or it jumps to your pointer.
+1. I wanted to see how drag and drop works by building it myself, before I knew the browser has its own. `left` and `top` place the ball by its top-left corner, so it has to remember where you grabbed it, or it would jump to your pointer.
 2. It uses pointer events with `setPointerCapture`, so it works on phones too, and letting go outside the ball still ends the drag.
 3. Turn on Throw and the ball keeps a little momentum and bounces when you let go.

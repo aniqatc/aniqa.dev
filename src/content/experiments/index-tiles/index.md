@@ -15,4 +15,4 @@ summary: Sixteen tiles use their index to set colour, angle, corner radius and s
 ## Notes
 
 1. I wanted to see how one number could drive a bunch of CSS properties. Each tile gets its own `--i`, and `calc()` turns it into a hue, an angle, a corner radius and spin timing.
-2. Change a shared value and all sixteen tiles update. Pick a tile to see the math behind its style.
+2. Change a shared value and all sixteen tiles update at once. Pick a tile to see the math behind its style.
