@@ -10,6 +10,8 @@ summary: Two and a half years of walks down our street, painted as one isometric
 
 ## Notes
 
-1. I built it with Claude Fable 5.2 from real street-level and aerial photos of our neighborhood. Then I placed a handful of little things by hand to get them just right: the stop sign, our car, the neighbor walking his dog on the sidewalk, and the moving boxes at the start.
-2. It starts in May 2024, when we first moved in. Scrub to June 2026 and look out for blue balloons. That's when our son shows up and turns us into a family of three. He starts off in a blue swaddle, then moves into a stroller.
-3. The seasons ripple out from wherever we are on the road, and our outfits change with the weather. Time of day washes over the whole scene too, with longer shadows at dawn and dusk and the lamps and windows lighting up at night.
+I built it with Claude Fable 5.2 from real street-level and aerial photos of our neighborhood. Then I placed a handful of little things by hand to get them just right: the stop sign, our car, the neighbor walking his dog on the sidewalk, and the moving boxes at the start.
+
+It starts in May 2024, when we first moved in. Scrub to June 2026 and look out for blue balloons. That's when our son shows up and turns us into a family of three. He starts off in a blue swaddle, then moves into a stroller.
+
+The seasons ripple out from wherever we are on the road, and our outfits change with the weather. Time of day washes over the whole scene too, with longer shadows at dawn and dusk and the lamps and windows lighting up at night.

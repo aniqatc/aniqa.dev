@@ -12,6 +12,8 @@ screenshotAlt: 'The Hogwarts landing page: “Hogwarts School of Witchcraft and 
 
 ## Notes
 
-1. This was one of my first complete pages. The navigation sticks once the hero scrolls off, using IntersectionObserver.
-2. One listener handles every navigation link, thanks to event delegation.
-3. The house buttons and their content sit in matching arrays, so clicking a house shows its content by index.
+This was one of my first complete pages. The navigation sticks once the hero scrolls off, using IntersectionObserver.
+
+One listener handles every navigation link, thanks to event delegation.
+
+The house buttons and their content sit in matching arrays, so clicking a house shows its content by index.

@@ -19,9 +19,11 @@ summary: Two sentences for the top of the page. The one idea it shows, and how t
 
 ## Notes
 
-<!-- At most three. Each one a sentence or two: something to try, a detail people would miss, or how it was built.
+<!-- A few short paragraphs, no numbers. Each one a sentence or two: something to try, a detail people would miss, or how it was built.
      Anything longer (the idea, what you learned, later changes) goes in a post: set story: in the header. -->
 
-1. Something to try.
-2. A detail people would miss.
-3. How it was built.
+Why you made it, in a sentence or two.
+
+How it works, or a detail people would miss.
+
+Something to try.

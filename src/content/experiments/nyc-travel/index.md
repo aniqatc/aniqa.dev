@@ -12,6 +12,8 @@ screenshotAlt: 'The NYC Travel landing page: “New York City” over a dark sky
 
 ## Notes
 
-1. It's a guide to my own city, and a reason to put two APIs and more ambitious layouts on one page. Weather loads with the page, and flight times load when you search an airport code or use your location.
-2. The 27 hotels, the neighborhoods and the weather icons all come from JSON files I put together.
-3. Almost every section nests grid and flexbox, and the destinations scroll sideways.
+It's a guide to my own city, and a reason to put two APIs and more ambitious layouts on one page. Weather loads with the page, and flight times load when you search an airport code or use your location.
+
+The 27 hotels, the neighborhoods and the weather icons all come from JSON files I put together.
+
+Almost every section nests grid and flexbox, and the destinations scroll sideways.

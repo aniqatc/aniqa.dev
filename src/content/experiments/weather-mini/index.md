@@ -12,6 +12,8 @@ screenshotAlt: 'Weather Mini: a small weather card for New York with the tempera
 
 ## Notes
 
-1. I built it as a small companion to my full weather dashboard, to practice React basics like state, effects, props and forms.
-2. It fetches the current weather first, then uses that city's coordinates to fetch the forecast. The forecast comes in 3-hour readings, so for each day it keeps the one closest to noon in that city's time zone.
-3. Loading, errors and the weather itself all share one reusable card.
+I built it as a small companion to my full weather dashboard, to practice React basics like state, effects, props and forms.
+
+It fetches the current weather first, then uses that city's coordinates to fetch the forecast. The forecast comes in 3-hour readings, so for each day it keeps the one closest to noon in that city's time zone.
+
+Loading, errors and the weather itself all share one reusable card.
