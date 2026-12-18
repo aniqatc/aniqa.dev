@@ -17,3 +17,4 @@ screenshotAlt: 'Word Cycle’s stage in Day mode: Swap / Roll and blend mode con
 1. I first made this for the headline of my NYC Travel page, "New York is" followed by a word that keeps changing. As a beginner, it was the most fun, artistic thing I could think of.
 2. Swap is the original. The words are set with `content` inside the keyframes, and since `content` can't animate, each word flips partway between two keyframes instead of fading. No JavaScript.
 3. White text with `mix-blend-mode: exclusion` shows black over the white half and white over the black half. Roll keeps the real words in a list and slides it up, so screen readers hear all nine words once.
+4. On the white half, each colored word turns into its opposite color.
