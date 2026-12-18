@@ -14,6 +14,8 @@ summary: Click any box and watch the click travel down to it and back up, one li
 
 ## Notes
 
-1. I wanted to see how a click travels down to what you clicked and bubbles back up. Every box has real capture and bubble listeners, and the page slowly replays the order the browser called them in.
-2. `event.target` stays the same the whole way. Only `currentTarget` changes as the click moves.
-3. Turn on `stopPropagation()` in a box and the trip ends right there.
+I wanted to see how a click travels down to what you clicked and bubbles back up. Every box has real capture and bubble listeners, and the page slowly replays the order the browser called them in.
+
+`event.target` stays the same the whole way. Only `currentTarget` changes as the click moves.
+
+Turn on `stopPropagation()` in a box and the trip ends right there.

@@ -11,5 +11,6 @@ summary: A small, growing gallery of CSS art. Each one is something that reminds
 
 ## Notes
 
-1. [A CSS technique a piece pushed you to learn.]
-2. [Something about keeping every piece in its own standalone file.]
+[A CSS technique a piece pushed you to learn.]
+
+[Something about keeping every piece in its own standalone file.]

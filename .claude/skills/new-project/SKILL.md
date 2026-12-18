@@ -50,7 +50,7 @@ Replace the template text in `index.md`. **Every word is Aniqa's.** Don't write 
 - **Voice:** first person, plain and specific. Short sentences. British spelling: practise (verb), colour, neighbourhood, recognise.
 - **blurb:** one line, about 15 words, for the card.
 - **summary:** two sentences on what it is and what you can do with it. No hype.
-- **Notes:** the only section. At most three numbered points, each a sentence or two: something to try, a detail people would miss, or how it was built. Pick them from the README: a key feature, a technique and what it let the project do ("Sharded search data: the 42 MB city list split into 520 files, so the browser only downloads the one for what you're typing."), or the hardest problem and how it was solved. No Why, What I learned, Hardest part or Revisited headings.
+- **Notes:** the only section. At most three short paragraphs, no numbers, each a sentence or two: something to try, a detail people would miss, or how it was built. Pick them from the README: a key feature, a technique and what it let the project do ("Sharded search data: the 42 MB city list split into 520 files, so the browser only downloads the one for what you're typing."), or the hardest problem and how it was solved. No Why, What I learned, Hardest part or Revisited headings.
 - **story** (optional): the slug of a post about how she made it; the page ends with "How I made it →". The longer story (why, what she learned, later changes) goes there, in her own words, through the new-post skill.
 
 **Don't invent facts.** If the README doesn't say, write a `[bracketed note for Aniqa]` and list those gaps in your reply. Fewer than three notes is fine.

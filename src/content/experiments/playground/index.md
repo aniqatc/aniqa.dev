@@ -23,7 +23,10 @@ summary: Eight independent widgets, from a graphing calculator to a community bo
 
 ## Notes
 
-1. I wanted each widget to have the features of a full-sized project, and fitting eight of them into one site made me think hard about structure. Each widget got its own folder, loaded with Webpack.
-2. Free API tiers don't allow enough requests for every visitor, so a scheduled job refreshes stocks and currencies each weekday and lottery results monthly, and saves them to MongoDB.
-3. Every submitted bookmark gets scraped for a title and description, checked against Google Safe Browsing, tagged by topic, and run through a profanity filter before it shows up.
-4. There are no accounts. Each visitor gets a random ID stored in their browser, which keeps their tasks and likes tied to them. Likes are capped at five per visitor and cached, so they don't trigger repeat requests.
+I wanted each widget to have the features of a full-sized project, and fitting eight of them into one site made me think hard about structure. Each widget got its own folder, loaded with Webpack.
+
+Free API tiers don't allow enough requests for every visitor, so a scheduled job refreshes stocks and currencies each weekday and lottery results monthly, and saves them to MongoDB.
+
+Every submitted bookmark gets scraped for a title and description, checked against Google Safe Browsing, tagged by topic, and run through a profanity filter before it shows up.
+
+There are no accounts. Each visitor gets a random ID stored in their browser, which keeps their tasks and likes tied to them. Likes are capped at five per visitor and cached, so they don't trigger repeat requests.

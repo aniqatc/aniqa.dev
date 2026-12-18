@@ -12,6 +12,8 @@ summary: A community birthday calendar with notable birthdays, on-this-day histo
 
 ## Notes
 
-1. I wanted to practice letting a calendar drive an entire app. Pick a date and everything updates with real data: birthdays and history from Wikipedia's On This Day feed, and the Moon and planets, which Astronomy Engine works out right in the browser.
-2. I liked the idea of celebrating the community's birthdays too, not just famous ones. You can share a birthday publicly without saying whose it is. Labels like "Son" or "Friend" stay in a table only you can read, and Postgres row-level security makes sure of that.
-3. I also wanted to learn magic link sign-in. Saving a birthday only needs a one-time link from Supabase Auth and Resend, with no password to remember.
+I wanted to practice letting a calendar drive an entire app. Pick a date and everything updates with real data: birthdays and history from Wikipedia's On This Day feed, and the Moon and planets, which Astronomy Engine works out right in the browser.
+
+I liked the idea of celebrating the community's birthdays too, not just famous ones. You can share a birthday publicly without saying whose it is. Labels like "Son" or "Friend" stay in a table only you can read, and Postgres row-level security makes sure of that.
+
+I also wanted to learn magic link sign-in. Saving a birthday only needs a one-time link from Supabase Auth and Resend, with no password to remember.

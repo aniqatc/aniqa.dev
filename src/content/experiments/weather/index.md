@@ -12,6 +12,8 @@ summary: A light and dark weather dashboard with live conditions and a 7-day for
 
 ## Notes
 
-1. This was my first project with live data. Weather felt like the obvious choice, with an API, a search box and a lot to lay out.
-2. Searching 200,000+ cities instantly in the browser was the hardest part. A Python script splits OpenWeather's 42 MB city list into 520 small files by their first two letters, so each search only downloads one.
-3. It searches by coordinates, so cities with the same name don't get mixed up. Click one of the five random cities to load its weather.
+This was my first project with live data. Weather felt like the obvious choice, with an API, a search box and a lot to lay out.
+
+Searching 200,000+ cities instantly in the browser was the hardest part. A Python script splits OpenWeather's 42 MB city list into 520 small files by their first two letters, so each search only downloads one.
+
+It searches by coordinates, so cities with the same name don't get mixed up. Click one of the five random cities to load its weather.

@@ -11,5 +11,6 @@ summary: 'The previous aniqa.dev: a directory of my completed and ongoing projec
 
 ## Notes
 
-1. Rebuilding a plain HTML project in React, TypeScript and Tailwind.
-2. Framer Motion for animation and Phosphor for icons.
+Rebuilding a plain HTML project in React, TypeScript and Tailwind.
+
+Framer Motion for animation and Phosphor for icons.

@@ -204,7 +204,11 @@
   padding-left: 1.2em;
   color: var(--body);
 }
-/* numbered lists: 01, 02… by default; N.1, N.2… on the Notes of every lab entry and project */
+/* a long list of notes (100 Days of CSS): a little room between bullets so each reads on its own */
+.sec ul > li + li {
+  margin-top: 8px;
+}
+/* numbered lists (a list of parts, like Playground's widgets): 01, 02… */
 .sec ol {
   list-style: none;
   margin: 0;
@@ -227,11 +231,6 @@
   font: 500 10.5px/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--accent);
-}
-.d-nb [data-sec='notes'] ol > li::before,
-.d-xp [data-sec='notes'] ol > li::before,
-.d-cs [data-sec='notes'] ol > li::before {
-  content: 'N.' counter(n);
 }
 
 /* ---------- Previous / next ---------- */

@@ -14,5 +14,6 @@ summary: Compare native checkboxes, radios, sliders and progress bars with and w
 
 ## Notes
 
-1. I wanted to see how far `accent-color` could take native form controls. It recolors checkboxes, radios, sliders and progress bars without replacing how they work.
-2. The browser even changes the check mark so it stays visible on a light accent. Pick the pale yellow preset to watch it switch to a dark mark.
+I wanted to see how far `accent-color` could take native form controls. It recolors checkboxes, radios, sliders and progress bars without replacing how they work.
+
+The browser even changes the check mark so it stays visible on a light accent. Pick the pale yellow preset to watch it switch to a dark mark.
