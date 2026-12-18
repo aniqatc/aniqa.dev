@@ -4,7 +4,7 @@
 // Run through `npm run new` (pick "post"), or straight away:
 //
 //   npm run new -- --kind post --title "Fitting the real Dock"
-//   npm run new -- --kind post --title "Fitting the real Dock" --series "Building Little Doors" --part 2 --plug launching-little-doors
+//   npm run new -- --kind post --title "Fitting the real Dock" --series "Building Little Doors" --part 2 --plug <launch-post-slug>
 //
 // Options:
 //   --title    The post's title (required)

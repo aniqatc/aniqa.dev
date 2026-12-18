@@ -15,7 +15,7 @@ on `npm run dev` and on Vercel preview links, never on aniqa.dev.
 
    ```bash
    npm run new -- --kind post --yes --title "…" --summary "…" \
-     [--series "Building Little Doors" --part 2] [--plug launching-little-doors] [--date YYYY-MM-DD]
+     [--series "Building Little Doors" --part 2] [--plug <launch-post-slug>] [--date YYYY-MM-DD]
    ```
 
    If the post already exists as an announced draft (`announce: true`), open that one instead.
