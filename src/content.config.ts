@@ -22,6 +22,7 @@ const base = z.object({
   type: z.string(), // a label: Web app, Dashboard, Generative sketch…
   stack: z.string(), // the tech stack used in the project or experiment
   released: month, // the release date in YYYY-MM format
+  releasedOrder: z.number().int().positive().optional(), // among entries released the same month, which came first (1); without it, by title
   live: z.string().optional(), // the live URL of the project, if hosted
   repo: z.string().optional(), // the GitHub repository name under github.com/aniqatc
   summary: z.string(), // a brief summary or lede for the detail page

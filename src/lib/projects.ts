@@ -17,9 +17,12 @@ export type LabEntry = CollectionEntry<'experiments'> & { n: number };
 export type Entry = Project | CollectionEntry<'experiments'>;
 
 // Comparison function for sorting entries by release date, oldest first.
-// If the release dates are the same, fall back to title comparison.
+// Entries from the same month go by `releasedOrder` (set where the order matters), then by title.
+const sameMonthPosition = (entry: Entry) => entry.data.releasedOrder ?? Number.MAX_SAFE_INTEGER;
 const byRelease = (a: Entry, b: Entry) =>
-  a.data.released.localeCompare(b.data.released) || a.data.title.localeCompare(b.data.title);
+  a.data.released.localeCompare(b.data.released) ||
+  sameMonthPosition(a) - sameMonthPosition(b) ||
+  a.data.title.localeCompare(b.data.title);
 
 // Determines if an entry is visible (anything that is not a draft).
 const visible = (e: Entry) => !e.data.draft;
