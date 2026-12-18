@@ -3,6 +3,7 @@ title: Valorant
 type: Landing page
 stack: HTML / CSS / JS
 released: 2022-11
+releasedOrder: 1 # my first landing page
 live: valorant.aniqa.dev
 repo: valorant
 updated: 2024-08
