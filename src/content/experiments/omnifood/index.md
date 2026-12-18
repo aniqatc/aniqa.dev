@@ -12,8 +12,8 @@ screenshotAlt: 'The Omnifood landing page: “A healthy meal delivered to your d
 
 ## Notes
 
-This was a redesign exercise from Jonas Schmedtmann's course: rebuild an existing site in my own style and make it hold up on every screen, from small phones to wide desktops.
+This was a redesign exercise from Jonas Schmedtmann's HTML and CSS course. The goal was to rebuild an existing site in my own style and make it hold up on every screen, so it has eight breakpoints, from small phones to wide desktops.
 
-IntersectionObserver does two jobs here. It makes the header sticky, and it animates the screenshots as they scroll in.
+To keep all of that manageable, I split the styles into Sass partials, one per section and breakpoint, instead of one long stylesheet.
 
-The styles are split into Sass partials, one per section and breakpoint, instead of one long stylesheet.
+I used IntersectionObserver for two things: making the header stick once you scroll, and animating the screenshots as they come into view.
