@@ -15,5 +15,5 @@ summary: Compare sixteen linear, radial, conic and layered gradients. Choose a p
 ## Notes
 
 1. I made these to compare how angle, shape, hard stops and layers change a background.
-2. Linear, radial and conic gradients each spread color differently, so I grouped them into four families to compare side by side.
+2. Linear, radial and conic gradients each spread color differently, so I grouped them into four families you can compare side by side.
 3. Hard stops make stripes or rings with no blend at all.
