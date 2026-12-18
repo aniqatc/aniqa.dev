@@ -12,6 +12,6 @@ screenshotAlt: 'The Valorant fan page in light mode: a grid of map cards from Lo
 
 ## Notes
 
-1. CSS Grid with auto-fit and minmax, so 24 agent cards reflow without a breakpoint for every screen size.
-2. Theme colours in CSS variables, so the toggle swaps one class instead of restyling each element.
-3. An empty touchstart listener, so phones apply hover styles when you tap.
+1. My first landing page. I picked a game with a strong look to practice laying out a whole page.
+2. The 24 agent cards use CSS Grid with auto-fit and minmax, so they reflow without a breakpoint for every screen. The theme toggle swaps one class, since all the colors live in CSS variables.
+3. An empty touchstart listener makes phones show hover styles when you tap.

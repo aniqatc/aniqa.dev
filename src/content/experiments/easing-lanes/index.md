@@ -14,6 +14,6 @@ summary: Seven dots cross the same distance in the same time. The only thing tha
 
 ## Notes
 
-1. Every dot moves with a plain CSS transition. JavaScript only draws the curves and moves the marker along each one.
-2. The custom lane reads a `--custom-timing` variable, so dragging a handle changes that one lane and nothing else.
+1. I wanted to see how each timing function actually moves something, side by side. Every dot uses a plain CSS transition, and JavaScript only draws the curves and the marker on each one.
+2. The custom lane reads a `--custom-timing` variable, so dragging a handle changes that lane and nothing else.
 3. Pull a handle above 1 or below 0 and the dot overshoots or winds back before it lands.

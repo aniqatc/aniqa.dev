@@ -12,6 +12,6 @@ summary: A virtual keyboard with eight themes and four light shows, paired with 
 
 ## Notes
 
-1. fn turns on Markdown shortcuts, so a labelled key adds a heading, bold, a link, a list or code.
-2. Themes as CSS custom properties, applied before the first paint so there’s no flash of the wrong theme. New themes spread out from the key you pressed with the View Transitions API.
-3. Making a keyboard of 60+ keys accessible: one Tab stop with arrow-key navigation, a screen reader name for every key, and AA contrast in all eight themes.
+1. I wanted to practice interaction states on something that reacts to clicks, taps and a real keyboard, and the editor gives the keystrokes somewhere useful to go. Press fn and the labeled keys add Markdown, like headings, bold, links, lists and code.
+2. Each theme is a set of CSS custom properties, applied before the first paint so you never see the wrong one. A new theme spreads out from the key you pressed, using the View Transitions API.
+3. Making 60+ keys accessible was the hardest part. The keyboard is one Tab stop you move around with the arrow keys, every key has a name for screen readers, and all eight themes pass AA contrast.
