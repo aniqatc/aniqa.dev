@@ -9,13 +9,13 @@ stage: fit
 v1: https://codepen.io/aniqatc/pen/RwvWyXa
 hint: Click any box · try stopPropagation()
 screenshotAlt: 'Event Path after a click on the innermost box: four nested boxes with numbered badges where each listener ran, beside a log of eight calls in order, capture down from .box and bubble back up.'
-summary: Click any box and watch the click travel down to it and back up, one listener at a time.
+summary: A visual of how a click moves through the page, down to the element you clicked and back up again, one event listener at a time.
 ---
 
 ## Notes
 
-I wanted to see how a click travels down to what you clicked and bubbles back up. Every box has real capture and bubble listeners, and the page slowly replays the order the browser called them in.
+I wanted to understand how event bubbling and capturing actually work, so I drew it out. Every box has real listeners, and the page slowly replays them in the order the browser called them.
 
-`event.target` stays the same the whole way. Only `currentTarget` changes as the click moves.
+I first made this on [CodePen](https://codepen.io/aniqatc/pen/RwvWyXa). When I added it to the lab, I put everything in one stack of boxes, added numbered badges and a log of every call, and made the listeners switchable.
 
-Turn on `stopPropagation()` in a box and the trip ends right there.
+One thing I learned is that `event.target` stays the same the whole way, and only `currentTarget` changes. You can also turn on `stopPropagation()` in a box to stop the click there.
