@@ -16,3 +16,5 @@ This started as a SheCodes project, where the course only provided the image API
 The theme and font settings live in Context, so every card can read them. Each theme is a custom Tailwind variant, styled right next to the default.
 
 Framer Motion staggers the cards, so a new word builds in one card at a time instead of popping in all at once.
+
+In 2026 the dictionary API started refusing requests, so I moved both APIs behind Vercel functions and added Wiktionary as a backup for definitions.
