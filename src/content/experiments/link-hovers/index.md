@@ -15,8 +15,10 @@ summary: Twenty ways for a link to react when you point at it, each made with on
 
 ## Notes
 
-I wanted a set of link hovers, and used it as practice: each one uses a different CSS trick, like a growing background, a pseudo-element, a text shadow or a keyframe.
+I wanted a set of link hover effects, and I used it as practice. Each one uses a different CSS trick, like a growing background, a pseudo-element, a text shadow or a keyframe, as many as I could think of.
 
-The countdown uses `@property`, so `--countdown` animates as a whole number from 8 to 0.
+The whole card is the hover target, and keyboard focus and taps play the effect too. My favorite is the countdown, which uses `@property` so `--countdown` animates as a whole number from 8 to 0.
 
-Try them at night too. Difference inverts the other way on a dark card, and Glow and Stack really only show up there.
+I first made these on CodePen in 2022. When I brought them into the lab, I toned down the loudest ones, named the trick on each card, and added a switch that shows every hover state at once.
+
+They look different in dark mode too. Difference inverts the other way on a dark card, and Glow and Stack really only show up there.
