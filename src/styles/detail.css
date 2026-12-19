@@ -204,6 +204,14 @@
   padding-left: 1.2em;
   color: var(--body);
 }
+/* a group label inside a section (100 Days of CSS's Setup, Animation, SVG…): a small mono label, like the Lab's years */
+.sec h3 {
+  margin: 14px 0 -4px;
+  font: 500 var(--type-meta)/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 /* a long list of notes (100 Days of CSS): a little room between bullets so each reads on its own */
 .sec ul > li + li {
   margin-top: 8px;
