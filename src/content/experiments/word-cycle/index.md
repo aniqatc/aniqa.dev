@@ -8,14 +8,16 @@ stage: fit
 themes: true
 v1: https://codepen.io/aniqatc/pen/xxJVMYK
 hint: Slide the split · switch the blend · swap or roll
-summary: A headline that cycles through nine words and changes colour as it crosses from a white page to a black one.
+summary: A headline that cycles through nine words and changes color as it crosses from a white page to a black one.
 screenshotAlt: 'Word Cycle’s stage in Day mode: Swap / Roll and blend mode controls above the headline “New York is evolving”, split between a white half and a black half.'
 ---
 
 ## Notes
 
-I first made this for the headline of my NYC Travel page: "New York is" followed by a word that keeps changing. As a beginner, it was the most fun, artistic thing I could think of.
+I first made this on [CodePen](https://codepen.io/aniqatc/pen/xxJVMYK) for the headline of my NYC Travel page: "New York is" followed by a word that keeps changing. As a beginner, it felt exciting and fun to make.
 
-Swap is the original. The words are set with `content` inside the keyframes, and since `content` can't animate, each word flips partway between two keyframes instead of fading. No JavaScript.
+The original had a Swap animation, made without any JavaScript. The words are set with `content` inside the keyframes, but `content` can't animate, so each word snaps straight to the next instead of fading in.
 
-White text with `mix-blend-mode: exclusion` shows black over the white half and white over the black half. Roll keeps the real words in a list and slides it up, so screen readers hear all nine words once.
+When I brought it into the lab, I added a Roll animation. It keeps the real words in a list and slides it up one line at a time, so the change eases smoothly and screen readers hear all nine words once.
+
+The color change comes from `mix-blend-mode: exclusion` on white text, which shows black over the white half and white over the black half. On the white half, each colored word turns into its opposite color. In the original pen, you scrolled to move the split. Here, the Split slider moves it.
