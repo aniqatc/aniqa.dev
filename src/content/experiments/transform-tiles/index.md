@@ -14,7 +14,7 @@ summary: Twelve animated squares that each show one CSS transform, with a readou
 
 ## Notes
 
-I wanted to see what each CSS transform actually does, so each tile shows one. The dashed square marks where it started, which makes it easy to see how far it moved, stretched or turned.
+CSS transforms are easier to understand when you can see them, so I made each tile here show one. The dashed square marks where it started, which makes it easy to see how far it moved, stretched or turned.
 
 I first made this on [CodePen](https://codepen.io/aniqatc/pen/gOqpYGz). When I added it to the lab, I switched the animations to the Web Animations API so each tile can show its current value as it moves. You can hover or focus a tile to pause it and read it.
 
