@@ -12,8 +12,12 @@ summary: A light and dark weather dashboard with live conditions and a 7-day for
 
 ## Notes
 
-This was my first project with live data, and weather felt like the obvious choice: an API, a search box and a lot to lay out.
+This was my first project with live data. Weather felt like the obvious choice because it includes everything I wanted to practice: fetching from an API, a search box, and a dashboard with lots of different data to lay out, from feels-like and humidity to sunrise, sunset and a 7-day forecast.
 
-The hardest part was making the city search instant. OpenWeather's city list is 42 MB, so a Python script splits it into 520 small files by the first two letters of each name. Each search only downloads the file it needs, and it still covers 200,000+ cities.
+The hardest part was making the city search instant. OpenWeather's city list is 42 MB, so a Python script splits it into 520 small files by the first two letters of each name. Each search only downloads the file it needs, and it still covers 200,000+ cities. The suggestions ignore accents, you can pick one with the keyboard, or you can just use your location.
 
-Searches use coordinates, so cities with the same name don't get mixed up. If you don't know where to start, click one of the five random cities to load its weather.
+Searches use coordinates, so cities with the same name don't get mixed up, and times and forecast days show in that city's own time zone, not yours.
+
+Switching between °F and °C re-renders the data that's already loaded, without another request. It also remembers your city and theme, and works offline after your first visit, without ever showing you stale weather.
+
+If you don't know where to start, click one of the five random cities to load its weather.
