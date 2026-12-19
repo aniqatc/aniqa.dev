@@ -9,7 +9,7 @@ themes: true
 v1: https://codepen.io/aniqatc/pen/XWObwwd
 hint: Pick a hue · compare the controls
 screenshotAlt: The Accent Color study with a teal picker and four control panels comparing default and custom checkbox, radio, slider and progress colors on light and dark surfaces.
-summary: Native checkboxes, radios, sliders and progress bars side by side, with and without `accent-color`, on light and dark surfaces.
+summary: Native checkboxes, radios, sliders and progress bars side by side, with and without accent-color, on light and dark surfaces.
 ---
 
 ## Notes
