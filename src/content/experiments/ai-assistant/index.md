@@ -12,8 +12,8 @@ screenshotAlt: 'The AI coding assistant: a â€œYour personal AI coding assistantâ
 
 ## Notes
 
-I wanted an assistant that already knows what you're asking for. Each mode sends its own context with your snippet, so you can paste code without explaining anything.
+This started as a SheCodes course project where we were only given the API. The modes, chat commands, toolbars and history are all my own additions.
 
-The model replies in a fixed JSON shape, so the code renders with Prism syntax highlighting instead of me parsing free text.
+Each mode sends its own context along with your snippet, so you can paste code without explaining what you want. The model replies in a fixed JSON shape, so the code renders with Prism syntax highlighting instead of me parsing free text.
 
 You can run the whole site from the keyboard with chat commands, or type help and tap one from the list.
