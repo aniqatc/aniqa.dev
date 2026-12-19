@@ -11,7 +11,7 @@ screenshotAlt: 'Define: a dictionary search showing the word “Hello” with th
 
 ## Notes
 
-I designed the four themes (light, dark, ocean and forest), picked three typefaces (Reddit Sans, Source Serif 4 and Reddit Mono), and added related-word lookups alongside the definitions.
+This started as a SheCodes project, where the course only provided the image API. I designed the four themes (light, dark, ocean and forest), picked three typefaces (Reddit Sans, Source Serif 4 and Reddit Mono), and added related-word lookups alongside the definitions.
 
 The theme and font settings live in Context, so every card can read them. Each theme is a custom Tailwind variant, styled right next to the default.
 
