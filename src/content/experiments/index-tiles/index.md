@@ -14,6 +14,6 @@ summary: Sixteen tiles that each use their index number to set their own color, 
 
 ## Notes
 
-I wanted to see how one number could drive a bunch of CSS properties. Each tile gets its own `--i`, and `calc()` turns it into a hue, an angle, a corner radius and spin timing. Changing a shared value, like the base hue, updates all sixteen tiles at once.
+All sixteen tiles share the same CSS. The only thing that's different is one custom property, `--i`, their index, and `calc()` turns it into a different hue, angle, corner radius and spin timing for each tile. Changing a shared value updates all sixteen at once.
 
 I first made this on [CodePen](https://codepen.io/aniqatc/pen/dywwaWR). When I added it to the lab, I made the values adjustable and added the details for each tile, so you can pick one and see the math behind its style.

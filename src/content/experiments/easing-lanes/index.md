@@ -14,7 +14,7 @@ summary: Seven dots cross the same distance in the same time. The only thing tha
 
 ## Notes
 
-I wanted to see how each timing function actually moves something, side by side. Every dot moves with a plain CSS transition, and JavaScript only draws the curves and the marker on each one.
+Easing curves are hard to picture, so I lined up all seven timing functions side by side. Every dot moves with a plain CSS transition, and JavaScript only draws the curves and the marker on each one.
 
 I first made this on [CodePen](https://codepen.io/aniqatc/pen/QWzoYMx). When I brought it into the lab, I gave each lane its own curve, made the custom curve editable and added a slider for the duration.
 

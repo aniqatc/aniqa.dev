@@ -14,7 +14,7 @@ summary: A visual of how a click moves through the page, down to the element you
 
 ## Notes
 
-I wanted to understand how event bubbling and capturing actually work, so I drew it out. Every box has real listeners, and the page slowly replays them in the order the browser called them.
+Reading about bubbling and capturing only got me so far, so I built a way to watch them step by step. Every box has real listeners, and the page slowly replays them in the order the browser called them.
 
 I first made this on [CodePen](https://codepen.io/aniqatc/pen/RwvWyXa). When I added it to the lab, I put everything in one stack of boxes, added numbered badges and a log of every call, and made the listeners switchable.
 

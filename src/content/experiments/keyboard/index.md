@@ -12,7 +12,7 @@ summary: A virtual keyboard with eight themes and four light shows, paired with 
 
 ## Notes
 
-I wanted to practice interaction states on something that reacts to clicks, taps and keypresses. A keyboard on its own doesn't do much, so I paired it with a Markdown editor to give the typing somewhere to go, and the keys double as Markdown shortcuts when fn is on.
+I built a keyboard to practice interaction states, since every key reacts to clicks, taps and keypresses. On its own it doesn't do much, so I paired it with a Markdown editor to give the typing somewhere to go, and the keys double as Markdown shortcuts when fn is on.
 
 Making a keyboard with 60+ keys accessible was the hardest part. I made the whole thing one Tab stop you move around with the arrow keys, gave every key a name for screen readers, and checked that all eight themes pass AA contrast.
 
