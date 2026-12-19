@@ -9,13 +9,13 @@ themes: true
 v1: https://codepen.io/aniqatc/pen/gOqpYGz
 hint: Hover or focus a tile to pause it · adjust speed and perspective
 screenshotAlt: 'Transform Tiles in Day mode: the first eight coloured squares appear in four-column rows, showing translate, scale and rotate transforms with their starting positions and transform origins marked.'
-summary: Twelve animated squares show what each CSS transform does. Pause them, change the speed or perspective, and hover or focus a tile to read its current value.
+summary: Twelve animated squares that each show one CSS transform, with a readout of its current value.
 ---
 
 ## Notes
 
-I wanted to see what each CSS transform actually does. The dashed square marks where a tile starts, so it's easy to compare as it moves, stretches or turns.
+I wanted to see what each CSS transform actually does, so each tile shows one. The dashed square marks where it started, which makes it easy to see how far it moved, stretched or turned.
 
-Each tile runs through its original keyframes with the Web Animations API, so the readout can follow along and show its current transform.
+I first made this on [CodePen](https://codepen.io/aniqatc/pen/gOqpYGz). When I added it to the lab, I switched the animations to the Web Animations API so each tile can show its current value as it moves. You can hover or focus a tile to pause it and read it.
 
-Hover or focus a tile to pause it and read its value. Perspective only changes the last two tiles, and changing it keeps them where they were instead of jumping back to the start.
+Perspective only affects the last two tiles, and changing it doesn't restart them. If you have reduced motion on, the tiles start paused so you can still see each transform.
