@@ -9,11 +9,11 @@ themes: true
 v1: https://codepen.io/aniqatc/pen/dywwaWR
 hint: Adjust a value · pick a tile
 screenshotAlt: 'Index Tiles in Day mode with tile 7 selected: five variable sliders sit above a four-by-four grid and a sheet showing the tile’s CSS and calculated values.'
-summary: Sixteen tiles use their index to set colour, angle, corner radius and spin timing. Adjust the shared values, pick a tile, and see how its properties are calculated.
+summary: Sixteen tiles that each use their index number to set their own color, angle, corner radius and spin timing.
 ---
 
 ## Notes
 
-I wanted to see how one number could drive a bunch of CSS properties. Each tile gets its own `--i`, and `calc()` turns it into a hue, an angle, a corner radius and spin timing.
+I wanted to see how one number could drive a bunch of CSS properties. Each tile gets its own `--i`, and `calc()` turns it into a hue, an angle, a corner radius and spin timing. Changing a shared value, like the base hue, updates all sixteen tiles at once.
 
-Change a shared value and all sixteen tiles update at once. Pick a tile to see the math behind its style.
+I first made this on [CodePen](https://codepen.io/aniqatc/pen/dywwaWR). When I added it to the lab, I made the values adjustable and added the details for each tile, so you can pick one and see the math behind its style.
