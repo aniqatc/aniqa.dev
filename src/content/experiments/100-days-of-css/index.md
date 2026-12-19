@@ -11,24 +11,51 @@ screenshotAlt: '100 Days of CSS: a grid of colourful tiles, each one a small CSS
 
 ## Notes
 
-- I wanted to sharpen my CSS through pure CSS art, animation, 3D transforms and SVG. I got through 82 of the 100 days, mostly between October and December 2023, and wrote a README for each one with the key ideas and what tripped me up.
-- Every day lives in its own folder with its styles, markup, an optional script and its notes, wrapped in its own class like `.day-001` so styles never bleed across days. A Webpack setup loads them all.
-- Stacking caught me early. `z-index` only works on positioned elements, and pseudo-elements stack above their parent, so to put one behind I gave it its own stacking context and a negative `z-index` ([day 1](https://github.com/aniqatc/css-100/tree/main/entries/001)).
-- Removing and re-adding a class doesn't replay an animation, so I forced a reflow in between ([day 2](https://github.com/aniqatc/css-100/tree/main/entries/002)).
-- Percentages inside `@keyframes` can start each circle's scale at a different point in one cycle, with no `animation-delay` ([day 4](https://github.com/aniqatc/css-100/tree/main/entries/004)).
-- Transforms overwrite each other. A `scale()` in an animation cancels the `translate(-50%, -50%)` I used to center, so on [day 26](https://github.com/aniqatc/css-100/tree/main/entries/026) I centered with negative margins instead, and left [day 16](https://github.com/aniqatc/css-100/tree/main/entries/016)'s workaround as a reminder of why.
-- SVG elements can't have pseudo-elements, so the tooltips on [day 5](https://github.com/aniqatc/css-100/tree/main/entries/005)'s graph moved into one absolutely positioned div.
-- Gradients don't animate, so a `conic-gradient` spinner wouldn't run and I used an SVG stroke instead. `outline-offset` gave me a dotted border I could push in or out ([day 10](https://github.com/aniqatc/css-100/tree/main/entries/010)).
-- I learned to draw SVG lines with `stroke-dasharray` and `stroke-dashoffset`, and `pathLength` made it much simpler (days [22](https://github.com/aniqatc/css-100/tree/main/entries/022), [30](https://github.com/aniqatc/css-100/tree/main/entries/030) and [68](https://github.com/aniqatc/css-100/tree/main/entries/068)).
-- A stroke so thick it fills the circle lets `stroke-dasharray` and `stroke-dashoffset` open and close Pac-Man's mouth ([day 21](https://github.com/aniqatc/css-100/tree/main/entries/021)). Text turned into outlines in Figma could be drawn in the same way ([day 34](https://github.com/aniqatc/css-100/tree/main/entries/034)).
-- A `<polygon>` can't be positioned on its own, so for a Penrose triangle I wrapped one in three `<svg>` tags, rotated them and trimmed the corners with `overflow: hidden` ([day 17](https://github.com/aniqatc/css-100/tree/main/entries/017)). Leaving out `viewBox` let CSS do the scaling ([day 24](https://github.com/aniqatc/css-100/tree/main/entries/024)), and in a `<path>`, uppercase commands are absolute and lowercase ones relative ([day 28](https://github.com/aniqatc/css-100/tree/main/entries/028)).
-- A giant quote mark carried extra space above and below it until `line-height: 0` made `top: 0` really mean the top ([day 12](https://github.com/aniqatc/css-100/tree/main/entries/012)).
-- Out of sight isn't out of the way. Hidden elements kept catching clicks until I set `pointer-events: none` (days [13](https://github.com/aniqatc/css-100/tree/main/entries/013), [24](https://github.com/aniqatc/css-100/tree/main/entries/024) and [39](https://github.com/aniqatc/css-100/tree/main/entries/039)).
-- A lot of days don't need JavaScript at all. Hidden radio buttons and checkboxes, styled labels and the `~` selector handle tabs, toggles and buttons, including two labels for one checkbox (days [19](https://github.com/aniqatc/css-100/tree/main/entries/019), [20](https://github.com/aniqatc/css-100/tree/main/entries/020), [27](https://github.com/aniqatc/css-100/tree/main/entries/027), [36](https://github.com/aniqatc/css-100/tree/main/entries/036), [71](https://github.com/aniqatc/css-100/tree/main/entries/071) and [74](https://github.com/aniqatc/css-100/tree/main/entries/074)).
-- To run one animation across many elements, I set an `--index` from JavaScript and used `calc()` for each one's duration and delay. Variables inside `@keyframes` turned four animations into two, and negative delays start an element partway through (days [31](https://github.com/aniqatc/css-100/tree/main/entries/031), [39](https://github.com/aniqatc/css-100/tree/main/entries/039), [63](https://github.com/aniqatc/css-100/tree/main/entries/063) and [68](https://github.com/aniqatc/css-100/tree/main/entries/068)).
-- Opening and closing can use different transitions, one sequence in and another out. I also removed the gray tap highlight on mobile ([day 25](https://github.com/aniqatc/css-100/tree/main/entries/025)).
-- Flexbox goes beyond one row: an auto margin replaced a nested container ([day 9](https://github.com/aniqatc/css-100/tree/main/entries/009)), and `flex-basis: 100%` broke a table onto its own row ([day 62](https://github.com/aniqatc/css-100/tree/main/entries/062)).
-- Forms got their own practice: a custom file upload, number and range inputs styled across browsers, and `:valid` flipping a form over when the password matches (days [15](https://github.com/aniqatc/css-100/tree/main/entries/015), [32](https://github.com/aniqatc/css-100/tree/main/entries/032), [53](https://github.com/aniqatc/css-100/tree/main/entries/053) and [76](https://github.com/aniqatc/css-100/tree/main/entries/076)).
-- From day 51 I switched to SCSS, with `@for` loops that write a separate `@keyframes` for each element, mixins with parameters, `@function`, `@if` / `@else`, and the modulo operator for alternating transitions (days [51](https://github.com/aniqatc/css-100/tree/main/entries/051) to [59](https://github.com/aniqatc/css-100/tree/main/entries/059)).
-- 3D clicked in pieces. `perspective` sets how deep the space is, so a bigger value pushes things further away ([day 14](https://github.com/aniqatc/css-100/tree/main/entries/014)). `preserve-3d` keeps children in their parent's 3D space, and `translateZ()` pushes faces out to build a cube and a carousel (days [37](https://github.com/aniqatc/css-100/tree/main/entries/037) and [48](https://github.com/aniqatc/css-100/tree/main/entries/048)). `perspective()` gives one element its own space ([day 25](https://github.com/aniqatc/css-100/tree/main/entries/025)), and `backface-visibility` hides the back of a flip card (days [14](https://github.com/aniqatc/css-100/tree/main/entries/014) and [76](https://github.com/aniqatc/css-100/tree/main/entries/076)).
-- On [day 18](https://github.com/aniqatc/css-100/tree/main/entries/018) I couldn't see how the flip worked, so I rebuilt it from the creator's code and took properties out until I understood it. Days [57](https://github.com/aniqatc/css-100/tree/main/entries/057) and [58](https://github.com/aniqatc/css-100/tree/main/entries/058) had harder formulas, which I reverse-engineered the same way.
+I wanted to sharpen my CSS with the 100 Days of CSS challenge, which included CSS art, animation, 3D transformations and SVGs from scratch. I made it through 82 of the 100 days and wrote a README for each one with what I learned, the obstacles I faced and how I solved them.
+
+### Setup
+
+- Every day lives in its own folder with its own class, like `.day-001`, so styles from one day never leak into another. Webpack loads them all dynamically.
+
+### Animation
+
+- **[Day 2](https://github.com/aniqatc/css-100/tree/main/entries/002)** Taking a class off and putting it back doesn't replay an animation, so I had to force a reflow in between.
+- **[Day 4](https://github.com/aniqatc/css-100/tree/main/entries/004)** I learned I could use percentages inside `@keyframes` to start each circle growing at a different point in the same animation, without using `animation-delay`.
+- **[Day 26](https://github.com/aniqatc/css-100/tree/main/entries/026)** Transforms overwrite each other. A `scale()` in my animation canceled out the `translate(-50%, -50%)` I used for centering, so I centered with negative margins instead.
+- **Days [31](https://github.com/aniqatc/css-100/tree/main/entries/031), [39](https://github.com/aniqatc/css-100/tree/main/entries/039), [63](https://github.com/aniqatc/css-100/tree/main/entries/063), [68](https://github.com/aniqatc/css-100/tree/main/entries/068)** To run one animation across lots of elements, I set an `--index` on each one with JavaScript and used `calc()` to work out its duration and delay. Variables inside `@keyframes` turned four animations into two, and a negative delay starts an element partway through.
+- **[Day 25](https://github.com/aniqatc/css-100/tree/main/entries/025)** Opening and closing can use different transitions, so something can slide in one way and out another.
+
+### SVG
+
+- **[Day 5](https://github.com/aniqatc/css-100/tree/main/entries/005)** SVG elements can't have pseudo-elements, so I moved the graph's tooltips into one absolutely positioned div.
+- **[Day 10](https://github.com/aniqatc/css-100/tree/main/entries/010)** Gradients don't animate, so my `conic-gradient` spinner wouldn't spin and I used an SVG stroke instead. I also found that `outline-offset` gives a dotted border you can push in or out.
+- **Days [22](https://github.com/aniqatc/css-100/tree/main/entries/022), [30](https://github.com/aniqatc/css-100/tree/main/entries/030), [68](https://github.com/aniqatc/css-100/tree/main/entries/068)** I learned to draw SVG lines with `stroke-dasharray` and `stroke-dashoffset`, and `pathLength` made it a lot simpler.
+- **[Day 21](https://github.com/aniqatc/css-100/tree/main/entries/021)** A stroke thick enough to fill the circle let me open and close Pac-Man's mouth with `stroke-dasharray` and `stroke-dashoffset`.
+- **[Day 34](https://github.com/aniqatc/css-100/tree/main/entries/034)** I turned text into outlines in Figma and exported it as SVG paths, so I could animate the letters being drawn with the same stroke trick.
+- **[Day 17](https://github.com/aniqatc/css-100/tree/main/entries/017)** For a Penrose triangle, I needed three shapes rotated and cut to fit together. A `<polygon>` can't be moved on its own, so I wrapped each one in its own `<svg>`, rotated those, and cut off the corners with `overflow: hidden`.
+- **[Day 24](https://github.com/aniqatc/css-100/tree/main/entries/024)** Leaving out `viewBox` let me control the SVG's size with CSS instead.
+- **[Day 28](https://github.com/aniqatc/css-100/tree/main/entries/028)** In a `<path>`, uppercase commands use exact positions, and lowercase ones move relative to where the last point ended.
+
+### Layout and stacking
+
+- **[Day 1](https://github.com/aniqatc/css-100/tree/main/entries/001)** Stacking tripped me up. `z-index` only works on positioned elements, and a pseudo-element sits above its parent, so to put one behind I had to give it its own stacking context and a negative `z-index`.
+- **[Day 12](https://github.com/aniqatc/css-100/tree/main/entries/012)** A giant quote mark had extra space above and below it until I set `line-height: 0`, so `top: 0` actually put it at the top.
+- **Days [9](https://github.com/aniqatc/css-100/tree/main/entries/009), [62](https://github.com/aniqatc/css-100/tree/main/entries/062)** An auto margin replaced a whole nested container, and `flex-basis: 100%` pushed a table onto its own row.
+- **Days [13](https://github.com/aniqatc/css-100/tree/main/entries/013), [24](https://github.com/aniqatc/css-100/tree/main/entries/024), [39](https://github.com/aniqatc/css-100/tree/main/entries/039)** Hidden elements still caught clicks until I set `pointer-events: none`.
+
+### Without JavaScript
+
+- **Days [19](https://github.com/aniqatc/css-100/tree/main/entries/019), [20](https://github.com/aniqatc/css-100/tree/main/entries/020), [27](https://github.com/aniqatc/css-100/tree/main/entries/027), [36](https://github.com/aniqatc/css-100/tree/main/entries/036), [71](https://github.com/aniqatc/css-100/tree/main/entries/071), [74](https://github.com/aniqatc/css-100/tree/main/entries/074)** Lots of days don't need JavaScript at all. Hidden radio buttons and checkboxes, styled labels and the `~` selector handle tabs, toggles and buttons, even with two labels for one checkbox.
+
+### 3D
+
+- **Days [14](https://github.com/aniqatc/css-100/tree/main/entries/014), [25](https://github.com/aniqatc/css-100/tree/main/entries/025), [37](https://github.com/aniqatc/css-100/tree/main/entries/037), [48](https://github.com/aniqatc/css-100/tree/main/entries/048), [76](https://github.com/aniqatc/css-100/tree/main/entries/076)** 3D clicked in pieces. `perspective` sets how deep the space is, so a bigger number pushes things further away. `preserve-3d` keeps children in their parent's 3D space, `translateZ()` pushes faces out to build a cube and a carousel, and `backface-visibility` hides the back of a flip card.
+- **[Day 18](https://github.com/aniqatc/css-100/tree/main/entries/018)** I couldn't figure out how the flip worked, so I rebuilt it from the creator's code and took properties out one at a time until it made sense. I did the same with the harder math on days [57](https://github.com/aniqatc/css-100/tree/main/entries/057) and [58](https://github.com/aniqatc/css-100/tree/main/entries/058).
+
+### Forms
+
+- **Days [15](https://github.com/aniqatc/css-100/tree/main/entries/015), [32](https://github.com/aniqatc/css-100/tree/main/entries/032), [53](https://github.com/aniqatc/css-100/tree/main/entries/053), [76](https://github.com/aniqatc/css-100/tree/main/entries/076)** I made a custom file upload, styled number and range inputs to look the same in every browser, and used `:valid` to flip a form over once the password matched.
+
+### SCSS
+
+- **[Days 51–59](https://github.com/aniqatc/css-100/tree/main/entries/051)** From day 51 I switched to SCSS, using `@for` loops to write a separate `@keyframes` for each element, mixins with parameters, `@function`, `@if` and `@else`, and the modulo operator to alternate transitions.
