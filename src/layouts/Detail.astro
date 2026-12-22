@@ -11,7 +11,7 @@ interface Props {
   title: string;
   lede: string;
   back: { href: string; label: string };
-  /** e.g. "01 / 05"; lab entries leave it out */
+  /** e.g. "01 / 05", in the top corner; lab entries leave it out, since their number is above the title */
   position?: string;
   /** the entry, to find its own link-preview card in public/og/ */
   entry: { collection: string; id: string };
