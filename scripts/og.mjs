@@ -88,14 +88,14 @@ const pages = [
     html: card(
       THEMES.portfolio,
       'Aniqa',
-      'I started building to see how things work. Now I build to solve real problems.',
+      'I started building to see how things work. Now I build delightful little things for the web.',
       'PORTFOLIO',
     ),
   },
   {
     out: 'public/og-lab.png',
     size: [1200, 630],
-    html: card(THEMES.lab, 'Lab', 'A digital sketchbook. Everything I’ve made while learning.', 'LAB'),
+    html: card(THEMES.lab, 'Lab', 'A digital sketchbook, where I make things for fun and learn as I go.', 'LAB'),
   },
   { out: 'public/apple-touch-icon.png', size: [180, 180], html: icon() },
 ];

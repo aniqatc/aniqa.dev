@@ -11,7 +11,7 @@ import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import Stars from '../../components/Stars.astro';
 import { factsFor, getSelected, pad, type Project } from '../../lib/projects';
 
-// One case study per selected project; previous / next wrap around.
+// One case study per selected project; previous / next wrap around (with only two projects, just next, so the same one isn't linked twice).
 export async function getStaticPaths() {
   const selected = await getSelected();
   const total = selected.length;
@@ -67,8 +67,8 @@ const facts = factsFor(project);
     <PrevNext
       label="More work"
       labels={['← Previous', 'Next →']}
-      prev={{ href: `/work/${prev.id}`, title: prev.data.title }}
-      next={{ href: `/work/${next.id}`, title: next.data.title }}
+      prev={total > 2 ? { href: `/work/${prev.id}`, title: prev.data.title } : undefined}
+      next={total > 1 ? { href: `/work/${next.id}`, title: next.data.title } : undefined}
     />
   )}
 </Detail>
