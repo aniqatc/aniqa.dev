@@ -40,6 +40,8 @@ const { title, summary, pageTitle, story } = project.data;
 const { Content } = await render(project);
 // the facts under the lede: Released, Type, Stack, Links, and Featured on when it has been
 const facts = factsFor(project);
+// numbers (01 / 02) only show once there's more than one project to count
+const numbered = total > 1;
 ---
 
 <Detail
@@ -50,11 +52,11 @@ const facts = factsFor(project);
   pageTitle={pageTitle}
   lede={summary}
   back={{ href: '/', label: '← Home' }}
-  position={`${pad(i + 1)} / ${pad(total)}`}
+  position={numbered ? `${pad(i + 1)} / ${pad(total)}` : undefined}
 >
   <Stars slot="actions" repo={project.data.repo} title={title} variant="button" />
   <Fragment slot="eyebrow">
-    Selected work <b>{pad(i + 1)}</b>
+    Selected work {numbered && <b>{pad(i + 1)}</b>}
   </Fragment>
   <Facts slot="facts" class="entry-facts" items={facts} />
   <SiteScreenshot entry={project} />

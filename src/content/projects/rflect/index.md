@@ -3,13 +3,13 @@ title: Rflect
 type: CLI tool
 stack: Node / Commander / Inquirer
 released: 2024-12
-live: www.npmjs.com/package/rflect
+live: rflect.aniqa.dev
 repo: rflect-cli
 order: 2
 blurb: A daily guided journal that lives in your terminal.
-# its landing page, after npm ↗ and Code ↗
+# its package page, after Live ↗ and Code ↗
 extraLinks:
-  - { label: 'Site', href: 'https://rflect.aniqa.dev' }
+  - { label: 'npm', href: 'https://www.npmjs.com/package/rflect' }
 screenshotAlt: 'Rflect’s help screen in a macOS Terminal window, listing its options and commands: write, show, prompts, tags, moods, init, config, stats, delete, upcoming and help.'
 summary: A command-line journal with guided prompts, moods, streaks and writing stats. Published on npm.
 ---
