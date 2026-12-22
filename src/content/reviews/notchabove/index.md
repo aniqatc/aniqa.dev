@@ -31,16 +31,11 @@ screenshotAlt: 'The NotchAbove pet panel hanging from the notch: a black cat sit
 
 ## TL;DR
 
-I never really used the MacBook notch. I didn't even know it could do more than show the time, so it just held my
-clock to give my menu bar icons more room.
+I never really used my MacBook notch. I didn't even know it could do more than show the time, so it just held my clock to free up space for my menu bar apps.
 
-NotchAbove fills it with the things I reach for all day: audio switching, my AI coding tools, Git, gentle reminders, a
-shelf for files and a _(cute)_ black cat named Bombay. It has a lot of features, more than I'll ever use ![NotchAbove's list of features, each with a blue icon: Output, Auto-Switch, Scenes, Calls, Apps, Focus, Windows, System, Coding, Affirmations, Eyes, Shelf, Clipboard, Todo, World, Camera, Tools, Notes, Pet care, Git, Sales and Games](./feature-list.png 'note: Every feature, from Output to Games'), but feels light and
-native, it's one of the few apps that genuinely brings me joy, and it slotted right into my day. It also freed up my
-menu bar straight away: I deleted Raycast and Vorssaint.
+NotchAbove fills it with the things I reach for all day: audio switching, my AI coding tools, Git, gentle reminders, a shelf for files and, as a bonus, a _(cute)_ black cat named Bombay. It has way more than I thought I needed ![NotchAbove's list of features, each with a blue icon: Output, Auto-Switch, Scenes, Calls, Apps, Focus, Windows, System, Coding, Affirmations, Eyes, Shelf, Clipboard, Todo, World, Camera, Tools, Notes, Pet care, Git, Sales and Games](./feature-list.png 'note: Every feature, from Output to Games'), but it still feels light, like a native app. I got to delete Raycast and Vorssaint right away, and it's one of the few apps that genuinely brings me joy.
 
-I've used it for over two weeks and can see it sticking around long term, so I'll add an update in a month or so. I
-got it on a founder's sale, I don't know the maker, and nobody asked me to write this.
+I've used it for two weeks and can see it sticking around long term. I got it on a founder's sale, I don't know the maker, and nobody asked me to write this.
 
 ## Update
 
@@ -55,16 +50,11 @@ suggestions.
 
 ## First look
 
-The download instructions were easy, but I had to strip the quarantine flag before it would open on my MacBook.
-That's happened with almost every indie or non-App Store app I've tried, so it's not a knock on NotchAbove.
+Downloading it took one extra step: I had to strip the quarantine flag before my MacBook would open it. That's happened with almost every indie app I've tried, so it's not a knock on NotchAbove.
 
-I first downloaded NotchAbove for the calendar view, volume control, webcam preview and a notch I could style. I was
-hooked halfway through the landing page and never read the rest, so I missed a dozen other useful features. There are
-plenty I'll never touch, and that many would usually overwhelm me, but each one is opt-in ![NotchAbove's Tabs in the notch settings, 15 on: Output, Calls, Apps, Coding and Eyes switched on, and Media, Focus, Windows and Affirmations switched off, each with what it includes underneath](./settings-tabs.png 'note: Switching tabs on and off, 15 on here'), so I keep just what I use.
+I downloaded it halfway through the landing page. I wanted the calendar view, volume control, webcam preview and a notch I could customize, so I missed that it comes with a companion and about a dozen other really useful features. That many would usually overwhelm me, but I can turn each one on or off ![NotchAbove's Tabs in the notch settings, 15 on: Output, Calls, Apps, Coding and Eyes switched on, and Media, Focus, Windows and Affirmations switched off, each with what it includes underneath](./settings-tabs.png 'note: Switching tabs on and off, 15 on here'), so I just keep what I use.
 
-Finding Bombay, a cat companion, was also such a pleasant surprise. Instead of opening my phone for TikTok videos
-between meetings, I can spend that time looking after her, and she peeks out of the notch _(when I let her)_ without
-being distracting.
+Finding Bombay was such a pleasant surprise. Instead of opening my phone for TikTok between meetings, I can spend that time looking after her. She peeks out of the notch _(when I let her)_ without being distracting. It's just really cute, and a great way to keep me off social media in quiet moments.
 
 ## What I liked
 
