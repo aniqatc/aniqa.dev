@@ -41,12 +41,9 @@ I've used it for two weeks and can see it sticking around long term. I got it on
 
 _Nov 10, 2026 · version 1.3.7_
 
-All four of my small ideas shipped in 1.3.7: AI usage for more than one account, notes that save as Markdown
-files with syntax-highlighted code blocks, a dedicated water tab, and app management with Apps, Caches and
-Updates tabs, which is what I was missing after deleting Vorssaint.
+All four of my small ideas shipped in 1.3.7! I can see my AI usage for more than one account, notes save as Markdown files with syntax highlighting for code, and water has its own tab. There's also app management now, with Apps, Caches and Updates tabs, which is what I was missing after deleting Vorssaint.
 
-At first look, I'm very happy with these changes, and I appreciate the creator adding them based on my
-suggestions.
+I'm very happy with these changes, and I appreciate the creator adding them based on my suggestions.
 
 ## First look
 
@@ -100,6 +97,6 @@ Finding Bombay was such a pleasant surprise. Instead of opening my phone for Tik
 
 ## Who it's for
 
-Anyone, technical or not, who has a notch going to waste, wants a native-feeling productivity hub with a myriad of
-useful tools, and loves a good mascot. I'm shocked one person made something this thoughtful. It's my favorite
-all-in-one tool for 2026, and likely 2027.
+Anyone whose notch is going to waste, technical or not. All these productivity tools live in one spot, it's easy to use out of the box, and I didn't have to learn or memorize a whole new setup. It's especially for anyone who loves a good mascot.
+
+I'm shocked one person made something this thoughtful. It's my favorite all-in-one tool for 2026, and likely 2027.
