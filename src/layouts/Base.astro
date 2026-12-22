@@ -57,10 +57,10 @@ const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#16151b' }[
     <script is:inline>
       (function () {
         function applyTheme() {
-          var theme = null;
+          let theme = null;
           try {
             theme = localStorage.getItem('theme');
-          } catch (error) {}
+          } catch {}
           if (theme === 'night' || theme === 'day') document.documentElement.dataset.theme = theme;
           else delete document.documentElement.dataset.theme;
         }
