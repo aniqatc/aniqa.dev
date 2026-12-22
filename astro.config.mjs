@@ -22,13 +22,17 @@ export default defineConfig({
   // Selected work moved into the lab (Nov 2026), so old case-study links land on the same entry there.
   // old addresses that forward (permanently) to where things live now
   redirects: {
-    // six projects that moved from Selected work into the lab
+    // projects that moved from Selected work into the lab
     ...Object.fromEntries(
-      ['moji-canvas', 'time-tapestry', 'rflect-cli', 'playground', 'keyboard', 'weather'].map((slug) => [
+      ['moji-canvas', 'time-tapestry', 'playground', 'keyboard', 'weather'].map((slug) => [
         `/work/${slug}`,
         `/lab/${slug}`,
       ]),
     ),
+    // Rflect's two lab entries (the CLI and its landing page) became one project in Selected work
+    '/work/rflect-cli': '/work/rflect',
+    '/lab/rflect-cli': '/work/rflect',
+    '/lab/rflect-landing': '/work/rflect',
     // app reviews joined Writing: the reviews page, each review and the reviews feed
     '/reviews': '/writing#reviews', // opens /writing showing only the reviews
     '/reviews/rss.xml': '/writing/rss.xml',
