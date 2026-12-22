@@ -9,11 +9,8 @@ draft: true
 summary: 'The previous aniqa.dev: a directory of my completed and ongoing projects.'
 ---
 
-## Why I built it
+## Notes
 
-A home for everything I had built. The first version was plain HTML with Masonry.js.
+Rebuilding a plain HTML project in React, TypeScript and Tailwind.
 
-## What I learned
-
-1. Rebuilding a plain HTML project in React, TypeScript and Tailwind.
-2. Framer Motion for animation and Phosphor for icons.
+Framer Motion for animation and Phosphor for icons.

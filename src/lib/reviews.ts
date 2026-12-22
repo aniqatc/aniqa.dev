@@ -1,4 +1,4 @@
-// App reviews: src/content/reviews/<slug>/ → /reviews/<slug>
+// App reviews: src/content/reviews/<slug>/ → /writing/<slug> (they're part of Writing; /reviews/<slug> forwards there)
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { pad } from './projects';
@@ -15,29 +15,15 @@ export const fmtDay = (date: string) =>
 // Drafts show on the dev server, so a review can be checked before it goes live, and never on the built site.
 const visible = (review: CollectionEntry<'reviews'>) => import.meta.env.DEV || !review.data.draft;
 
+/** A review's page: under /writing, next to the posts. */
+export const reviewHref = (review: { id: string }) => `/writing/${review.id}`;
+
 /** Every review, oldest first, numbered from 01. */
 export async function getReviews(): Promise<Review[]> {
   const reviews = await getCollection('reviews', visible);
   return reviews
     .sort((a, b) => a.data.date.localeCompare(b.data.date) || a.data.app.localeCompare(b.data.app))
     .map((review, index) => ({ ...review, number: index + 1 }));
-}
-
-/** The newest review, or undefined before the first one. */
-export async function getLatestReview(): Promise<Review | undefined> {
-  return (await getReviews()).at(-1);
-}
-
-/**
- * The review for the home page intro: the featured one (`featured: true`, the newest if more than one is), or
- * the newest review when none is. `featured` says which, so the intro can label it Hooked on or Reviewing.
- */
-export async function getHomeReview(): Promise<{ review: Review; featured: boolean } | undefined> {
-  const reviews = await getReviews();
-  const featured = reviews.findLast((review) => review.data.featured);
-  if (featured) return { review: featured, featured: true };
-  const newest = reviews.at(-1);
-  return newest && { review: newest, featured: false };
 }
 
 // How long a review counts as "updated lately" after its `updated` day: the refresh badge on its tile.

@@ -1,0 +1,85 @@
+---
+// One post at /writing/<slug>, from src/content/writing/<slug>/index.md (src/pages/writing/[slug].astro picks this
+// or ReviewArticle).
+// The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
+// tags. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
+// the series list, the app's card (a launch post's own, or the `plug`), the Updates row, and newer / older posts.
+import { render } from 'astro:content';
+import '../styles/pictures.css';
+import Detail from '../layouts/Detail.astro';
+import ImageLightbox from './ImageLightbox.astro';
+import LoopingClips from './LoopingClips.astro';
+import PostPlug from './PostPlug.astro';
+import PrevNext from './PrevNext.astro';
+import SeriesList from './SeriesList.astro';
+import { fmtDay } from '../lib/reviews';
+import { readingMinutes, seriesFor, seriesLabel, type Post } from '../lib/writing';
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, summary, date, updated, tags, plug, launch, draft } = post.data;
+const { Content } = await render(post);
+const parts = await seriesFor(post);
+const eyebrow = seriesLabel(post, parts);
+
+const meta = [fmtDay(date), `${readingMinutes(post)} min read`, ...tags].filter(Boolean).join(' · ');
+const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: entry.data.title };
+---
+
+<Detail
+  mode="writing"
+  variant="wr"
+  title={title}
+  lede={summary}
+  back={{ href: '/writing', label: '← Writing' }}
+  entry={{ collection: 'writing', id: post.id }}
+  published={date}
+>
+  {eyebrow && <Fragment slot="eyebrow">{eyebrow}</Fragment>}
+  <p slot="facts" class="post-meta">
+    {draft && <span class="post-draft">Draft · only on previews · </span>}
+    {meta}
+    {updated && <span> · Updated {fmtDay(updated)}</span>}
+  </p>
+
+  <Content />
+
+  {/* ---------- the end: series, the app's card, then newer / older ---------- */}
+  <footer class="post-end">
+    {parts && <SeriesList post={post} parts={parts} />}
+    {/* a launch post shows its own app's card; any other post the card it names in `plug` */}
+    {(launch || plug) && <PostPlug slug={launch ? post.id : plug!} />}
+    <PrevNext prev={link(newer)} next={link(older)} labels={['← Newer', 'Older →']} label="More writing" />
+  </footer>
+  <ImageLightbox />
+  <LoopingClips />
+</Detail>
+
+<style>
+  /* ---------- the line under the summary ---------- */
+  .post-meta {
+    margin: 4px 0 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    font: 400 11.5px/1.5 var(--font-mono);
+    color: var(--muted);
+  }
+  .post-draft {
+    color: var(--accent);
+  }
+
+  /* ---------- the end of the post ---------- */
+  .post-end {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .post-end p {
+    margin: 0;
+  }
+</style>

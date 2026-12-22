@@ -21,9 +21,11 @@ const isExternalLink = (node) =>
   /^https?:\/\//.test(String(node.properties.href ?? '')) &&
   !/^https?:\/\/(www\.)?aniqa\.dev(\/|$)/.test(String(node.properties.href));
 
-// A picture note: an image whose title is "note" (or "note: its caption") becomes a small chip in the line of
-// text that opens the picture full size (ImageLightbox.astro), instead of a framed picture under the point.
-// The <img> stays inside the chip, hidden, so Astro still finds and processes the file.
+// A picture note: an image whose title is "note" (or "note: its caption") opens the picture full size
+// (ImageLightbox.astro) from the words right before it, instead of a framed picture under the point. Those words get
+// a dotted accent underline (see wordsForNote below for which words). With no words before it (a line that starts
+// with the picture, or code right before it) it's a small picture chip instead.
+// The <img> stays inside, hidden, so Astro still finds and processes the file.
 const PICTURE_NOTE_TITLE = /^note(?::\s*(.*))?$/s;
 
 const PICTURE_ICON = {
@@ -77,6 +79,30 @@ const pictureNote = (node) => {
   };
 };
 
+// A looping clip: an image whose title is "clip: /path/to/clip.mp4" (a file in public/) plays that clip in its place,
+// muted and on a loop like a GIF, with the image as its poster. The <img> stays inside, so Astro still processes
+// it; LoopingClips.astro adds the <video> in the browser, since only then is the poster's final address known.
+const CLIP_TITLE = /^clip:\s*(\/\S+\.(?:mp4|webm))$/;
+
+/**
+ * Turns an image titled "clip: /…mp4" into a looping clip, or returns undefined for any other node.
+ * @param node The node to check.
+ * @returns The clip element, or undefined.
+ */
+const loopingClip = (node) => {
+  if (node.tagName !== 'img') return undefined;
+  const match = CLIP_TITLE.exec(String(node.properties.title ?? '').trim());
+  if (!match) return undefined;
+  const imageProperties = { ...node.properties };
+  delete imageProperties.title;
+  return {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['picture-clip'], dataClip: match[1] },
+    children: [{ type: 'element', tagName: 'img', properties: imageProperties, children: [] }],
+  };
+};
+
 // An update tag: inline code that reads "Shipped in 1.4" or "Fixed in 1.4" becomes a small tag with a tick
 // (styled in reviews.css), for an idea the maker built or a gripe that's gone after a review's update.
 const UPDATE_TAG = /^(Shipped|Fixed) in \S.*$/;
@@ -91,11 +117,16 @@ const updateTag = (node) => {
     return undefined;
   const text = node.children[0].value.trim();
   if (!UPDATE_TAG.test(text)) return undefined;
+  // "Fixed in 1.3.7" → the word ("Fixed", in the accent) and the version, in a small outlined tag
+  const [, word, version] = /^(\S+)\s+in\s+(.+)$/.exec(text) ?? [, text, ''];
   return {
     type: 'element',
     tagName: 'span',
-    properties: { className: ['update-tag'] },
-    children: [{ type: 'text', value: `${text} ✓` }],
+    properties: { className: ['update-tag'], title: text },
+    children: [
+      { type: 'element', tagName: 'b', properties: {}, children: [{ type: 'text', value: word }] },
+      { type: 'text', value: version },
+    ],
   };
 };
 
@@ -149,28 +180,14 @@ const glueNotes = (children) => {
       out.push(n);
       continue;
     }
-    const glued = [];
-    // the last word of the text before, with its space before the chip, or a whole _italic_ or **bold** bit
-    // right before it, like "(I won't)"
-    const before = out.at(-1);
-    if (before?.type === 'element' && ['em', 'strong'].includes(before.tagName)) {
-      glued.push(out.pop());
-    } else if (
-      before?.type === 'text' &&
-      /^\s+$/.test(before.value) &&
-      ['em', 'strong'].includes(out.at(-2)?.tagName)
-    ) {
-      glued.push(...out.splice(-2));
-    } else if (before?.type === 'text') {
-      const match = /\S+\s*$/.exec(before.value);
-      if (match) {
-        before.value = before.value.slice(0, match.index);
-        if (!before.value) out.pop();
-        glued.push({ type: 'text', value: match[0] });
-      }
+    // ---------- the words before it open the picture ----------
+    const words = wordsForNote(out);
+    if (words.length) {
+      out.push(asWordsNote(n, words));
+      continue;
     }
-    glued.push(n);
-    // punctuation straight after the chip: . , : ; ) and the like
+    // ---------- no words: a chip, kept with the punctuation after it so a line never starts with a full stop ----------
+    const glued = [n];
     const after = children[i + 1];
     if (after?.type === 'text') {
       const match = /^[.,:;!?)\]…’”]+/.exec(after.value);
@@ -190,11 +207,71 @@ const glueNotes = (children) => {
   return out;
 };
 
+// the most words a note underlines when it takes them from plain text: enough for a phrase, not a sentence
+const MAX_NOTE_WORDS = 6;
+// a phrase starts after one of these, so "…overwhelm me, but each one is opt-in" underlines "each one is opt-in"
+const PHRASE_BREAK = /[.,;:!?()—–]/;
+const LEADING_JOINER = /^(and|but|so|or|then)\s+/i;
+
+/**
+ * Takes the words a picture note underlines off the end of what comes before it, and returns them.
+ *   - an **bold** or _italic_ bit right before it, like "**Tools.**" or "_(I won't)_", or an update tag like
+ *     `Fixed in 1.3.7`: that whole bit
+ *   - otherwise the phrase at the end of the text before it: back to the last comma, full stop or bracket, without a
+ *     leading "and" or "but", and at most MAX_NOTE_WORDS words
+ * @param out The children so far; the words are removed from the end of it.
+ * @returns The nodes to underline, or [] when there are none (a line that starts with the picture, or code before it).
+ */
+const wordsForNote = (out) => {
+  const isFormatted = (node) =>
+    node?.type === 'element' &&
+    (['em', 'strong'].includes(node.tagName) || node.properties.className?.includes('update-tag'));
+  const last = out.at(-1);
+  if (isFormatted(last)) return [out.pop()];
+  if (last?.type === 'text' && /^\s+$/.test(last.value) && isFormatted(out.at(-2))) {
+    out.pop();
+    return [out.pop()];
+  }
+  if (last?.type !== 'text') return [];
+  const text = last.value.replace(/\s+$/, '');
+  const breakAt = Math.max(...[...text].map((character, index) => (PHRASE_BREAK.test(character) ? index : -1)));
+  let phrase = text.slice(breakAt + 1).trimStart().replace(LEADING_JOINER, '');
+  const allWords = phrase.split(/\s+/).filter(Boolean);
+  if (!allWords.length) return [];
+  phrase = allWords.slice(-MAX_NOTE_WORDS).join(' ');
+  const kept = text.slice(0, text.lastIndexOf(phrase));
+  if (kept) last.value = kept;
+  else out.pop();
+  return [{ type: 'text', value: phrase }];
+};
+
+/**
+ * Turns a picture note chip into underlined words: the words, then the hidden picture.
+ * @param note The chip from pictureNote().
+ * @param words The nodes from wordsForNote().
+ * @returns The note, ready to go in the line.
+ */
+const asWordsNote = (note, words) => ({
+  ...note,
+  properties: {
+    ...note.properties,
+    // an update tag keeps its own box instead of the dotted line (pictures.css)
+    className: [
+      'picture-note',
+      'picture-note-words',
+      ...(words[0].properties?.className?.includes('update-tag') ? ['picture-note-tag'] : []),
+    ],
+  },
+  children: [...words, note.children.find((child) => child.tagName === 'img')],
+});
+
 // Creates a plain copy of a node, with external links modified to open in a new tab.
 const plain = (n) => {
   if (n.type === 'element') {
     const note = pictureNote(n);
     if (note) return note;
+    const clip = loopingClip(n);
+    if (clip) return clip;
     const tag = updateTag(n);
     if (tag) return tag;
     const properties = { ...n.properties };
@@ -230,6 +307,84 @@ const isItalicLine = (node) => {
 
 /** @type {import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins'][number]} */
 // This plugin processes the Markdown AST to wrap each `## Heading` and its following content in a `<section>` element.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { X_PEOPLE } from './x-people.mjs';
+
+// ---------- A post from X: a quote whose last line is a link to x.com (or twitter.com) ----------
+// > The post's words, pasted in.
+// >
+// > [@aniqatc · Dec 4, 2026](https://x.com/aniqatc/status/…)
+// becomes a card like a post (styled in detail.css): a round avatar, the name and @handle, the date linking to the
+// post on X in a new tab, then the words. The name and photo come from X_PEOPLE (x-people.mjs) by handle; a name
+// written before the handle ("Sam @sam · …") or a picture before the link (![](./avatar.jpg)) wins over it, and
+// anyone else gets the first letter in the avatar. No script from X, so nothing tracks readers.
+const X_LINK = /^https?:\/\/(www\.)?(x|twitter)\.com\//i;
+// "Aniqa @aniqatc · Dec 4, 2026" → name, handle, date (the name and date are optional)
+const X_BYLINE = /^\s*(.*?)\s*(@\w+)\s*(?:·\s*(.+?))?\s*$/;
+
+/** A text node. */
+const textNode = (value) => ({ type: 'text', value });
+/** An element with a class and children. */
+const element = (tagName, className, children, properties = {}) => ({
+  type: 'element',
+  tagName,
+  properties: { className: [className], ...properties },
+  children,
+});
+
+/**
+ * Turns a quote into a post from X when its last paragraph holds a link to x.com: the byline becomes the card's top
+ * row (avatar, name and handle, date link) and the rest of the quote is the post's words.
+ * @param quote A blockquote element.
+ * @returns The card, or the quote unchanged.
+ */
+const asPostFromX = (quote) => {
+  const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
+  const byline = paragraphs.at(-1);
+  const link = byline?.children.find(
+    (child) => child.type === 'element' && child.tagName === 'a' && X_LINK.test(String(child.properties?.href ?? '')),
+  );
+  if (!link || paragraphs.length < 2) return quote;
+  const linkText = link.children
+    .filter((child) => child.type === 'text')
+    .map((child) => child.value)
+    .join('');
+  const [, writtenName = '', handle = '', date = ''] = X_BYLINE.exec(linkText) ?? [];
+  const person = X_PEOPLE[handle.toLowerCase()];
+  const name = writtenName || person?.name || '';
+  // a picture in the line wins; else the person's photo, if the file is there
+  const listedPhoto =
+    person?.photo && existsSync(join(process.cwd(), 'public', person.photo))
+      ? { type: 'element', tagName: 'img', properties: { src: person.photo }, children: [] }
+      : undefined;
+  const avatarPicture =
+    byline.children.find((child) => child.type === 'element' && child.tagName === 'img') ?? listedPhoto;
+  const shownName = name || handle;
+
+  // ---------- the top row: avatar, name over handle, then the date linking to the post ----------
+  const avatar = avatarPicture
+    ? element('span', 'x-post-avatar', [{ ...avatarPicture, properties: { ...avatarPicture.properties, alt: '' } }])
+    : element('span', 'x-post-avatar', [textNode(shownName.replace(/^@/, '').charAt(0).toUpperCase())]);
+  const who = element('span', 'x-post-who', [
+    element('span', 'x-post-name', [textNode(shownName)]),
+    ...(name ? [element('span', 'x-post-handle', [textNode(handle)])] : []),
+  ]);
+  const dateLink = element('a', 'x-post-date', [textNode(`${date || 'View on X'} ↗`)], {
+    href: link.properties.href,
+    target: '_blank',
+    rel: 'noopener',
+    ariaLabel: `${shownName}'s post on X${date ? `, ${date}` : ''}`,
+  });
+  const head = element('div', 'x-post-head', [{ ...avatar, properties: { ...avatar.properties, ariaHidden: 'true' } }, who, dateLink]);
+
+  return {
+    ...quote,
+    properties: { ...quote.properties, className: ['x-post'] },
+    children: [head, ...quote.children.filter((child) => child !== byline)],
+  };
+};
+
 export const sections = {
   name: 'sections',
   // This hook is called after the Markdown AST has been processed
@@ -240,7 +395,8 @@ export const sections = {
     // Iterate over each child node of the root
     for (const child of root.children) {
       // Create a plain copy of the current child node.
-      const node = plain(child);
+      let node = plain(child);
+      if (node.type === 'element' && node.tagName === 'blockquote') node = asPostFromX(node);
 
       // If the node is an `h2` heading, start a new section.
       if (node.type === 'element' && node.tagName === 'h2') {

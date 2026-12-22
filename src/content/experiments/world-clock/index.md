@@ -6,23 +6,14 @@ released: 2023-10
 live: clock.aniqa.dev
 repo: world-clock
 updated: 2026-10
-summary: An analog and digital clock for 500+ time zones. Pin cities, slide time forward or back, and see who’s awake.
+summary: An analog and digital clock for 500+ time zones, with pinned cities, a slider to shift time, and day and night strips that show who's awake.
 screenshotAlt: 'World Clock: an analog and digital clock for New York, a slider to shift time, pinned city cards for London, Lagos, Dhaka, Tokyo and Los Angeles, and more cities to explore.'
 ---
 
-## Why I built it
+## Notes
 
-I wanted to get comfortable with dates and time zones in JavaScript, and to draw a working analog clock in SVG.
+This was my practice for dates and time zones in JavaScript, plus my first analog clock drawn in SVG.
 
-## What I learned
+One interval updates every clock at once. My first version started a new one every time you shuffled and never cleared them. The shuffle uses Fisher–Yates, which is a standard way to randomize a list, so a city can't show up twice.
 
-1. One clock loop: a single interval updates every clock from the same moment. The first version started a new interval on every shuffle and never cleared them.
-2. A Shift Time slider that moves every clock and marker together.
-3. A Fisher–Yates shuffle, so a city can’t appear twice.
-4. My own abbreviation map, so time zones are spelled out.
-5. Screen reader states: tiles use aria-pressed for the selected city, and the slider reads “+3h” instead of “180”.
-
-## Revisited
-
-1. Nov 2023: added the app manifest and icons.
-2. Oct 2026: redesigned around pinned cities, a Shift Time slider and day/night strips.
+When I came back to it in 2026, I redesigned it around pinned cities, a Shift Time slider that moves every clock together, and the day and night strips. I also wrote my own map of time zone abbreviations so they're spelled out, and made the slider read "+3h" to screen readers instead of "180", which was the shift in minutes.

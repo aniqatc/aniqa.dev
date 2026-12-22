@@ -11,11 +11,13 @@ import { Image } from 'astro:assets';
 import { fmtDay, logoFor, type Review } from '../lib/reviews';
 
 interface Props {
+  /** a Mac app review: the scene comes from its frontmatter and logo.png */
   review: Review;
   screen: ImageMetadata;
 }
 
 const { review, screen } = Astro.props;
+// ---------- the scene, from the review ----------
 const { app, brand, date, desktop, shadow, screenshotAlt } = review.data;
 const logo = logoFor(review);
 

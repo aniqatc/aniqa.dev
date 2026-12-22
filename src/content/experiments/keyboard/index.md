@@ -10,30 +10,12 @@ screenshotAlt: 'Virtual Keyboard in its dark Nebula theme: a split Markdown edit
 summary: A virtual keyboard with eight themes and four light shows, paired with a Markdown editor that previews as you type.
 ---
 
-## Why
+## Notes
 
-I wanted to practise interaction states with something that reacts to clicks, taps and a real keyboard. The editor gives the keystrokes somewhere useful to go.
+I built a keyboard to practice interaction states, since every key reacts to clicks, taps and keypresses. On its own it doesn't do much, so I paired it with a Markdown editor to give the typing somewhere to go, and the keys double as Markdown shortcuts when fn is on.
 
-## What it does
+Making a keyboard with 60+ keys accessible was the hardest part. I made the whole thing one Tab stop you move around with the arrow keys, gave every key a name for screen readers, and checked that all eight themes pass AA contrast.
 
-1. A Mac-style layout that responds to clicks, taps and your real keyboard, with a shortcut for every theme and light show.
-2. A Markdown editor with Write, Split and Preview views.
-3. fn turns on Markdown shortcuts, so a labelled key adds a heading, bold, a link, a list or code.
-4. Word, character and keystroke counts, autosave and an optional click sound.
+When you switch themes, the new one spreads out from the key you pressed.
 
-## Hardest part
-
-Making a keyboard of 60+ keys accessible: one Tab stop with arrow-key navigation, a screen reader name for every key, and AA contrast in all eight themes.
-
-## What I learned
-
-1. Keys from data: one layout definition drives the markup, labels and shortcuts, matched to presses with KeyboardEvent.code.
-2. Themes as CSS custom properties, applied before the first paint so there’s no flash of the wrong theme. New themes spread out from the key you pressed with the View Transitions API.
-3. On-screen typing through insertText, so undo still works.
-4. Light shows that only animate opacity and transform, so they stay smooth on phones.
-5. Web Audio for the click sound, so fast typing doesn’t cut it off.
-
-## Revisited
-
-1. Nov 2023: untangled the nested animation timeouts into helper functions.
-2. Oct 2026: redesigned, split into modules, added two light shows and an accessibility pass.
+When I came back to it to add it to this lab, I improved the design, split the code into modules and added two more light shows.

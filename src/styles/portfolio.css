@@ -7,19 +7,18 @@
   justify-content: center;
   padding-block: 48px;
 }
-/* one width for the column, the header and the footer, so their edges line up */
+/* the home page's column: the site's one column (--column in tokens.css) */
 body:has(.pf) {
-  --home-width: 600px;
+  --home-width: var(--column);
 }
 .pf > .intro,
 .pf > .updates {
   width: 100%;
   max-width: var(--home-width);
 }
-/* ---------- Header and footer: pulled in to the column's width on the home page ---------- */
-body:has(.pf) .hdr .wrap,
-body:has(.pf) footer .wrap {
-  max-width: calc(var(--home-width) + 48px);
+/* the Updates row under the intro's closing line, spaced like the rows above it */
+.pf > .updates {
+  padding-top: 18px;
 }
 /* one screen on desktop, no scrollbar: header, the two sides centred in what's left, then the footer */
 body:has(.pf) {
@@ -37,15 +36,15 @@ body:has(.pf) > main {
   gap: 18px;
 }
 .intro h1 {
-  font-size: clamp(48px, 7vw, 80px);
+  font-size: var(--type-page-title);
 }
 .intro .lede {
-  font-size: 18px;
+  font-size: var(--type-lede);
   /* one sentence per line: the intro column is wide enough on desktop, and each line balances on its own when it wraps */
   max-width: none;
 }
 .pf .label {
-  font-size: 10px;
+  font-size: var(--type-meta);
 }
 .intro-role {
   margin: 0;
@@ -129,6 +128,20 @@ body:has(.pf) > main {
   /* the lab is light, the home page is dark: greyscale, flipped dark, then tinted toward the mint accent */
   filter: grayscale(1) invert(1) brightness(0.75) sepia(1) hue-rotate(140deg) saturate(1.6);
 }
+/* ---------- by day (the visitor picked light with the header's button): the screenshots in their real colours,
+   with a quiet grey edge, a soft shadow and a light outline on the folder, in place of night's mint and ink ---------- */
+:root[data-theme='day'] .lab-folder-page img {
+  filter: none;
+}
+:root[data-theme='day'] .lab-folder-page {
+  border-color: var(--line);
+}
+:root[data-theme='day'] .lab-folder-page:nth-child(2) {
+  box-shadow: -4px 6px 14px -6px rgba(27, 26, 32, 0.25);
+}
+:root[data-theme='day'] .lab-folder-front {
+  stroke: color-mix(in srgb, var(--fg) 22%, transparent);
+}
 /* the back page: tilted left and dimmed, with the same mint edge, so the front page stands clear of it */
 .lab-folder-page:nth-child(1) {
   left: 16px;
@@ -193,24 +206,6 @@ body:has(.pf) > main {
   color: var(--muted);
 }
 
-/* ---------- Updates: under the intro, its closing line the top of this row ---------- */
-
-/* no line under the email form */
-.updates-list {
-  margin: 0;
-  border-bottom: 0;
-}
-.updates-list .intro-row {
-  border-top: 0;
-}
-/* the field and button stay on one line however narrow the column: the field gives way, never the button */
-.pf .updates .updates-signup-fields {
-  flex-wrap: nowrap;
-}
-.pf .updates .updates-signup-email {
-  flex-basis: 0;
-}
-
 /* shorter laptop screens (under 820px tall): tighten the intro so the home page still fits one screen */
 @media (max-height: 820px) {
   .pf {
@@ -231,8 +226,7 @@ body:has(.pf) > main {
     /* less room under Updates, so the footer follows the page instead of floating below it */
     padding-block: 44px 20px;
   }
-  .intro .intro-row,
-  .updates .intro-row {
+  .intro .intro-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }

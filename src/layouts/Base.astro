@@ -9,8 +9,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
-  /** "portfolio" is the dark night mode, "lab" the light day mode */
-  mode: 'portfolio' | 'lab';
+  /** "portfolio" is the dark night mode, "lab" the light day mode, "writing" is /writing (night, with its own tab) */
+  mode: 'portfolio' | 'lab' | 'writing';
   /** page name; omit on the home pages */
   title?: string;
   description?: string;
@@ -33,13 +33,14 @@ const {
 const fullTitle = title ? `${title} — aniqa.dev` : 'aniqa.dev';
 // link previews: each page's own address, and its card from `npm run og` (an entry's own, or the portfolio / lab one)
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(ogImage ?? `/og-${mode}.png`, Astro.site);
+// writing has no card of its own yet, so it uses the portfolio's
+const image = new URL(ogImage ?? `/og-${mode === 'lab' ? 'lab' : 'portfolio'}.png`, Astro.site);
 const imageAlt = ogImage
   ? `${title}, on aniqa.dev`
   : mode === 'lab'
     ? 'Lab. A digital sketchbook, on aniqa.dev'
     : 'Aniqa. I build small things for the web.';
-const themeColor = mode === 'lab' ? '#f1efea' : '#16151b';
+const themeColor = { portfolio: '#16151b', lab: '#f1efea', writing: '#16151b' }[mode];
 ---
 
 <!doctype html>
@@ -52,6 +53,25 @@ const themeColor = mode === 'lab' ? '#f1efea' : '#16151b';
     <meta name="author" content="Aniqa" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={themeColor} />
+    {/* ---------- the visitor's light / dark choice, on <html> before the page draws (ThemeToggle.astro) ---------- */}
+    <script is:inline>
+      (function () {
+        function applyTheme() {
+          let theme = null;
+          try {
+            theme = localStorage.getItem('theme');
+          } catch {}
+          if (theme === 'night' || theme === 'day') document.documentElement.dataset.theme = theme;
+          else delete document.documentElement.dataset.theme;
+        }
+        applyTheme();
+        // view transitions swap <html>'s attributes for the next page's, so put the choice back after each one
+        if (!window.__themeListener) {
+          window.__themeListener = true;
+          document.addEventListener('astro:after-swap', applyTheme);
+        }
+      })();
+    </script>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -94,6 +114,8 @@ const themeColor = mode === 'lab' ? '#f1efea' : '#16151b';
         document.head.append(ga);
       }
     </script>
+    <!-- RSS: everything new on the site (src/lib/feed.ts); the sections have their own feeds too -->
+    <link rel="alternate" type="application/rss+xml" title="Aniqa: everything new" href="/rss.xml" />
     <!-- anything else a page adds to the head, e.g. a review's structured data -->
     <slot name="head" />
     <!-- links swap pages in place with a cross-fade, so portfolio ↔ lab fades between night and day -->

@@ -8,15 +8,6 @@
   flex-direction: column;
   gap: 42px;
 }
-.d-cs {
-  max-width: 800px;
-}
-.d-nb {
-  max-width: 800px;
-}
-.d-xp {
-  max-width: 800px;
-}
 .d-top {
   display: flex;
   justify-content: space-between;
@@ -174,6 +165,11 @@
   border-top: 1px solid var(--line);
   transition: border-color 0.6s;
 }
+/* reviews, case studies, posts, lab notes and experiments: the heading sits above its text, no side column,
+   and the text runs the full width of the column on every page, so they all line up the same way */
+.d-rv .sec,
+.d-cs .sec,
+.d-wr .sec,
 .d-nb .sec,
 .d-xp .sec {
   grid-template-columns: minmax(0, 1fr);
@@ -189,7 +185,6 @@
 }
 .sec p {
   margin: 0;
-  max-width: 62ch;
   font-size: 14px;
   line-height: 1.7;
   color: var(--body);
@@ -207,15 +202,25 @@
 .sec ul {
   margin: 0;
   padding-left: 1.2em;
-  max-width: 64ch;
   color: var(--body);
 }
-/* numbered lists: 01, 02… on case studies; L.1 / R.1 on lab notes; N.1 on experiments */
+/* a group label inside a section (100 Days of CSS's Setup, Animation, SVG…): a small mono label, like the Lab's years */
+.sec h3 {
+  margin: 14px 0 -4px;
+  font: 500 var(--type-meta)/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* a long list of notes (100 Days of CSS): a little room between bullets so each reads on its own */
+.sec ul > li + li {
+  margin-top: 8px;
+}
+/* numbered lists (a list of parts, like Playground's widgets): 01, 02… */
 .sec ol {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 64ch;
   counter-reset: n;
 }
 .sec ol > li {
@@ -234,18 +239,6 @@
   font: 500 10.5px/1 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--accent);
-}
-.d-nb [data-sec='what-i-learned'] ol > li::before {
-  content: 'L.' counter(n);
-}
-.d-nb [data-sec='revisited'] ol > li::before {
-  content: 'R.' counter(n);
-}
-.d-xp [data-sec='notes'] ol > li::before {
-  content: 'N.' counter(n);
-}
-.d-xp [data-sec='revisited'] ol > li::before {
-  content: 'R.' counter(n);
 }
 
 /* ---------- Previous / next ---------- */
@@ -289,6 +282,18 @@
     background-color 0.5s ease,
     border-color 0.5s ease,
     color 0.5s ease;
+}
+/* ---------- a sketch on a night page (the site's mood, or the visitor's pick): the sketch keeps its daytime colours
+   (tokens.css), but a drawing on a canvas loses its box: no border or background, and its paper fades softly into
+   the dark at the edges. CSS art and studies keep their light box. Our street's own controls take the night
+   colours (scene.js). ---------- */
+:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night):has(canvas) {
+  border-color: #2e2b37; /* night's --line: the stage itself carries day colours */
+  background: transparent;
+}
+:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night) canvas {
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 48%, #000 58%, transparent 100%);
 }
 .stage canvas {
   position: absolute;
@@ -384,61 +389,12 @@ body.fs-lock {
 .stage-art {
   cursor: auto;
 }
-/* stage: fit (studies): the stage grows to its content instead of a fixed 16:9, with room for Day / Night if it has it */
+/* stage: fit (studies): the stage grows to its content instead of a fixed 16:9 */
 .stage.stage-fit {
   aspect-ratio: auto;
   cursor: auto;
   touch-action: auto;
   padding: 24px;
-}
-.stage.stage-fit.stage-with-themes {
-  padding-top: 44px;
-}
-
-/* Day / Night (themes: true): a small version of the Portfolio / Lab switch in the stage's top-right corner, in the
-   same place on every experiment. Night gives the stage the portfolio's colours
-   (.night in tokens.css), so the switch turns with it; the rest of the page stays light. */
-.stage-theme {
-  position: absolute;
-  right: 12px;
-  top: 7px;
-  z-index: 2;
-  display: inline-flex;
-  padding: 2px;
-  gap: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  transition:
-    background-color 0.5s ease,
-    border-color 0.5s ease;
-}
-.stage-theme button {
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.stage-theme button:hover {
-  color: var(--accent);
-}
-.stage-theme button[aria-pressed='true'] {
-  background: var(--fg);
-  color: var(--bg);
-}
-.stage-theme button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-/* in fullscreen the Exit button takes the corner, so the switch moves left of it */
-.stage.fs .stage-theme {
-  top: calc(env(safe-area-inset-top, 0px) + 13px);
-  right: 128px;
 }
 
 /* headsUp: "Before you start", for the rare entry that needs it */
@@ -455,7 +411,6 @@ body.fs-lock {
   margin: 0;
 }
 .heads-up p:not(.label) {
-  max-width: 62ch;
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--body);
@@ -473,9 +428,6 @@ body.fs-lock {
   .stage.stage-fit {
     padding: 16px;
   }
-  .stage.stage-fit.stage-with-themes {
-    padding-top: 40px;
-  }
 }
 @media (max-width: 560px) {
   .d-head .entry-facts {
@@ -492,4 +444,104 @@ body.fs-lock {
     margin-top: 10px;
     gap: 0 24px;
   }
+}
+
+/* ---------- code in a post (/writing): inline code in the line, and blocks in a dark box ---------- */
+.d-wr .sec code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font: 0.86em/1 var(--font-mono);
+  color: var(--fg);
+}
+.d-wr .sec pre {
+  margin: 4px 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 70%, #000);
+  font: 12.5px/1.65 var(--font-mono);
+  color: var(--body);
+  tab-size: 2;
+}
+.d-wr .sec pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- a quote in a post, review or case study: a pulled-out line, a little larger, with an accent bar ---------- */
+.sec blockquote {
+  margin: 8px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--accent);
+  font: 500 18px/1.5 var(--font-display);
+  color: var(--fg);
+}
+.sec blockquote p {
+  margin: 0;
+}
+
+/* ---------- a post from X (a quote ending in an x.com link, md-sections.mjs): a card like a post ---------- */
+.sec blockquote.x-post {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  font: 400 15px/1.55 var(--font-body);
+  color: var(--fg);
+}
+/* the top row: avatar, name over handle, the date on the right */
+.sec .x-post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec .x-post-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  font: 600 13px/1 var(--font-display);
+  color: var(--bg);
+}
+.sec .x-post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.sec .x-post-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sec .x-post-name {
+  font: 600 14px/1.25 var(--font-display);
+  color: var(--fg);
+}
+.sec .x-post-handle,
+.sec .x-post-date {
+  font: 400 11px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.sec .x-post-date {
+  margin-left: auto;
+  border: 0;
+  white-space: nowrap;
+}
+.sec .x-post-date:hover {
+  color: var(--accent);
 }

@@ -7,12 +7,8 @@ live: playground.aniqa.dev
 repo: playground
 updated: 2026-10
 screenshotAlt: 'The Playground home page in dark mode: the headline “Seven small apps. One big playground.”, an index of the widgets with their like counts, and a GitHub activity grid.'
-summary: Eight independent widgets, from a graphing calculator to a community bookmark board, each built to practise a different part of full-stack development.
+summary: Eight independent widgets, from a graphing calculator to a community bookmark board, each built to practice a different part of full-stack development.
 ---
-
-## Why
-
-I wanted fully working widgets, each with the features of a full-sized project, all in one site: a one-stop shop of beginner to intermediate full-stack builds. Fitting eight of them together made me think hard about architecture and how to structure the whole project.
 
 ## The widgets
 
@@ -23,22 +19,18 @@ I wanted fully working widgets, each with the features of a full-sized project, 
 5. **Financial markets**: currency rates and stocks with 7-day charts.
 6. **Lottery history**: search 20+ years of Powerball and Mega Millions draws for your numbers.
 7. **Repo card**: any GitHub repo as a card with its stats, saved as an image.
-8. **Community bookmarks**: submit a link; it gets a title, description and topic tags, and people vote on it.
+8. **Community bookmarks**: a shared board where anyone can add a link. Each one automatically gets a title, a description and topic tags, and people can like their favorites.
 
-## Hardest part
+## Notes
 
-Making user-submitted links safe. Each one is scraped with Cheerio, checked against Google Safe Browsing, tagged with natural and run through leo-profanity, with a clear message for every way it can fail.
+Each widget was meant to have the features of a full-sized project, and fitting eight of them into one site made me think hard about structure and how to design something like this. Each widget got its own folder, loaded with Webpack.
 
-## What I learned
+Free API tiers don't allow enough requests for every visitor, so a scheduled job refreshes stocks and currencies each weekday and lottery results monthly, and saves them to MongoDB.
 
-1. Scheduled data instead of live calls. Free API tiers allow too few requests for every visitor, so node-cron refreshes stocks and currencies each weekday and lottery results monthly into MongoDB.
-2. Accounts without sign-up: a random ID in localStorage ties tasks and likes to each visitor.
-3. Likes cached in sessionStorage and capped at five per visitor, to cut repeat requests.
-4. One folder per widget (markup, script, styles and a core module per job), loaded with Webpack’s require.context.
-5. Announcing changes to screen readers: aria-pressed for toggles and likes, live regions for calculator and lottery results, and aria-invalid on form errors.
+Every submitted bookmark gets scraped for a title and description, checked against Google Safe Browsing, tagged by topic, and run through a profanity filter before it shows up, with a clear message for every way it can fail.
 
-## Revisited
+There are no accounts. Each visitor gets a random ID stored in their browser, which keeps their tasks and likes tied to them. Likes are capped at five per visitor and cached, so they don't trigger repeat requests.
 
-1. Sep–Dec 2024: added the task manager, financial markets, lottery, repo card and bookmarks widgets.
-2. Feb 2025: example .env files and better loading states.
-3. Oct 2026: redesigned with shared design tokens, one card shell and a 12-column grid. Every widget works the same as before.
+Every widget announces its changes to screen readers, from toggles and likes to calculator and lottery results and form errors.
+
+In 2026 I redesigned it with shared design tokens, one card shell and a 12-column grid, without changing how any widget works.

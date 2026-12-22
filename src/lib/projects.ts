@@ -17,9 +17,12 @@ export type LabEntry = CollectionEntry<'experiments'> & { n: number };
 export type Entry = Project | CollectionEntry<'experiments'>;
 
 // Comparison function for sorting entries by release date, oldest first.
-// If the release dates are the same, fall back to title comparison.
+// Entries from the same month go by `releasedOrder` (set where the order matters), then by title.
+const sameMonthPosition = (entry: Entry) => entry.data.releasedOrder ?? Number.MAX_SAFE_INTEGER;
 const byRelease = (a: Entry, b: Entry) =>
-  a.data.released.localeCompare(b.data.released) || a.data.title.localeCompare(b.data.title);
+  a.data.released.localeCompare(b.data.released) ||
+  sameMonthPosition(a) - sameMonthPosition(b) ||
+  a.data.title.localeCompare(b.data.title);
 
 // Determines if an entry is visible (anything that is not a draft).
 const visible = (e: Entry) => !e.data.draft;
@@ -74,4 +77,24 @@ export function links(p: Entry) {
     // Add the code repository link to the output array.
     out.push({ label: 'Code ↗', href: `${CONTACT.github}/${p.data.repo}` });
   return out;
+}
+
+// ---------- the facts under a case study's lede (Facts.astro) ----------
+
+/** A fact: text, or a row of links. */
+type Fact = { label: string; value: string | { label: string; href: string }[] };
+
+/** "Site" → "Site ↗", for links that leave the site. */
+const outbound = (link: { label: string; href: string }) => ({ ...link, label: `${link.label} ↗` });
+
+/** Released, Type, Stack and Links (with any extra links), then Featured on when it has been. */
+export function factsFor(project: Project): Fact[] {
+  const { released, type, stack, extraLinks, featuredOn } = project.data;
+  return [
+    { label: 'Released', value: fmtMonth(released) },
+    { label: 'Type', value: type },
+    { label: 'Stack', value: stack },
+    { label: 'Links', value: [...links(project), ...extraLinks.map(outbound)] },
+    ...(featuredOn.length ? [{ label: 'Featured on', value: featuredOn.map(outbound) }] : []),
+  ];
 }

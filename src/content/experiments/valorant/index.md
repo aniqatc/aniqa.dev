@@ -3,6 +3,7 @@ title: Valorant
 type: Landing page
 stack: HTML / CSS / JS
 released: 2022-11
+releasedOrder: 1 # my first landing page
 live: valorant.aniqa.dev
 repo: valorant
 updated: 2024-08
@@ -10,18 +11,10 @@ summary: A fan landing page for Valorant’s agents and maps, with light and dar
 screenshotAlt: 'The Valorant fan page in light mode: a grid of map cards from Lotus to Breeze, and an Agents banner with character art and a Find Your Match button.'
 ---
 
-## Why I built it
+## Notes
 
-My first landing page. I picked a game with a strong visual identity to practise laying out a whole page.
+This was my first landing page. I picked Valorant because it was my favorite game at the time, and it still is as I reflect on this in 2026. It also has so many different characters, which make it perfect to practice layouts with.
 
-## What I learned
+The 24 agent cards sit in a CSS grid with auto-fit and minmax, so they reflow to fit any screen without a breakpoint for each size. For the light and dark themes, I put every color in a CSS variable, so the toggle only has to swap one class.
 
-1. CSS Grid with auto-fit and minmax, so 24 agent cards reflow without a breakpoint for every screen size.
-2. Absolute positioning to layer text over each agent card.
-3. Theme colours in CSS variables, so the toggle swaps one class instead of restyling each element.
-4. An empty touchstart listener, so phones apply hover styles when you tap.
-
-## Revisited
-
-1. Nov 2023: moved the theme colours into CSS variables and simplified the toggle.
-2. Aug 2024: fixed a hover bug and updated the agents and maps.
+Phones don't show hover styles when you tap, so I added an empty touchstart listener as a workaround. Since making this, I've learned that it's not a good practice, but I'm leaving it in as a reminder.

@@ -1,21 +1,15 @@
 ---
+// Every page's footer: ©, the RSS feed for the whole site (new posts, reviews and lab entries: src/lib/feed.ts),
+// and the contact links.
 import Contact from './Contact.astro';
-import { getReviews } from '../lib/reviews';
-
-// the Reviews link shows once there's a review to read
-const hasReviews = (await getReviews()).length > 0;
 ---
 
 <footer>
   <div class="wrap">
     <span class="footer-start">
-      <span class="footer-copyright">© {new Date().getFullYear()} Aniqa</span>
-      {hasReviews && (
-        <a class="footer-reviews" href="/reviews">
-          <i aria-hidden="true" />
-          Reviews →
-        </a>
-      )}
+      <span class="footer-copyright">
+        © {new Date().getFullYear()} Aniqa<span class="footer-sep" aria-hidden="true">·</span><a class="footer-rss" href="/rss.xml" title="New posts, reviews and lab entries">RSS</a>
+      </span>
     </span>
     <Contact variant="foot" />
   </div>

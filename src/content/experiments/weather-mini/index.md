@@ -10,16 +10,10 @@ summary: A small React weather app with current conditions and a 5-day forecast 
 screenshotAlt: 'Weather Mini: a small weather card for New York with the temperature, humidity, wind, visibility, conditions and a five-day forecast.'
 ---
 
-## Why I built it
+## Notes
 
-A small companion to the full dashboard, to practise React basics: state, effects, props, conditional rendering and forms.
+I built it as a small companion to my full weather dashboard, to practice React basics like state, effects, props and forms.
 
-## What I learned
+It fetches the current weather first, then uses that city's coordinates to fetch the forecast. The forecast comes in 3-hour readings, so for each day it keeps the one closest to noon in that city's time zone.
 
-1. Chained requests: one effect fetches the current weather, then uses its coordinates to fetch the forecast.
-2. Turning 3-hour forecast readings into one per day, the one closest to noon in the city’s time zone.
-3. A reusable Card that the loading, error and weather states all share.
-
-## Revisited
-
-1. Oct 2026: fixed the forecast row, which showed 3-hour readings labelled as days, and made current location search by coordinates.
+Loading, errors and the weather itself all share one reusable card.

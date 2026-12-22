@@ -1,0 +1,41 @@
+---
+// The call to action at the end of a page, the same everywhere and saying the same thing: one plain row,
+// "Updates", then the email field and button. One list for everything new: posts, reviews, lab entries and
+// projects, tagged `updates`. Used at the end of the three main pages: the home page, /writing and the lab.
+import UpdatesSignup from './UpdatesSignup.astro';
+
+---
+
+<section class="signup-row" aria-labelledby="signup-row-label">
+  <h2 class="label" id="signup-row-label">Updates</h2>
+  <UpdatesSignup />
+</section>
+
+<style>
+  /* ---------- one more row, like the rows above it: the label in the same 92px column, then the field and button.
+     No box, no colour and no line of its own: it sits under the last line of the page's list ---------- */
+  .signup-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .signup-row h2 {
+    margin: 0;
+  }
+  /* the field and button stay on one line however narrow the column: the field gives way, never the button */
+  .signup-row :global(.updates-signup-fields) {
+    flex-wrap: nowrap;
+  }
+  .signup-row :global(.updates-signup-email) {
+    flex-basis: 0;
+  }
+  /* phones: the label above the field, like the home page's rows */
+  @media (max-width: 650px) {
+    .signup-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>

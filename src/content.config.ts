@@ -22,6 +22,7 @@ const base = z.object({
   type: z.string(), // a label: Web app, Dashboard, Generative sketch…
   stack: z.string(), // the tech stack used in the project or experiment
   released: month, // the release date in YYYY-MM format
+  releasedOrder: z.number().int().positive().optional(), // among entries released the same month, which came first (1); without it, by title
   live: z.string().optional(), // the live URL of the project, if hosted
   repo: z.string().optional(), // the GitHub repository name under github.com/aniqatc
   summary: z.string(), // a brief summary or lede for the detail page
@@ -30,12 +31,19 @@ const base = z.object({
   screenshotAlt: z.string().optional(), // what's on screen in screenshot.png
 });
 
-// Portfolio: src/content/projects/<slug>/ → /work/<slug>. Empty for now: Selected work moved into the lab as favorites.
+// Work: src/content/projects/<slug>/ → /work/<slug>. Selected work gets a case study here; a product's launch is a post in writing/ instead.
 const projects = defineCollection({
   loader: folder('./src/content/projects'), // locate all index.md files within the projects folder and generate slugs from folder names
   schema: base.extend({
     order: z.number().int().positive(), // position in Selected work
     blurb: z.string(), // one line for the portfolio card
+    pageTitle: z.string().optional(), // the browser tab and search result title, when it should say more than the title
+    // more links after Live ↗ / Code ↗, e.g. the Show HN post
+    extraLinks: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+    // places that wrote about it or listed it, shown as a "Featured on" fact
+    featuredOn: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+    // a post's slug (src/content/writing/<slug>) with the full story: the page ends with "How I made it →" to it
+    story: z.string().optional(),
   }),
 });
 
@@ -48,12 +56,15 @@ const experiments = defineCollection({
     // with a sketch: "frame" is a fixed 16:9 stage (square on phones) with Fullscreen, for canvas, p5, three
     // and CSS art; "fit" grows to its content and has no Fullscreen, for studies with controls
     stage: z.enum(['frame', 'fit']).default('frame'),
-    themes: z.boolean().default(false), // with a sketch: a Day / Night switch under the stage
+    themes: z.boolean().default(false), // with a sketch: it works in both moods, so its stage follows the site's light / dark button
     // a "Before you start" box above the figure, for something the reader needs to know first
     // ("Made for a mouse", "The live site is down"). Use it rarely.
     headsUp: z.string().optional(),
     v1: z.url().optional(), // the first version's full URL (a CodePen), shown as "v1 ↗" in Links
     favorite: z.boolean().default(false), // one of my favorites: pinned in the Favorites group at the top of the lab
+    // a post's slug (src/content/writing/<slug>) with the full story; the entry ends with "How I made it →" to it.
+    // The entry itself stays short (one paragraph); anything longer belongs in the post.
+    story: z.string().optional(),
   }),
 });
 
@@ -117,7 +128,6 @@ const reviews = defineCollection({
       stillBuilding: z.boolean().default(false), // an app still being built: a note under the scores that "needs love" means room to grow
       stillUsing: z.boolean().default(false), // still using it since the review: a star, and a place in Still using
       tryIt: z.string().optional(), // the Try it card's line under the maker, instead of the usual "Give it a go…" (e.g. for a mixed review or a big company's app)
-      featured: z.boolean().default(false), // the home page intro shows this review under "Hooked on" instead of the newest
       brand: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex colour like #8b7cf6'), // the app's brand colour
       scores: z.union([appScores, gameScores]), // an app's or a game's five scores; checked against kind below
       screenshotAlt: z.string().optional(), // what's on screen in screenshot.png (and the other screens, for a phone)
@@ -139,5 +149,54 @@ const reviews = defineCollection({
     }),
 });
 
+// ---------- Writing: posts at /writing/<slug> ----------
+// One folder per post in src/content/writing, like the others. `npm run new -- --kind post` makes one from
+// templates/post/ as a draft. Drafts show on the dev server and on Vercel preview links, never on aniqa.dev.
+const writing = defineCollection({
+  loader: folder('./src/content/writing'),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    summary: z.string(), // one or two sentences: under the title, in the list, in link previews and the RSS feed
+    date: day, // the day it goes up, YYYY-MM-DD; posts are listed newest first
+    updated: day.optional(), // the day it was last changed, if it was
+    tags: z.array(z.string()).default([]), // e.g. [Swift, AppKit]: under the title, and the chips that filter /writing
+    // part of a series: posts with the same name are listed together, in part order, at the end of each
+    series: z.object({ name: z.string(), part: z.number().int().positive() }).optional(),
+    // a draft that's listed in its series as coming up (its title and date, no link) before it goes up
+    announce: z.boolean().default(false),
+    // a project's slug (src/content/projects/<slug>) to end the post with a small card for it, e.g. weather
+    plug: z.string().optional(),
+    // ---------- A launch post: something people buy. Ends the post with its app's small card (PostPlug.astro): the
+    // icon in a box tinted with `brand`, `shortName` (else `name`), the price line and Get it ↗. Other posts show the
+    // same card with `plug: <this post's slug>`. Files sit next to index.md. `giftUrl` and `signup` (a Loops list,
+    // src/pages/api/launch-signup.ts) are kept for a launch that wants them back; nothing shows them now. ----------
+    launch: z
+      .object({
+        name: z.string(), // the product's name, e.g. "Little Doors: Christmas"
+        shortName: z.string().optional(), // a shorter name for the small card at the end of other posts, e.g. "Little Doors"
+        logo: image(), // its icon
+        brand: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex colour like #8b7cf6'), // tints the card
+        price: z.string().optional(), // e.g. "$2.99"
+        priceNote: z.string().optional(), // e.g. "Launch price, first 100 keys"
+        requires: z.string().optional(), // e.g. "macOS 13 or later"
+        getUrl: z.url(), // where Get it goes
+        getLabel: z.string().default('Get it'),
+        giftUrl: z.url().optional(), // adds Gift it next to Get it
+        // an email sign-up for what's next, adding people to a Loops mailing list (src/pages/api/launch-signup.ts)
+        signup: z
+          .object({
+            loopsList: z.string(), // the list's ID: Loops → Audience → Mailing lists
+            title: z.string(), // e.g. "The next edition"
+            text: z.string(), // e.g. "Get one email when the next one is out."
+            placeholder: z.string().default('Your email'),
+            thanks: z.string().default('Thanks! You’ll get one email when it’s out'),
+          })
+          .optional(),
+      })
+      .optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
 // Export all defined collections so they can be used by the content system.
-export const collections = { projects, experiments, reviews };
+export const collections = { projects, experiments, reviews, writing };

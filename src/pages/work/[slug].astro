@@ -1,13 +1,17 @@
 ---
 import { render } from 'astro:content';
+import '../../styles/pictures.css';
 import Detail from '../../layouts/Detail.astro';
 import Facts from '../../components/Facts.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
+import LoopingClips from '../../components/LoopingClips.astro';
 import PrevNext from '../../components/PrevNext.astro';
+import StoryLink from '../../components/StoryLink.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import Stars from '../../components/Stars.astro';
-import { fmtMonth, getSelected, links, pad, type Project } from '../../lib/projects';
+import { factsFor, getSelected, pad, type Project } from '../../lib/projects';
 
-// One case study per selected project; previous / next wrap around.
+// One case study per selected project; previous / next wrap around (with only two projects, just next, so the same one isn't linked twice).
 export async function getStaticPaths() {
   const selected = await getSelected();
   const total = selected.length;
@@ -32,14 +36,12 @@ interface Props {
 }
 
 const { project, i, total, prev, next } = Astro.props;
-const { title, type, stack, released, summary } = project.data;
+const { title, summary, pageTitle, story } = project.data;
 const { Content } = await render(project);
-const facts = [
-  { label: 'Released', value: fmtMonth(released) },
-  { label: 'Type', value: type },
-  { label: 'Stack', value: stack },
-  { label: 'Links', value: links(project) },
-];
+// the facts under the lede: Released, Type, Stack, Links, and Featured on when it has been
+const facts = factsFor(project);
+// numbers (01 / 02) only show once there's more than one project to count
+const numbered = total > 1;
 ---
 
 <Detail
@@ -47,23 +49,29 @@ const facts = [
   mode="portfolio"
   variant="cs"
   title={title}
+  pageTitle={pageTitle}
   lede={summary}
-  back={{ href: '/lab', label: '← The lab' }}
-  position={`${pad(i + 1)} / ${pad(total)}`}
+  back={{ href: '/', label: '← Home' }}
+  position={numbered ? `${pad(i + 1)} / ${pad(total)}` : undefined}
 >
   <Stars slot="actions" repo={project.data.repo} title={title} variant="button" />
   <Fragment slot="eyebrow">
-    Selected work <b>{pad(i + 1)}</b>
+    Selected work {numbered && <b>{pad(i + 1)}</b>}
   </Fragment>
   <Facts slot="facts" class="entry-facts" items={facts} />
   <SiteScreenshot entry={project} />
   <Content />
+  {/* the full story, when there's a post for it */}
+  {story && <StoryLink slug={story} from={project.id} />}
+  <ImageLightbox />
+  <LoopingClips />
   {total > 1 && (
     <PrevNext
       label="More work"
       labels={['← Previous', 'Next →']}
-      prev={{ href: `/work/${prev.id}`, title: prev.data.title }}
-      next={{ href: `/work/${next.id}`, title: next.data.title }}
+      prev={total > 2 ? { href: `/work/${prev.id}`, title: prev.data.title } : undefined}
+      next={total > 1 ? { href: `/work/${next.id}`, title: next.data.title } : undefined}
     />
   )}
 </Detail>
+

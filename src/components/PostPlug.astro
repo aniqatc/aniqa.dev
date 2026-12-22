@@ -1,0 +1,141 @@
+---
+// The small card at the end of a post that names what it's about (the post's `plug`). Only one, kept short, so
+// the post doesn't read like an ad. `plug` is a slug, looked up in this order:
+//   a launch post (src/content/writing/<slug> with `launch`)  its icon, name, price, a link to the launch post, Get it
+//   a project (src/content/projects/<slug>)                  its name, one line, its case study, Visit
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** a launch post's or a project's slug */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+
+// ---------- what the card shows, from a launch post or a project ----------
+type Plug = {
+  name: string;
+  line: string;
+  more?: { href: string; label: string };
+  button?: { href: string; label: string };
+  logo?: ImageMetadata;
+  brand?: string;
+};
+
+async function plugFor(slug: string): Promise<Plug> {
+  const post = await getEntry('writing', slug);
+  if (post?.data.launch) {
+    // a launch: the icon in its brand-tinted box, the short name, the price and Get it; nothing else
+    const { name, shortName, logo, brand, price, priceNote, getUrl, getLabel } = post.data.launch;
+    return {
+      name: shortName ?? name,
+      line: [price, priceNote].filter(Boolean).join(' · ') || post.data.summary,
+      button: { href: getUrl, label: getLabel },
+      logo,
+      brand,
+    };
+  }
+  const project = await getEntry('projects', slug);
+  if (project) {
+    const { title, blurb, live } = project.data;
+    return {
+      name: title,
+      line: blurb,
+      more: { href: `/work/${project.id}`, label: 'How I made it →' },
+      button: live ? { href: `https://${live}`, label: 'Visit' } : undefined,
+    };
+  }
+  throw new Error(`plug: "${slug}" is neither a launch post in src/content/writing nor a project`);
+}
+
+const { name, line, more, button, logo, brand } = await plugFor(slug);
+---
+
+<aside class="plug" style={brand ? `--brand:${brand}` : undefined}>
+  {logo && <Image class="plug-icon" src={logo} alt="" widths={[88, 176]} sizes="44px" />}
+  <div class="plug-text">
+    <p class="plug-name">{name}</p>
+    <p class="plug-blurb">
+      {line} {more && <a href={more.href}>{more.label}</a>}
+    </p>
+  </div>
+  {/* a quiet link, not a button, so it doesn't compete with the email sign-up's button below */}
+  {
+    button && (
+      <a class="plug-get" href={button.href} target="_blank" rel="noopener">
+        {button.label} <span aria-hidden="true">↗</span>
+      </a>
+    )
+  }
+</aside>
+
+<style>
+  /* ---------- one row: icon, words, button, in a box tinted with the app's colour ---------- */
+  .plug {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--brand, var(--accent)) 14%, transparent), transparent 55%),
+      var(--surface);
+  }
+  .plug p {
+    margin: 0;
+  }
+  .plug-icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .plug-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .plug-name {
+    font: 700 15px/1.2 var(--font-display);
+    color: var(--fg);
+  }
+  .plug-blurb {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .plug-blurb a {
+    color: var(--body);
+    white-space: nowrap;
+  }
+  /* a launch's line is just the price: small mono, like the dates in the lists */
+  .plug:has(.plug-icon) .plug-blurb {
+    font: 400 11px/1.4 var(--font-mono);
+  }
+  /* one row on every screen: icon, name and price, then the button; a long project blurb may wrap under it */
+  .plug-get {
+    flex: none;
+    font: 500 12px/1 var(--font-mono);
+    color: var(--accent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    padding-bottom: 3px;
+  }
+  .plug-get:hover {
+    border-bottom-color: var(--accent);
+  }
+  .plug-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 560px) {
+    .plug:not(:has(.plug-icon)) {
+      flex-wrap: wrap;
+    }
+  }
+</style>

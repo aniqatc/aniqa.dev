@@ -1,15 +1,15 @@
 ---
 import Pet from './Pet.astro';
-import { CONTACT } from '../lib/contact';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-  mode: 'portfolio' | 'lab';
+  mode: 'portfolio' | 'lab' | 'writing';
 }
 
 const { mode } = Astro.props;
 const onLab = mode === 'lab';
-// app reviews sit under the home page without being part of it, so Now is dimmed there, not filled
-const onReviews = Astro.url.pathname.startsWith('/reviews');
+// posts and app reviews both live under /writing
+const onWriting = Astro.url.pathname.startsWith('/writing');
 ---
 
 <header class="hdr">
@@ -18,21 +18,13 @@ const onReviews = Astro.url.pathname.startsWith('/reviews');
       <i aria-hidden="true" title="Click me"></i>aniqa.dev
     </a>
     <nav class="nav" aria-label="Site">
-      <span class="switch">
-        <a
-          href="/"
-          class:list={{ 'switch-under': onReviews }}
-          aria-current={onLab || onReviews ? undefined : 'page'}
-        >
-          Now
-        </a>
-        <a href="/lab" aria-current={onLab ? 'page' : undefined}>
-          Lab
-        </a>
+      {/* plain links; the page you're on is bright with an accent underline */}
+      <span class="nav-links">
+        <a href="/" aria-current={onLab || onWriting ? undefined : 'page'}>Now</a>
+        <a href="/writing" aria-current={onWriting ? 'page' : undefined}>Writing</a>
+        <a href="/lab" aria-current={onLab ? 'page' : undefined}>Lab</a>
       </span>
-      <a class="gh" href={CONTACT.github} target="_blank" rel="noopener">
-        GitHub ↗
-      </a>
+      <ThemeToggle />
     </nav>
   </div>
 </header>

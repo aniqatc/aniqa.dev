@@ -1,0 +1,46 @@
+---
+// /writing/<slug>: a post (src/content/writing) or an app review (src/content/reviews). They share one address
+// space, so two can't have the same folder name; the build stops with the name if they do.
+// Old review links (/reviews/<slug>) forward here: see redirects in astro.config.mjs.
+import PostArticle from '../../components/PostArticle.astro';
+import ReviewArticle from '../../components/ReviewArticle.astro';
+import { getReviews, type Review } from '../../lib/reviews';
+import { getPosts, type Post } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  const reviews = await getReviews(); // oldest first, numbered
+  const clash = posts.find((post) => reviews.some((review) => review.id === post.id));
+  if (clash) throw new Error(`/writing/${clash.id} is both a post and a review: rename one of the folders`);
+  return [
+    ...posts.map((post, index) => ({
+      params: { slug: post.id },
+      props: { kind: 'post' as const, post, newer: posts[index - 1], older: posts[index + 1] },
+    })),
+    ...reviews.map((review, index) => ({
+      params: { slug: review.id },
+      props: {
+        kind: 'review' as const,
+        review,
+        total: reviews.length,
+        older: reviews[index - 1],
+        newer: reviews[index + 1],
+      },
+    })),
+  ];
+}
+
+type Props =
+  | { kind: 'post'; post: Post; newer?: Post; older?: Post }
+  | { kind: 'review'; review: Review; total: number; older?: Review; newer?: Review };
+
+const page = Astro.props;
+---
+
+{
+  page.kind === 'post' ? (
+    <PostArticle post={page.post} newer={page.newer} older={page.older} />
+  ) : (
+    <ReviewArticle review={page.review} total={page.total} older={page.older} newer={page.newer} />
+  )
+}

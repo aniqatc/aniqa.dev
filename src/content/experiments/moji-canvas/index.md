@@ -10,29 +10,12 @@ screenshotAlt: 'Moji Canvas: a pink dotted canvas with the “moji canvas” tit
 summary: An emoji sticker canvas where you arrange, animate and share collages made from over 4,000 OpenMoji illustrations.
 ---
 
-## Why
+## Notes
 
-A bigger React project. A canvas full of draggable stickers is a lot of state to look after.
+I wanted to take on a bigger React project, and a canvas full of draggable, animated stickers meant a lot of state to keep in sync. Passing it all through props got messy fast, so I moved it into two contexts and finally learned React Context properly.
 
-## What it does
+Keeping it smooth with lots of stickers was the hardest part. The animations are CSS keyframes that share one speed variable, so they stay off the JavaScript thread. They pause once you pass 40 stickers, and the canvas stops at 150.
 
-1. Drop random stickers from 10 themes or search for one, then drag them anywhere.
-2. Edit each sticker’s size, tilt, animation and speed in a panel you can drag aside or collapse.
-3. 10 animations with canvas-wide play, pause, shuffle and speed.
-4. Save to your browser, download a PNG, or share a link anyone can keep editing. It works offline too.
+Anyone with a share link can keep editing the collage. I changed how collages are saved after launch, so the app quietly updates older ones when they open, and the very first share links still work.
 
-## Hardest part
-
-Keeping it smooth with lots of stickers: animations pause above 40 and the canvas caps at 150.
-
-## What I learned
-
-1. Moving state out of props into two contexts, to learn Context properly.
-2. Custom hooks for keys, local storage, animation and sticker data.
-3. CSS keyframe animations with one speed variable, keeping dozens of loops off the JavaScript thread.
-4. Upgrading saved data, so old share links keep working.
-5. Editing without a mouse: Enter adds a sticker, arrows nudge it, Delete removes it, and modals trap and return focus.
-
-## Revisited
-
-1. Oct 2026: per-sticker editing, a searchable sticker picker, a movable editing panel and animations rewritten as CSS keyframes.
+You can build without a mouse too: Enter adds a sticker, the arrow keys nudge it, and Delete removes it.

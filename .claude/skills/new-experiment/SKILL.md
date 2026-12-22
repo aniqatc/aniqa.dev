@@ -13,7 +13,7 @@ An experiment is a folder, `src/content/experiments/<slug>/`. There are two kind
 | **Runs on the page**             | `index.md`, `screenshot.png`, `sketch.ts` or `sketch.astro` | The sketch, with Pause / Restart / Fullscreen | Lab hover preview only             |
 | **A study** (runs on the page)   | `index.md`, `screenshot.png`, `sketch.astro`                | The study in a stage that grows to fit it     | Lab hover preview only             |
 
-Every lab entry has the same header (Made / Type / Stack / Links under the lede). Optional fields: `v1` (the first version's full URL, like a CodePen, shown as v1 ↗ in Links), `themes: true` (a Day / Night switch in the top-right corner of the stage) and `headsUp` (a "Before you start" box, rare).
+Every lab entry has the same header (Made / Type / Stack / Links under the lede). Optional fields: `v1` (the first version's full URL, like a CodePen, shown as v1 ↗ in Links), `themes: true` (the sketch works in both moods, so its stage follows the site's light / dark button; set it on every study and CSS art piece built from the colour tokens, or it stays light at night) and `headsUp` (a "Before you start" box, rare).
 
 Every experiment gets a screenshot (`npm run screenshots`), also used for its share card. `npm run new` copies the matching `templates/experiment*/` folder.
 
@@ -39,7 +39,7 @@ npm run new -- --yes --kind experiment --sketch none --title "World Clock" --typ
   --repo world-clock --summary "…"
 ```
 
-Then write `index.md` in Aniqa's voice (read `experiments/world-clock/index.md` first): Why I built it, What I learned (3–5 numbered, technique then what it did), and optionally Revisited. The voice rules and "don't invent facts" from the new-project skill apply.
+Then fill `index.md`. **Every word is Aniqa's.** Don't write the summary, blurb, hint or notes for her. Ask her for them (she can dictate), and use her words as she gives them, fixing typos only. Until she has, fill each with a `[bracketed note for Aniqa]` saying what goes there, with the facts you found (from the README, commits and so on) inside the note so she has them to hand. The shape: one `## Notes` section of at most three short paragraphs (no numbers) (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. "Don't invent facts" from the new-project skill applies.
 
 Go to section 4.
 
@@ -57,7 +57,7 @@ This creates `index.md` and a starter sketch that already runs. The starter is `
    - **`sketch.astro`:** plain HTML and a `<style>` block, rendered into the stage. A study's script goes in a `<script>` using `onPage()`, and looks for its own `[data-study="<slug>"]` first so it does nothing on other pages.
    - **Colours:** read them from the stage with `colours(stage)` (`src/lib/sketch.ts`), not from the page, so the sketch follows the lab theme and Night. With `themes: true`, return `recolor()` to read them again and redraw. CSS art and studies use `var(--bg)`, `var(--fg)`, `var(--accent)` and follow on their own.
    - **Extra files:** shaders and helpers can sit in the same folder.
-3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, Idea and Notes (numbered, N.1, N.2…). If it started somewhere else (a CodePen), add a Revisited section with R.1 linking the first version as "v1". Write in Aniqa's voice. Leave bracketed placeholders for anything only she knows.
+3. **Fill in `index.md`:** `hint` (one line shown under the stage, like "Move to stir · click to scatter"), `summary`, and one `## Notes` section of at most three short paragraphs (no numbers) (each a sentence or two: something to try, a detail people would miss, or how it was built), and no other headings. Anything longer goes in a post, in her words, linked with `story:`. If it started somewhere else (a CodePen), set `v1` to that URL (it shows as v1 ↗ in Links). **Every word is Aniqa's.** Don't write the summary, blurb, hint or notes for her. Ask her for them (she can dictate), and use her words as she gives them, fixing typos only. Until she has, fill each with a `[bracketed note for Aniqa]` saying what goes there, with the facts you found (from the README, commits and so on) inside the note so she has them to hand.
 
 ## 4. Take the screenshot
 
@@ -73,3 +73,11 @@ Run `npm run screenshots -- <slug>`. A lab note is shot from its live site at 14
 4. **Not ready yet:** add `draft: true` to `index.md` to keep it out of the lab. `npm run screenshots` skips drafts unless you name them (`npm run screenshots -- <slug>`).
 
 Tell the user what you built, what's still a placeholder, and where. Don't commit unless they ask; when they do, use no Claude co-author line.
+
+## Keep it short
+
+A lab entry is one paragraph: what it is and what you can do with it. If there's more to say (how it was built, what
+was hard), that's a post: suggest one to Aniqa (the **new-post** skill, in her words) and set `story: <post slug>` on
+the entry so it ends with "How I made it →". Entries with `sketch.ts` / `sketch.astro` list under Sketches on /lab,
+the rest under Sites.
+

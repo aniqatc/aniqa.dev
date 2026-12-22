@@ -4,7 +4,7 @@ Aniqa's portfolio, lab, and app reviews, built with Astro and hosted on Vercel.
 
 - **Portfolio:** [aniqa.dev](https://aniqa.dev) — selected work and case studies
 - **Lab:** [aniqa.dev/lab](https://aniqa.dev/lab) — experiments, studies, and notes
-- **Reviews:** [aniqa.dev/reviews](https://aniqa.dev/reviews) — indie app reviews
+- **Writing:** [aniqa.dev/writing](https://aniqa.dev/writing) — posts and indie app reviews (old /reviews links forward there)
 - **Source:** [github.com/aniqatc/aniqa.dev](https://github.com/aniqatc/aniqa.dev)
 
 The lab lives at `/lab`. Pages are static except likes and sign-ups.
@@ -135,7 +135,7 @@ npm run new -- --kind project --title "Title" --slug slug
 ```
 
 1. Edit `src/content/projects/<slug>/index.md`. Fill in `released`, `type`, `stack`, `blurb`, `summary`, and `order`.
-2. Write `Why`, `What it does`, and `What I learned` in first person. Keep each point specific and short. Add `Hardest part` or dated `Revisited` only when you have something useful to add.
+2. Write `## Notes`: at most three short paragraphs in first person. That's the only section. A longer story goes in a post; set `story:` to its slug.
 3. Add the screenshot and alt text. The screenshot script captures the live site in dark mode.
 
 ### Lab note that links out
@@ -145,7 +145,7 @@ npm run new -- --kind experiment --sketch none --title "Title" --slug slug
 ```
 
 1. In `src/content/experiments/<slug>/index.md`, fill in `live` (the site host) and `repo` (the GitHub repository name, if public).
-2. Write `Why I built it` and `What I learned`. Keep the notes brief and specific. If this is a CodePen migration, put its URL in `v1` and describe the migration in `Revisited`.
+2. Write `## Notes`: at most three short paragraphs. If this is a CodePen migration, put its URL in `v1`.
 3. Run `npm run screenshots -- <slug>` to capture the live site in light mode. Add alt text describing the screenshot.
 
 ### On-site experiment
@@ -155,7 +155,7 @@ npm run new -- --kind experiment --sketch canvas --title "Title" --slug slug
 ```
 
 1. Choose `canvas`, `css`, `p5`, or `three` in `--sketch`. The scaffold creates `sketch.ts` for canvas, p5, and Three.js, or `sketch.astro` for CSS art. Install p5.js or Three.js if needed, then restart the dev server.
-2. In `index.md`, fill in the type, stack, summary, and optional `hint`. Write an `Idea` and a few short `Notes` about what you tried, tuned, or learned.
+2. In `index.md`, fill in the type, stack, summary, and optional `hint`. Write `## Notes`: at most three short paragraphs about what you tried, tuned, or learned.
 3. Set `stage: frame` for a fixed stage or `stage: fit` when the stage should grow with the sketch. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
 
 ### CSS or JavaScript study
@@ -165,8 +165,8 @@ npm run new -- --kind experiment --sketch study --title "Title" --slug slug
 ```
 
 1. Edit `sketch.astro` to build the study. Use the shared controls and styles in `src/styles/demo.css`.
-2. In `index.md`, set `type` to `CSS study` or `JS study`, and fill in the summary and hint. Write an `Idea` and `Notes` that explain the concept, the technique, and what you noticed while testing it.
-3. For a CodePen migration, put the original URL in `v1` and add a dated `Revisited` note. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
+2. In `index.md`, set `type` to `CSS study` or `JS study`, and fill in the summary and hint. Write `## Notes`: at most three short paragraphs on the concept, the technique, and what you noticed while testing it.
+3. For a CodePen migration, put the original URL in `v1`. Capture the screenshot with `npm run screenshots -- <slug>` and add alt text.
 
 ### App review
 
@@ -181,7 +181,7 @@ npm run new -- --kind review --app "App name" --maker handle --live example.com
 
 The Try it card at the end of a review says “Give it a go, and if you like it, let them know. Early feedback means a lot when you’re building something new.” For a review where that doesn’t fit, like a mixed one or a big company’s app, set `tryIt` in its frontmatter to say something else.
 
-The home page intro shows one review: the newest, under **Reviewing**. To keep one there instead, add `featured: true` to its frontmatter and it shows under **Hooked on** (the newest featured one wins if there are several).
+The home page's Writing row shows whatever is newest on /writing, a post or a review. A review shows with its icon and a Review pill.
 
 #### Game review
 
@@ -216,8 +216,8 @@ npm run new -- --kind review --game --app "Game name" --maker studiohandle --liv
   `tryIt` to something else.
 - **Mixing up scores fails the build:** a game needs `learningCurve`, `fun` and `feel`, and an app `onboarding`,
   `usefulness` and `easeOfUse`, so a game without `kind: game` (or the reverse) gets a clear error.
-- **When the first game goes up,** change the /reviews lede in `src/pages/reviews/index.astro` from "I try apps…"
-  to "I try apps and games…".
+- **When the first game goes up,** change the /writing lede in `src/pages/writing/index.astro` to mention games, e.g.
+  "…and reviews of apps and games by other solo makers".
 
 #### Updating a review
 
@@ -249,7 +249,7 @@ review instead of rewriting it, so readers can see what changed and what you tho
 
 5. **Tag shipped ideas** in Small ideas without striking them, since the idea is still what you asked for:
    `` `Shipped in 1.4` `` at the end of the point. Both tags get a ✓ and look the same; only the word changes.
-6. **The tile:** for 30 days after `updated`, the review's tile on /reviews and the home page gets a refresh
+6. **The tile:** for 30 days after `updated`, the review's tile on /writing and the home page gets a refresh
    badge, explained by the legend in the All reviews heading. It drops off at the first deploy after that.
 7. **Refresh the images:** `npm run scorecard -- <slug>` and `npm run og`, so the share card and link preview show
    the new scores. On X, quote-post your original post with the update.
