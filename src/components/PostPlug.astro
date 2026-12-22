@@ -101,11 +101,11 @@ const { name, line, more, button, logo, brand } = await plugFor(slug);
     min-width: 0;
   }
   .plug-name {
-    font: 700 15px/1.2 var(--font-display);
+    font: 700 var(--type-heading)/1.2 var(--font-display);
     color: var(--fg);
   }
   .plug-blurb {
-    font-size: 12.5px;
+    font-size: var(--type-body);
     line-height: 1.5;
     color: var(--muted);
   }
@@ -115,12 +115,12 @@ const { name, line, more, button, logo, brand } = await plugFor(slug);
   }
   /* a launch's line is just the price: small mono, like the dates in the lists */
   .plug:has(.plug-icon) .plug-blurb {
-    font: 400 11px/1.4 var(--font-mono);
+    font: 400 var(--type-meta)/1.4 var(--font-mono);
   }
   /* one row on every screen: icon, name and price, then the button; a long project blurb may wrap under it */
   .plug-get {
     flex: none;
-    font: 500 12px/1 var(--font-mono);
+    font: 500 var(--type-row)/1 var(--font-mono);
     color: var(--accent);
     border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     padding-bottom: 3px;

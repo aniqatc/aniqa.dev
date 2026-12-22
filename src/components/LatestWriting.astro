@@ -75,7 +75,7 @@ const isReview = latest?.kind === 'review';
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font: 500 12px/1.4 var(--font-mono);
+    font: 500 var(--type-row)/1.4 var(--font-mono);
     color: var(--fg);
     transition: color 0.2s;
   }
@@ -113,7 +113,7 @@ const isReview = latest?.kind === 'review';
     padding: 0 9px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    font: 500 9px/1 var(--font-mono);
+    font: 500 var(--type-pill)/1 var(--font-mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -128,7 +128,7 @@ const isReview = latest?.kind === 'review';
     line-clamp: 2;
     overflow: hidden;
     max-width: 44ch;
-    font-size: 12.5px;
+    font-size: var(--type-body);
     line-height: 1.5;
     color: var(--muted);
   }

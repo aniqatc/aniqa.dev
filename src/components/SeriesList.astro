@@ -56,14 +56,14 @@ const { post, parts } = Astro.props;
     display: flex;
     gap: 12px;
     padding: 6px 0;
-    font-size: 14px;
+    font-size: var(--type-body);
     line-height: 1.45;
     color: var(--muted);
   }
   .series-number {
     flex: none;
     width: 20px;
-    font: 500 11px/1.9 var(--font-mono);
+    font: 500 var(--type-meta)/1.9 var(--font-mono);
   }
   .series-title a {
     color: var(--body);
@@ -93,6 +93,6 @@ const { post, parts } = Astro.props;
     color: var(--accent);
   }
   .series-note {
-    font: 400 11px/1 var(--font-mono);
+    font: 400 var(--type-meta)/1 var(--font-mono);
   }
 </style>

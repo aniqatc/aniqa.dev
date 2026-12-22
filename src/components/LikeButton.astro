@@ -59,7 +59,7 @@ const HEART =
     background: none;
     color: var(--muted);
     cursor: pointer;
-    font: 500 10.5px/1 var(--font-mono);
+    font: 500 var(--type-meta)/1 var(--font-mono);
     font-variant-numeric: tabular-nums;
     -webkit-tap-highlight-color: transparent;
   }
@@ -130,7 +130,7 @@ const HEART =
     border: 1px solid color-mix(in srgb, var(--heart) 45%, var(--line));
     border-radius: 999px;
     color: var(--fg);
-    font-size: 10.5px;
+    font-size: var(--type-meta);
     transition:
       border-color 0.2s,
       background-color 0.2s;
@@ -139,7 +139,7 @@ const HEART =
     stroke: var(--heart);
   }
   .like-lg .like-word {
-    font-size: 10px;
+    font-size: var(--type-meta);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -183,7 +183,7 @@ const HEART =
     position: fixed;
     z-index: 61;
     pointer-events: none;
-    font: 500 11px/1 var(--font-mono);
+    font: 500 var(--type-meta)/1 var(--font-mono);
     color: var(--heart);
     white-space: nowrap;
     animation: like-rise 0.9s ease-out forwards;

@@ -82,7 +82,7 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
   }
   li b {
     display: block;
-    font: 500 12px/1.4 var(--font-mono);
+    font: 500 var(--type-row)/1.4 var(--font-mono);
     color: var(--fg);
   }
   /* ---------- Highlighted item: accent title, then a status pill like the spotlight's "Out now" ---------- */
@@ -105,7 +105,7 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
     border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent) 12%, transparent);
-    font: 500 9px/1 var(--font-mono);
+    font: 500 var(--type-pill)/1 var(--font-mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
@@ -115,7 +115,7 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
   li > div > span {
     display: block;
     margin-top: 2px;
-    font-size: 12.5px;
+    font-size: var(--type-body);
     line-height: 1.5;
     color: var(--muted);
     max-width: 44ch;
