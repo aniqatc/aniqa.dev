@@ -526,27 +526,6 @@ footer .wrap {
 footer a:hover {
   color: var(--accent);
 }
-/* © and RSS on the left (on phones, they move under the buttons: see the end of this file) */
-.footer-start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-}
-/* the dot between the name and RSS: even space on both sides (the markup has no spaces, so nothing collapses) */
-.footer-sep {
-  margin: 0 0.6em;
-  color: var(--muted);
-}
-.footer-rss {
-  font: inherit;
-  color: var(--fg);
-  border-bottom: 1px solid var(--line);
-}
-.footer-rss:hover {
-  border-color: var(--accent);
-}
-
 @media (max-width: 860px) {
   .facts {
     --cols: 2;
@@ -559,13 +538,10 @@ footer a:hover {
   }
 }
 @media (max-width: 520px) {
-  /* phone footer: the links in one centered row, with © and RSS under them */
+  /* phone footer: the links in one centered row, with © under them */
   footer .wrap {
     justify-content: center;
     gap: 16px 8px;
-  }
-  .footer-start {
-    display: contents;
   }
   .footer-copyright {
     flex-basis: 100%;
