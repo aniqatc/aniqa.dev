@@ -26,7 +26,8 @@
   --type-page-title: clamp(44px, 6vw, 72px); /* the big h1 of the home page, Writing and the Lab */
   --type-lede: 17px; /* the sentence under a title */
   --type-heading: 16px; /* a small title inside a page: "See the lab", the next entry */
-  --type-body: 12.5px; /* sentences: blurbs, notes, reviews */
+  --type-reading: 13.5px; /* longer text: the notes, posts and reviews */
+  --type-body: 12.5px; /* a line or two: blurbs, captions */
   --type-row: 12px; /* names in a list and the facts on an entry's page, in mono */
   --type-meta: 10px; /* small mono: labels, dates, numbers, types */
   --type-pill: 9px; /* the smallest: words inside a pill */
