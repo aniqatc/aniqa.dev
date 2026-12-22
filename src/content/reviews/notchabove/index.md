@@ -81,31 +81,22 @@ Finding Bombay was such a pleasant surprise. Instead of opening my phone for Tik
 
 ## What I didn't use
 
-1. **Window management.** ![The windows panel: buttons to snap the front window to the left or right half, top or bottom, full screen, centred, onto another display or back, and a Laptop only desk layout with a Save current button](./windows.png 'note: Snapping windows and saving desk layouts') I don't really manage windows anyway.
+1. **Window management.** ![The windows panel: buttons to snap the front window to the left or right half, top or bottom, full screen, centred, onto another display or back, and a Laptop only desk layout with a Save current button](./windows.png 'note: Snapping windows and saving desk layouts') I don't really manage my windows. My desktop has enough space that I haven't needed it.
 2. **Music.** Controls and lyrics in the notch ![The lyrics view in the notch, the lines blurred, with a husky companion peeking up from the bottom and singing along](./music-lyrics-husky.png 'note: Lyrics in the notch, with the husky singing along (the words blurred)') are super cool, but for my work laptop, a quick
    play and pause is good enough.
 3. **Todos.** ![The todo panel: a task to take screenshots of notchabove.xyz with a 3:07 PM reminder, and writing this review done today](./todo.png 'note: The todo list, reminding me to take these screenshots') Glad it's there, but work keeps me on Linear and my personal tasks live on my phone.
-4. **Tools.** ![The calculator in Tools: 95,000 + 346,000 = 441,000, with a Copy button](./calculator.png 'note: The calculator in Tools') Handy for quick exchange rates _(they're up to 12 hours old)_. I like that
-   conversions get their own space, whereas Raycast folds them into its search.
-5. **Sales.** ![Sales settings: a Dodo Payments API key and mode, and new-sale alerts that show in the notch](./settings-sales.png 'note: Sales from Dodo Payments, with alerts in the notch') Not for me yet, but if I ever become an indie builder, a notification for every sale
-   must be a nice dopamine hit.
-6. **Games.** ![The games: Dragon Flap, Stack, 404 Run, Sky Hop and Treat Catch, each with a best score of 0](./settings-games.png 'note: Five games, all still at a best score of 0') I've been busy with my pet, but as a gamer, I'll reach for these once I'm bored
-   enough.
+4. **Tools.** ![The calculator in Tools: 95,000 + 346,000 = 441,000, with a Copy button](./calculator.png 'note: The calculator in Tools') Handy for quick maths or exchange rates _(they're up to 12 hours old)_. I like that conversions get their own space, since Raycast folds them into its search.
+5. **Sales.** ![Sales settings: a Dodo Payments API key and mode, and new-sale alerts that show in the notch](./settings-sales.png 'note: Sales from Dodo Payments, with alerts in the notch') Not for me yet, but if I ever become an indie builder, a notification for every sale must be a nice dopamine hit.
+6. **Games.** ![The games: Dragon Flap, Stack, 404 Run, Sky Hop and Treat Catch, each with a best score of 0](./settings-games.png 'note: Five games, all still at a best score of 0') I've been busy with my pet, but as an avid gamer, I know I'll reach for these when I finally get a day to be bored.
 7. **Affirmations.** ![The affirmation panel: "Keep going. You're closer than it feels.", shown every 2 hours, with Show now and Another buttons and a box to write your own](./affirmations.png 'note: An affirmation, shown every 2 hours') Nice for a little encouragement throughout the day, but personally, I'd
    rather not add the noise.
 
 ## Small ideas
 
-1. Show usage for more than one account. I'd love to see my AI agent usage across accounts, like my personal and work
-   Claude accounts, side by side. `Shipped in 1.3.7`
-2. Save notes as Markdown files. Right now they stay inside NotchAbove and save to a JSON file, so I don't use them. I take notes in Obsidian, like so many people with Markdown editors. Having
-   these land as Markdown files in my own notes would be awesome, and they'd sync to my phone and iPad. Syntax
-   highlighting for code snippets would be nice too. `Shipped in 1.3.7` ![A note titled Hello world from NotchAbove with a JavaScript code block, a language dropdown, a Copy button, console.log("Hello World from notchabove!"), and dictate, code, copy and delete buttons](./notes-code.png 'note: Code blocks with syntax highlighting and a language picker')
-3. Give water its own tab. I don't use Pomodoro, so I'd rather have water on its own, or in a Health tab that
-   combines it with the eye breaks. `Shipped in 1.3.7` ![Change what you drink from: Glass 8 a day, Mug 6, 17 oz 4, 25 oz 3, 34 oz 2 selected, 41 oz 2, Tumbler or Classic bottle, each tap 5.1, 6.8, 8.5 selected or 10 oz, 2 bottles a day, 68 oz a day suggested](./water-bottle.png 'note: A 34 oz tumbler, 8.5 oz a tap, two a day, 68 oz suggested')
-4. Add app management. An uninstaller, a cache cleaner and app updates are what I'm missing since deleting Vorssaint,
-   but they weren't worth keeping it around for. I'll either find a standalone tool or it'd be cool to see them here,
-   but it's not a must. `Shipped in 1.3.7` ![The App management panel on the Apps tab: a Find an app search, and 1Password, Arc, Bruno and ChatGPT with their versions, plus 39 apps · choose one to review its files, with Caches and Updates tabs](./app-management.png 'note: Apps, Caches and Updates, with a search to review an app and its files')
+1. Show usage for more than one account. I'd love to see my personal and work Claude accounts side by side. `Shipped in 1.3.7`
+2. Save notes as Markdown files. Right now they stay inside NotchAbove, so I don't use them. I take notes in Obsidian, and so many people use Markdown editors. Having these land in my own notes would be awesome, and they'd sync to my phone and iPad too. Syntax highlighting for code snippets would also be nice to have. `Shipped in 1.3.7` ![A note titled Hello world from NotchAbove with a JavaScript code block, a language dropdown, a Copy button, console.log("Hello World from notchabove!"), and dictate, code, copy and delete buttons](./notes-code.png 'note: Code blocks with syntax highlighting and a language picker')
+3. Give water its own tab. I don't use Pomodoro, so I'd rather have water on its own, or in a Health tab with the eye breaks. `Shipped in 1.3.7` ![Change what you drink from: Glass 8 a day, Mug 6, 17 oz 4, 25 oz 3, 34 oz 2 selected, 41 oz 2, Tumbler or Classic bottle, each tap 5.1, 6.8, 8.5 selected or 10 oz, 2 bottles a day, 68 oz a day suggested](./water-bottle.png 'note: A 34 oz tumbler, 8.5 oz a tap, two a day, 68 oz suggested')
+4. Add app management. An uninstaller, a cache cleaner and app updates are what I miss from Vorssaint, but they weren't worth keeping it for. It'd be cool to see them here, but it's not a must. `Shipped in 1.3.7` ![The App management panel on the Apps tab: a Find an app search, and 1Password, Arc, Bruno and ChatGPT with their versions, plus 39 apps · choose one to review its files, with Caches and Updates tabs](./app-management.png 'note: Apps, Caches and Updates, with a search to review an app and its files')
 
 ## Who it's for
 
