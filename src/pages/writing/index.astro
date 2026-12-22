@@ -24,12 +24,11 @@ const fullDay = (date: string) =>
       <p class="lede">Notes on building things, and reviews of apps by other solo makers.</p>
     </header>
 
-    {/* ---------- posts: the same rows as the reviews, newest first ---------- */}
-    <section class="writing-section" id="posts" aria-labelledby="posts-h">
-      <h2 class="label writing-list-head" id="posts-h">Posts</h2>
-      {posts.length === 0 && <p class="writing-empty">The first post is on its way.</p>}
-      {
-        posts.length > 0 && (
+    {/* ---------- posts: the same rows as the reviews, newest first. No posts yet: no section ---------- */}
+    {
+      posts.length > 0 && (
+        <section class="writing-section" id="posts" aria-labelledby="posts-h">
+          <h2 class="label writing-list-head" id="posts-h">Posts</h2>
           <ol class="writing-rows">
             {posts.map((post) => (
               <li>
@@ -40,9 +39,9 @@ const fullDay = (date: string) =>
               </li>
             ))}
           </ol>
-        )
-      }
-    </section>
+        </section>
+      )
+    }
 
     {/* ---------- app reviews: the same rows, each with its app's icon ---------- */}
     {
@@ -121,10 +120,6 @@ const fullDay = (date: string) =>
   }
   .writing-section > .writing-list-head {
     margin-bottom: -18px; /* sit on the list, not the section's gap */
-  }
-  .writing-empty {
-    margin: 0;
-    color: var(--muted);
   }
 
   /* ---------- a row: the name on the left, the day on the right, a hairline under each ---------- */
