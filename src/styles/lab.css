@@ -27,7 +27,7 @@
 .lab-top > div {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 .lab-top .lede {
   color: var(--muted);
@@ -41,9 +41,10 @@
   column-gap: 16px;
   align-items: center;
 }
+/* the only lines in the list: one under each year. The entries below it are set apart by space alone */
 .year {
-  margin: 0;
-  padding: 40px 4px 10px;
+  margin: 0 0 6px;
+  padding: 34px 4px 10px;
   border-bottom: 1px solid var(--rule);
   transition: border-color 0.6s;
 }
@@ -56,9 +57,8 @@
   padding: 0;
 }
 .row {
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 4px;
-  border-bottom: 1px solid var(--line);
   transition:
     background 0.2s,
     padding 0.25s;
@@ -179,8 +179,4 @@
     grid-template-columns: 1.4rem minmax(0, 1fr) auto 2.6rem;
     column-gap: 10px;
   }
-  .row .t {
-    font-size: 13px;
-  }
-
 }
