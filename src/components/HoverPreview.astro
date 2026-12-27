@@ -1,5 +1,6 @@
 ---
-// One floating card for the lab archive: the hovered row's screenshot and caption.
+// One floating card for a list (the lab archive, /writing): the hovered row's screenshot and caption. The list has
+// data-previews, and each row a data-slug, its picture in data-preview, and its caption in data-t and data-u.
 // Each row carries a small WebP of its screenshot in data-preview; hover-preview.ts only loads them once
 // someone first hovers the archive, so the page stays light.
 // An entry that isn't a website (no live site, with a sketch.astro) shows its sketch itself instead, running,
@@ -7,15 +8,16 @@
 // can't be reached. Its screenshots and sketches are stacked layers, so moving to another row crossfades between
 // them (follow-card.css).
 import '../styles/follow-card.css';
+import '../styles/hover-preview.css';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import '../styles/demo.css';
 import type { LabEntry } from '../lib/projects';
 
 interface Props {
-  entries: LabEntry[];
+  entries?: LabEntry[]; // the lab's entries, for the ones that show their sketch
 }
 
-const { entries } = Astro.props;
+const { entries = [] } = Astro.props;
 const sketches = import.meta.glob<{ default: AstroComponentFactory }>(
   '../content/experiments/*/sketch.astro',
   {

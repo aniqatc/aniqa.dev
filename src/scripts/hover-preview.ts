@@ -1,14 +1,16 @@
-// Lab archive: a floating preview follows the cursor over the rows. Mouse only;
-// on touch screens the rows are plain links and the preview stays hidden (see the hover: none rule in lab.css).
+// The lab archive and /writing: a floating preview follows the cursor over the rows. Mouse only;
+// on touch screens the rows are plain links and the preview stays hidden (see the hover: none rule in hover-preview.css).
 // The motion (trailing, tilt, pop in and out) is shared with Selected work's preview, in follow-card.ts.
 import { crossfade, followCard } from './follow-card';
 import { onPage } from './page';
 
+const ROW = '[data-t]';
+
 // Initialize the hover preview functionality when the page is ready.
 onPage(() => {
   const tip = document.querySelector<HTMLElement>('.tip');
-  const archive = document.querySelector<HTMLElement>('.archive');
-  if (!tip || !archive) return;
+  const list = document.querySelector<HTMLElement>('[data-previews]');
+  if (!tip || !list) return;
 
   const media = tip.querySelector<HTMLElement>('.tip-media')!;
   const images = [...tip.querySelectorAll<HTMLImageElement>('.tip-image')];
@@ -38,6 +40,10 @@ onPage(() => {
     shown = 1 - shown;
     const next = images[shown];
     next.src = src;
+    // an app's capture gets a wallpaper in its brand colour behind it (hover-preview.css)
+    if (row.dataset.frame) next.dataset.frame = row.dataset.frame;
+    else delete next.dataset.frame;
+    next.style.setProperty('--brand', row.dataset.brand ?? '');
     next
       .decode()
       .catch(() => {})
@@ -50,27 +56,27 @@ onPage(() => {
   const loadAll = () => {
     if (loaded) return;
     loaded = true;
-    archive.querySelectorAll<HTMLElement>('.row[data-preview]').forEach((row) => {
+    list.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
       new Image().src = row.dataset.preview!;
     });
   };
 
   // Event listeners for the archive rows to handle hover and pointer movements.
-  archive.addEventListener('pointerover', (ev) => {
+  list.addEventListener('pointerover', (ev) => {
     if (ev.pointerType !== 'mouse') return;
-    const row = (ev.target as Element).closest<HTMLElement>('.row');
+    const row = (ev.target as Element).closest<HTMLElement>(ROW);
     if (!row) return;
     loadAll();
     fill(row);
     // shown at the cursor itself, so it can't flash where it was last
     card.show(ev.clientX, ev.clientY);
   });
-  archive.addEventListener('pointermove', (ev) => {
+  list.addEventListener('pointermove', (ev) => {
     if (ev.pointerType === 'mouse') card.move(ev.clientX, ev.clientY);
   });
-  archive.addEventListener('pointerout', (ev) => {
+  list.addEventListener('pointerout', (ev) => {
     const to = ev.relatedTarget as Element | null;
-    if (!to?.closest('.row')) card.hide();
+    if (!to?.closest(ROW)) card.hide();
   });
   // Stop the animation frame when the page is unloaded or the component is destroyed.
   return () => card.stop();

@@ -4,12 +4,20 @@
 // and reviews (SignupRow.astro). Every row is the same: the name on the left, the day on the right, a hairline between rows.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import HoverPreview from '../../components/HoverPreview.astro';
 import SignupRow from '../../components/SignupRow.astro';
 import { getReviews, logoFor, reviewHref } from '../../lib/reviews';
 import { getPosts } from '../../lib/writing';
+import { postPreview, reviewPreview } from '../../lib/writing-previews';
 
 const posts = await getPosts();
 const reviews = (await getReviews()).reverse(); // newest first
+
+// what each row's hover preview shows (none for a row without a picture)
+const previews = new Map([
+  ...(await Promise.all(posts.map(async (post) => [post.id, await postPreview(post)] as const))),
+  ...(await Promise.all(reviews.map(async (review) => [review.id, await reviewPreview(review)] as const))),
+]);
 
 // "Dec 24, 2026": the same day format for posts and reviews
 const fullDay = (date: string) =>
@@ -17,7 +25,7 @@ const fullDay = (date: string) =>
 ---
 
 <Base mode="writing" title="Writing" description="Aniqa writes about building things, and reviews apps made by indie makers.">
-  <main class="wrap writing">
+  <main class="wrap writing" data-previews>
     {/* ---------- the top: the name and one line ---------- */}
     <header class="writing-top">
       <h1>Writing<span class="dot">.</span></h1>
@@ -32,7 +40,7 @@ const fullDay = (date: string) =>
           <ol class="writing-rows">
             {posts.map((post) => (
               <li>
-                <a class="writing-row" href={`/writing/${post.id}`}>
+                <a class="writing-row" href={`/writing/${post.id}`} {...previews.get(post.id)}>
                   <span class="writing-row-title">{post.data.title}</span>
                   <span class="writing-row-date">{fullDay(post.data.date)}</span>
                 </a>
@@ -53,7 +61,7 @@ const fullDay = (date: string) =>
               const logo = logoFor(review);
               return (
                 <li>
-                  <a class="writing-row" href={reviewHref(review)}>
+                  <a class="writing-row" href={reviewHref(review)} {...previews.get(review.id)}>
                     <span class="writing-row-app">
                       <span class="writing-row-icon" style={`--brand:${review.data.brand}`} aria-hidden="true">
                         {logo ? <Image src={logo} alt="" widths={[56, 112]} sizes="28px" /> : review.data.app.charAt(0)}
@@ -73,6 +81,7 @@ const fullDay = (date: string) =>
     {/* ---------- the call to action: new posts and reviews by email ---------- */}
     <SignupRow />
   </main>
+  <HoverPreview />
 </Base>
 
 <style>
