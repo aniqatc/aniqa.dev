@@ -7,19 +7,23 @@ import SignupRow from '../components/SignupRow.astro';
 import { SHIPPED } from '../lib/now';
 import { getImage } from 'astro:assets';
 import { getLab, real } from '../lib/projects';
-import { screenshotFor } from '../lib/screenshots';
+import { folderPictureFor } from '../lib/screenshots';
 
-// The Lab row: a folder with two lab screenshots peeking out, tinted mint so they sit on the dark page.
-// Picked by hand (back page, then front) so both are bright by day; change the slugs to swap them.
-const FOLDER_PAGES = ['x-garden', 'our-street'];
+// The Lab row: a folder with the two newest lab entries peeking out, tinted mint so they sit on the dark page
+const FOLDER_PAGES = 2;
 const labEntries = real(await getLab());
-const folderImages = await Promise.all(
-  FOLDER_PAGES.map((slug) => {
-    const image = screenshotFor(labEntries.find((entry) => entry.id === slug)!);
-    if (!image) throw new Error(`The home page's lab folder needs a screenshot for "${slug}"`);
-    return getImage({ src: image, width: 240, format: 'webp' });
-  }),
-);
+const newestWithPictures = [...labEntries]
+  .reverse()
+  .filter((entry) => folderPictureFor(entry))
+  .slice(0, FOLDER_PAGES);
+// back page first, so the newest entry is drawn last and sits in front
+const folderImages = (
+  await Promise.all(
+    newestWithPictures.map((entry) =>
+      getImage({ src: folderPictureFor(entry)!, width: 240, format: 'webp' }),
+    ),
+  )
+).reverse();
 ---
 
 {/* Home: just the intro, centred on the page: Shipped (with Selected work), Building, Writing, and the Lab row
@@ -31,8 +35,7 @@ const folderImages = await Promise.all(
         Aniqa<span class="dot">.</span>
       </h1>
       <p class="lede">
-        I started building to see how things work.
-        <br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
+        I started building to see how things work.<br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
       </p>
       <p class="intro-role label">Software engineer in New York</p>
       <dl class="intro-list">
