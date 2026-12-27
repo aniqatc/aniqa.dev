@@ -3,6 +3,7 @@ title: Our Street
 type: Interactive
 stack: Canvas / JS
 released: 2026-11
+updated: 2026-12-25
 hint: Drag the timeline · tap a tree
 screenshotAlt: 'Our Street in autumn: an isometric street with townhouses, a clubhouse, parked cars, a wood in fall colours and a family pushing a stroller, above a timeline set to November 2026 and Season, Time, Wind and Weather controls.'
 summary: Two and a half years of walks down our street, painted as one isometric scene where the seasons turn and our family grows from two to three.
@@ -15,3 +16,5 @@ I built it with Claude Fable 5.2 from real street-level and aerial photos of our
 It starts in May 2024, when we first moved in. Scrub to June 2026 and look out for blue balloons. That's when our son shows up and turns us into a family of three. He starts off in a blue swaddle, then moves into a stroller.
 
 The seasons ripple out from wherever we are on the road, and our outfits change with the weather. Time of day washes over the whole scene too, with longer shadows at dawn and dusk and the lamps and windows lighting up at night.
+
+**Update, December 25:** I made an expanded version of Our Street for the holidays, at [street.aniqa.dev](https://street.aniqa.dev). It has a winter, Christmassy theme with snow and lights, and you can tap the buildings to play songs. Now it's our own countdown to 2027.

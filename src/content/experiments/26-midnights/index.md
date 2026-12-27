@@ -11,8 +11,8 @@ summary: An elevator that rides through New Year's Eve. The doors open on 26 pla
 
 ## Notes
 
-Our Street is very personal, so I wanted to make something for New Year's that anyone could enjoy and share. On New Year's Eve, midnight happens somewhere new all day long, and an elevator felt like a fun way to get from one to the next.
+I already made a New Year's countdown for [Our Street](https://street.aniqa.dev), but that one is very personal, so I wanted to make something anyone could enjoy and share. On New Year's Eve, midnight happens somewhere new all day long, and an elevator felt like a fun way to get from one to the next.
 
-I built it with Claude. There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half hour, and I had every place made twice: painted and in pixels. I was picky about the details. The landmarks are where they really are, nothing is flat, and the elevator changes color to match each place.
+I built it with Claude Opus 5.6. There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half hour, and I had every place made twice: painted and in pixels. I was picky about the details. The landmarks are where they really are, nothing is flat, and the elevator changes color to match each place.
 
 Drag the slider to watch a place go from day to night, tap the picture for fireworks, or hit Ride all to see all 26 midnights in a row. If you're in New York, the first one is at 5 AM on New Year's Eve.
