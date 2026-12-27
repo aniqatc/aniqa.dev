@@ -93,7 +93,7 @@ body:has(.pf) > main {
   transform: translateY(-2px);
 }
 
-/* ---------- Lab row: a fanned stack of the newest lab screenshots beside "See the lab" ---------- */
+/* ---------- Lab row: a folder with two lab screenshots beside "See the lab" ---------- */
 .lab-row {
   align-items: center;
 }
@@ -102,7 +102,7 @@ body:has(.pf) > main {
   align-items: center;
   gap: 20px;
 }
-/* a folder with the two newest lab pages peeking out of the top */
+/* a folder with two lab pages (picked in index.astro) peeking out of the top */
 .lab-folder {
   position: relative;
   flex: none;
@@ -152,7 +152,7 @@ body:has(.pf) > main {
 .lab-folder-page:nth-child(1) img {
   filter: grayscale(1) invert(1) brightness(0.42) sepia(1) hue-rotate(140deg) saturate(1.2);
 }
-/* the front page: the newest entry, brighter, with a light edge and a shadow on the page behind */
+/* the front page: brighter, with a light edge and a shadow on the page behind */
 .lab-folder-page:nth-child(2) {
   left: 32px;
   top: 8px;

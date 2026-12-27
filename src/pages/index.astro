@@ -9,20 +9,17 @@ import { getImage } from 'astro:assets';
 import { getLab, real } from '../lib/projects';
 import { screenshotFor } from '../lib/screenshots';
 
-// The Lab row: a folder with the two newest lab screenshots peeking out, tinted mint so they sit on the dark page
-const FOLDER_PAGES = 2;
+// The Lab row: a folder with two lab screenshots peeking out, tinted mint so they sit on the dark page.
+// Picked by hand (back page, then front) so both are bright by day; change the slugs to swap them.
+const FOLDER_PAGES = ['x-garden', 'our-street'];
 const labEntries = real(await getLab());
-const newestWithScreenshots = [...labEntries]
-  .reverse()
-  .filter((entry) => screenshotFor(entry))
-  .slice(0, FOLDER_PAGES);
-// back page first, so the newest entry is drawn last and sits in front
-const folderImages = (
-  await Promise.all(
-    newestWithScreenshots.map((entry) => getImage({ src: screenshotFor(entry)!, width: 240, format: 'webp' })),
-  )
-).reverse();
-
+const folderImages = await Promise.all(
+  FOLDER_PAGES.map((slug) => {
+    const image = screenshotFor(labEntries.find((entry) => entry.id === slug)!);
+    if (!image) throw new Error(`The home page's lab folder needs a screenshot for "${slug}"`);
+    return getImage({ src: image, width: 240, format: 'webp' });
+  }),
+);
 ---
 
 {/* Home: just the intro, centred on the page: Shipped (with Selected work), Building, Writing, and the Lab row
@@ -34,7 +31,8 @@ const folderImages = (
         Aniqa<span class="dot">.</span>
       </h1>
       <p class="lede">
-        I started building to see how things work.<br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
+        I started building to see how things work.
+        <br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
       </p>
       <p class="intro-role label">Software engineer in New York</p>
       <dl class="intro-list">
