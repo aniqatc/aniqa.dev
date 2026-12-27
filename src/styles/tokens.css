@@ -6,7 +6,7 @@
   --icon-ring: color-mix(in srgb, var(--fg) 14%, transparent);
   /* --pop is the accent on dark pages and on the pet; --pop-lab is the same hue darkened for text on the light lab */
   --pop: #79d3e6;
-  --pop-lab: #177282; /* lagoon */
+  --pop-lab: #0b5c6b; /* lagoon */
   --pet: var(--pop);
   /* darker shades of the pet for its wings, leaves, stems and stripes; they follow --pop */
   --pet-shade: color-mix(in oklab, var(--pet) 86%, #000);
@@ -49,12 +49,12 @@
 }
 
 :root[data-mode='lab'] {
-  --bg: #f1efea;
-  --surface: #e7e4dc;
-  --line: #d6d2c8;
-  --fg: #1b1a20;
-  --body: #34323a;
-  --muted: #6a6571;
+  --bg: #e9e5dc;
+  --surface: #f5f2ec;
+  --line: #c4bdaf;
+  --fg: #17151c;
+  --body: #2b2830;
+  --muted: #58525c;
   --accent: var(--pop-lab);
   --pet-line: var(--ink);
   --rule: var(--fg);
@@ -77,12 +77,12 @@
   color-scheme: dark;
 }
 :root[data-theme='day'] {
-  --bg: #f1efea;
-  --surface: #e7e4dc;
-  --line: #d6d2c8;
-  --fg: #1b1a20;
-  --body: #34323a;
-  --muted: #6a6571;
+  --bg: #e9e5dc;
+  --surface: #f5f2ec;
+  --line: #c4bdaf;
+  --fg: #17151c;
+  --body: #2b2830;
+  --muted: #58525c;
   --accent: var(--pop-lab);
   --pet-line: var(--ink);
   --rule: var(--fg);
@@ -93,12 +93,12 @@
    street never gets turned dark; a stage made for both moods (themes: true) follows the site and gets
    .night and the night colours above. ---------- */
 .stage:not(.night) {
-  --bg: #f1efea;
-  --surface: #e7e4dc;
-  --line: #d6d2c8;
-  --fg: #1b1a20;
-  --body: #34323a;
-  --muted: #6a6571;
+  --bg: #e9e5dc;
+  --surface: #f5f2ec;
+  --line: #c4bdaf;
+  --fg: #17151c;
+  --body: #2b2830;
+  --muted: #58525c;
   --accent: var(--pop-lab);
   color-scheme: light;
 }
