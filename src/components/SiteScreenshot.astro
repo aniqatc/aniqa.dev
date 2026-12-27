@@ -1,16 +1,18 @@
 ---
 // A case study's or lab note's screenshot in a small browser frame; the whole thing opens the live site.
-// The image is src/content/<collection>/<slug>/screenshot.png, made by `npm run screenshots`.
+// The image is src/content/<collection>/<slug>/screenshot.png, made by `npm run screenshots`. A lab note with a
+// `clip` plays it in the frame instead, like a GIF, with the screenshot as its first picture.
 import { Image } from 'astro:assets';
+import LoopingClips from './LoopingClips.astro';
 import { screenshotFor } from '../lib/screenshots';
 
 interface Props {
   /** a project, lab entry or review: anything with a screenshot.png in its folder */
-  entry: { collection: string; id: string; data: { live?: string; screenshotAlt?: string } };
+  entry: { collection: string; id: string; data: { live?: string; screenshotAlt?: string; clip?: string } };
 }
 
 const { entry } = Astro.props;
-const { live, screenshotAlt } = entry.data;
+const { live, screenshotAlt, clip } = entry.data;
 const screenshot = screenshotFor(entry);
 // a missing screenshot, alt text or live link fails the build
 if (!screenshot) throw new Error(`${entry.id}: no screenshot.png; run npm run screenshots -- ${entry.id}`);
@@ -31,7 +33,7 @@ const address = live.replace(/^https?:\/\//, '').replace(/^www\./, '');
       </span>
       <span class="screenshot-address label">{address}</span>
     </span>
-    <span class="screenshot-view">
+    <span class:list={['screenshot-view', { 'picture-clip': clip }]} data-clip={clip}>
       <Image
         class="screenshot-image"
         src={screenshot}
@@ -48,3 +50,4 @@ const address = live.replace(/^https?:\/\//, '').replace(/^www\./, '');
     </a>
   </figcaption>
 </figure>
+{clip && <LoopingClips />}

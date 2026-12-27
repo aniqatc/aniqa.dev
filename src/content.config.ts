@@ -60,6 +60,12 @@ const experiments = defineCollection({
     // a "Before you start" box above the figure, for something the reader needs to know first
     // ("Made for a mouse", "The live site is down"). Use it rarely.
     headsUp: z.string().optional(),
+    // a lab note that's better in motion: a clip in public/ (/lab/<slug>/clip.mp4) that loops in its browser frame,
+    // with screenshot.png as its first picture
+    clip: z
+      .string()
+      .regex(/^\/\S+\.(?:mp4|webm)$/, 'Use a path in public/, like /lab/my-entry/clip.mp4')
+      .optional(),
     v1: z.url().optional(), // the first version's full URL (a CodePen), shown as "v1 ↗" in Links
     favorite: z.boolean().default(false), // one of my favorites: pinned in the Favorites group at the top of the lab
     // a post's slug (src/content/writing/<slug>) with the full story; the entry ends with "How I made it →" to it.

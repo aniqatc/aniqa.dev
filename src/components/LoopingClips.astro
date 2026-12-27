@@ -2,7 +2,8 @@
 // Looping clips in an entry's text: an image titled "clip: /path/to/clip.mp4" in the Markdown (md-sections.mjs
 // wraps it in .picture-clip). In the browser, each becomes a muted, looping <video> that plays like a GIF, with
 // the image as its poster, and plays only while it's on screen. With reduced motion it stays still and gets
-// controls instead. Styles are in src/styles/pictures.css.
+// controls instead. Styles are in src/styles/pictures.css. A lab note's clip (SiteScreenshot.astro) is inside a link,
+// where controls can't be used, so with reduced motion it stays a picture.
 ---
 
 <script>
@@ -16,7 +17,7 @@
     // ---------- swap each poster image for its video ----------
     const videos = clips.flatMap((clip) => {
       const poster = clip.querySelector('img');
-      if (!poster || clip.querySelector('video')) return [];
+      if (!poster || clip.querySelector('video') || (stayStill && clip.closest('a'))) return [];
       const video = document.createElement('video');
       video.src = clip.dataset.clip!;
       video.poster = poster.currentSrc || poster.src;
