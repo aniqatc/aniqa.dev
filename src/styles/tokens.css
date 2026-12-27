@@ -49,12 +49,12 @@
 }
 
 :root[data-mode='lab'] {
-  --bg: #e9e5dc;
-  --surface: #f5f2ec;
-  --line: #c4bdaf;
+  --bg: #e0ddd6;
+  --surface: #d2cec4;
+  --line: #b8b3a8;
   --fg: #17151c;
   --body: #2b2830;
-  --muted: #58525c;
+  --muted: #544f59;
   --accent: var(--pop-lab);
   --pet-line: var(--ink);
   --rule: var(--fg);
@@ -77,12 +77,12 @@
   color-scheme: dark;
 }
 :root[data-theme='day'] {
-  --bg: #e9e5dc;
-  --surface: #f5f2ec;
-  --line: #c4bdaf;
+  --bg: #e0ddd6;
+  --surface: #d2cec4;
+  --line: #b8b3a8;
   --fg: #17151c;
   --body: #2b2830;
-  --muted: #58525c;
+  --muted: #544f59;
   --accent: var(--pop-lab);
   --pet-line: var(--ink);
   --rule: var(--fg);
@@ -93,12 +93,12 @@
    street never gets turned dark; a stage made for both moods (themes: true) follows the site and gets
    .night and the night colours above. ---------- */
 .stage:not(.night) {
-  --bg: #e9e5dc;
-  --surface: #f5f2ec;
-  --line: #c4bdaf;
+  --bg: #e0ddd6;
+  --surface: #d2cec4;
+  --line: #b8b3a8;
   --fg: #17151c;
   --body: #2b2830;
-  --muted: #58525c;
+  --muted: #544f59;
   --accent: var(--pop-lab);
   color-scheme: light;
 }
