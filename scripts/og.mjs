@@ -39,7 +39,7 @@ const FONTS = `
 // the same tokens as src/styles/tokens.css
 const THEMES = {
   portfolio: { bg: '#16151b', fg: '#ebe7f0', muted: '#9690a3', line: '#2e2b37', accent: '#79d3e6' },
-  lab: { bg: '#f1efea', fg: '#1b1a20', muted: '#6a6571', line: '#d6d2c8', accent: '#177282' },
+  lab: { bg: '#e0ddd6', fg: '#17151c', muted: '#544f59', line: '#b8b3a8', accent: '#0b5c6b' },
 };
 
 // ---------- HTML templates for cards and icons ----------
