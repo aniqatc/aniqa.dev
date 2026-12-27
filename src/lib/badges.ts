@@ -31,6 +31,12 @@ export function updatedSet(lab: LabEntry[], now = Date.now()) {
   );
 }
 
+// Returns the newest real entry's slug while it's still "New": the one row in the lab list with a New tag
+export function newestNew(lab: LabEntry[], now = Date.now()) {
+  const newest = lab.filter((e) => !e.data.example).at(-1);
+  return newest && isNew(newest.data.released, now) ? newest.id : undefined;
+}
+
 // Returns the badge for an entry based on its properties (Example beats New beats Updated)
 export function badgeFor(entry: LabEntry, updated: Set<string>, now = Date.now()): Badge | null {
   if (entry.data.example) return 'Example';

@@ -2,15 +2,18 @@
 import { getImage } from 'astro:assets';
 // A row in the lab directory: the entry's number, its name, what it is (its type) and its likes. Its links (Live,
 // Code) are on the entry's own page.
+import Badge from './Badge.astro';
 import LikeButton from './LikeButton.astro';
 import { pad, type LabEntry } from '../lib/projects';
 import { screenshotFor } from '../lib/screenshots';
 
 interface Props {
   entry: LabEntry;
+  /** the newest entry, with a New tag after its name */
+  isNew?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, isNew = false } = Astro.props;
 const { title, type, live } = entry.data;
 // the small screenshot the hover preview shows (hover-preview.ts)
 const screenshot = screenshotFor(entry);
@@ -28,6 +31,7 @@ const preview = screenshot ? await getImage({ src: screenshot, width: 600, forma
   <span class="n">{pad(entry.n)}</span>
   <span class="t">
     <a href={`/lab/${entry.id}`}>{title}</a>
+    {isNew && <Badge badge="New" />}
   </span>
   <span class="k">{type}</span>
   <LikeButton slug={entry.id} title={title} />

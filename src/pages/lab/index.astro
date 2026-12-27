@@ -4,9 +4,11 @@ import Base from '../../layouts/Base.astro';
 import HoverPreview from '../../components/HoverPreview.astro';
 import SignupRow from '../../components/SignupRow.astro';
 import LabRow from '../../components/LabRow.astro';
+import { newestNew } from '../../lib/badges';
 import { byYear, getLab } from '../../lib/projects';
 
 const lab = await getLab();
+const newest = newestNew(lab);
 ---
 
 <Base
@@ -30,7 +32,7 @@ const lab = await getLab();
           <h3 class="year label">{y}</h3>
           <ol>
             {entries.map((e) => (
-              <LabRow entry={e} />
+              <LabRow entry={e} isNew={e.id === newest} />
             ))}
           </ol>
         </>

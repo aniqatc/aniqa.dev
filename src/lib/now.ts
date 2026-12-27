@@ -26,10 +26,6 @@ export const SHIPPED: NowItem[] = [
 /** "Now building" in the portfolio intro */
 export const BUILDING: NowItem[] = [
   {
-    title: 'huckleberry.csv',
-    blurb: 'Turns a Huckleberry baby-tracker export into charts.',
-  },
-  {
     title: 'For Zayn',
     blurb: 'A little hub for everything I make for my son.',
     href: 'https://zayn.aniqa.dev',
