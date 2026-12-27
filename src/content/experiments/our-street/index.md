@@ -17,4 +17,4 @@ It starts in May 2024, when we first moved in. Scrub to June 2026 and look out f
 
 The seasons ripple out from wherever we are on the road, and our outfits change with the weather. Time of day washes over the whole scene too, with longer shadows at dawn and dusk and the lamps and windows lighting up at night.
 
-**Update, December 25:** I made an expanded version of Our Street for the holidays, at [street.aniqa.dev](https://street.aniqa.dev). It has a winter, Christmassy theme with snow and lights, and you can tap the buildings to play songs. Now it's our own countdown to 2027.
+**Update, December 25:** I made an expanded version of Our Street for the holidays, at [street.aniqa.dev](https://street.aniqa.dev). It now includes other places we've lived before, all with a winter, Christmassy theme with snow and lights, and you can tap the buildings to play songs. Now it's our own countdown to 2027.
