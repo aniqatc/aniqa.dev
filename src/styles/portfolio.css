@@ -128,13 +128,23 @@ body:has(.pf) > main {
   /* the lab is light, the home page is dark: greyscale, flipped dark, then tinted toward the mint accent */
   filter: grayscale(1) invert(1) brightness(0.75) sepia(1) hue-rotate(140deg) saturate(1.6);
 }
-/* ---------- by day (the visitor picked light with the header's button): the screenshots in their real colours,
-   with a quiet grey edge, a soft shadow and a light outline on the folder, in place of night's mint and ink ---------- */
-:root[data-theme='day'] .lab-folder-page img {
-  filter: none;
-}
+/* ---------- by day (the visitor picked light with the header's button): the same tint the other way round, the
+   pictures printed in the day accent on paper, with a soft shadow and a light outline on the folder ---------- */
 :root[data-theme='day'] .lab-folder-page {
-  border-color: var(--line);
+  background: var(--accent); /* the darkest parts of the picture; screen below lifts the rest toward white */
+  border-color: var(--accent);
+}
+:root[data-theme='day'] .lab-folder-page img {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+  mix-blend-mode: screen;
+}
+/* a wash of paper, so the whites aren't brighter than the page */
+:root[data-theme='day'] .lab-folder-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f3f0e9;
+  mix-blend-mode: multiply;
 }
 :root[data-theme='day'] .lab-folder-page:nth-child(2) {
   box-shadow: -4px 6px 14px -6px rgba(27, 26, 32, 0.25);
