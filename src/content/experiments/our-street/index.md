@@ -3,6 +3,7 @@ title: Our Street
 type: Interactive
 stack: Canvas / JS
 released: 2026-11
+releasedOrder: 2 # November 14, right after X Garden
 updated: 2026-12-25
 hint: Drag the timeline · tap a tree
 screenshotAlt: 'Our Street in autumn: an isometric street with townhouses, a clubhouse, parked cars, a wood in fall colours and a family pushing a stroller, above a timeline set to November 2026 and Season, Time, Wind and Weather controls.'
