@@ -14,6 +14,6 @@ summary: A Christmas tree made out of my X followers. Find your @handle to light
 
 I wanted to do something for everyone who made this year on X brighter, so I put them all on one tree. It's made entirely out of text. All 1,842 handles are the branches, the trunk says Merry Christmas over and over, and even the presents are wrapped in words.
 
-I built it on Christmas Eve with Claude and Cursor. The tree is stacked by interactions. The people I went back and forth with the most over the last few months are closest to the star, then come likes, and then everyone else. Everyone gets their own little note when they find their spot.
+I built it on Christmas Eve with Claude and Cursor. The tree is stacked by number of interactions. The people I went back and forth with the most over the last few months are closest to the star, then come likes, and then everyone else. Everyone gets their own little note when they find their spot.
 
 Search for your name or handle and a comet flies to your branch. You can also spin the tree, change the color of the lights, play some carols, or leave a gift underneath. If you're not on it yet, you can still join as a guest star.
