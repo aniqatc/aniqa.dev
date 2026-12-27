@@ -3,6 +3,7 @@ title: 26 Midnights
 type: Interactive
 stack: Canvas / JS
 released: 2026-12
+releasedOrder: 2 # right after X Christmas Tree
 live: midnight.aniqa.dev
 clip: /lab/26-midnights/clip.mp4
 screenshotAlt: '26 Midnights: an elevator open on Paris at midnight, with fireworks spelling 2027 over the Eiffel Tower, next to a panel with the countdown, a time-of-day slider and small round pictures of the 26 places.'
