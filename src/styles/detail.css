@@ -575,7 +575,7 @@ body.fs-lock {
 .sec .taped-note {
   position: relative;
   max-width: 400px;
-  margin: 58px auto 26px;
+  margin: 48px auto 26px;
   padding: 34px 30px 28px;
   color: #1d2440;
   text-align: center;
@@ -614,16 +614,16 @@ body.fs-lock {
     0.6% 33%
   );
 }
-/* the tape */
-.sec .taped-note::after {
+/* the tape, a strip across each top corner */
+.sec .taped-note::after,
+.sec .taped-note > p:first-of-type::before {
   content: '';
   position: absolute;
-  left: 50%;
-  top: -13px;
-  width: 104px;
-  height: 27px;
-  translate: -50% 0;
-  rotate: 2.5deg;
+  top: 0;
+  left: -26px;
+  width: 84px;
+  height: 25px;
+  rotate: -38deg;
   background: linear-gradient(90deg, #e2d39fe0, #efe4bbcc 30%, #dfcf98e0);
   clip-path: polygon(
     0 0,
@@ -639,6 +639,11 @@ body.fs-lock {
     97% 20%,
     100% 0
   );
+}
+.sec .taped-note > p:first-of-type::before {
+  left: auto;
+  right: -26px;
+  rotate: 36deg;
 }
 .sec .taped-note p {
   margin: 0;

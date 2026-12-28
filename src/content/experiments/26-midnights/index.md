@@ -60,7 +60,7 @@ Turn your phone sideways, and the elevator goes out of service.
 
 ## Behind the scenes
 
-- **Made on my phone.** My larger projects get my laptop time, so this was mostly me dictating prompts on my phone while my son napped, with Claude's 2x usage. That's why it's mobile first. The optimizing and performance testing mainly happened on my laptop, and I tested it hard on iPad and laptop too.
+- **Made at nap time.** My bigger projects get the laptop, so I dictated most of this into my phone while my son napped. Claude's 2x usage helped. It's mobile first because I was too. The laptop came out for making it faster, and for testing it properly on iPad and desktop.
 - **Drawn by code.** Your browser paints the cities stroke by stroke as you ride, and the music and sounds are made in code too.
 - **Real sun.** Sunrise and sunset follow where each city actually is.
 - **What we dropped.** All 26 places were made in pixels too, with a switch between the two. Next to the brushstrokes they felt too ordinary, so I let them go.
