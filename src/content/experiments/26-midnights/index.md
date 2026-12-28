@@ -60,7 +60,7 @@ Turn your phone sideways, and the elevator goes out of service.
 
 ## Behind the scenes
 
-- **Made entirely at nap time.** My bigger projects usually need my laptop, so I was looking for something on the side to use Claude's 2x holiday usage on. I dictated most of my prompts on my phone while my son napped on me, and sometimes I just typed a lot. That meant I really focused on the mobile version first, and even added a message for when you turn your phone sideways. I went through every scenario. As I got closer to getting the artwork right, I started testing and refining it on iPad and laptop.
+- **Made entirely at nap time.** My bigger projects need my laptop, so I wanted something on the side for Claude's 2x holiday usage. I dictated most of it on my phone while my son napped on me. That's why mobile came first, right down to what happens when you turn your phone sideways. iPad and laptop came later, once the artwork was close.
 - **Drawn by code.** Your browser paints the cities stroke by stroke as you ride, and the music and sounds are made in code too.
 - **Real sun.** Sunrise and sunset follow where each city actually is.
 - **What we dropped.** All 26 places were made in pixels too, with a switch between the two. Next to the brushstrokes they felt too ordinary, so I let them go.
