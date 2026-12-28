@@ -12,6 +12,15 @@
   </button>
   <img class="lightbox-img" alt="" />
   <p class="lightbox-caption" hidden></p>
+  <div class="lightbox-nav label" hidden>
+    <button type="button" data-go="-1" aria-label="Previous picture">
+      ←
+    </button>
+    <span aria-live="polite"></span>
+    <button type="button" data-go="1" aria-label="Next picture">
+      →
+    </button>
+  </div>
 </dialog>
 
 <script>
@@ -21,20 +30,32 @@
     const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
     const full = dialog?.querySelector<HTMLImageElement>('.lightbox-img');
     const caption = dialog?.querySelector<HTMLParagraphElement>('.lightbox-caption');
-    if (!dialog || !full || !caption) return;
+    const nav = dialog?.querySelector<HTMLDivElement>('.lightbox-nav');
+    const count = nav?.querySelector('span');
+    if (!dialog || !full || !caption || !nav || !count) return;
     // the pictures in the notes (one per paragraph, or two side by side), not the screenshot at the top.
     // Styles for both are in src/styles/pictures.css.
-    const pictures = [...document.querySelectorAll<HTMLImageElement>(':is(.d-rv, .d-cs, .d-wr) .sec p > img')];
+    const pictures = [
+      ...document.querySelectorAll<HTMLImageElement>(
+        ':is(.d-rv, .d-cs, .d-wr, .d-nb, .d-xp) .sec :is(p, .step) > img',
+      ),
+    ];
     // picture notes already have their role, label and tab stop from the Markdown
-    const notes = [...document.querySelectorAll<HTMLElement>(':is(.d-rv, .d-cs, .d-wr) .sec .picture-note')];
+    const notes = [
+      ...document.querySelectorAll<HTMLElement>(':is(.d-rv, .d-cs, .d-wr, .d-nb, .d-xp) .sec .picture-note'),
+    ];
     const triggers: HTMLElement[] = [...pictures, ...notes];
     const imageFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement ? trigger : trigger.querySelector<HTMLImageElement>('img');
-    // a note's caption is in its data-caption; an inline picture's is the _italic_ line after it
+    // a note's caption is in its data-caption, a gallery picture's is under it, and an inline picture's is the
+    // _italic_ line after it
     const captionFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement
-        ? (trigger.parentElement?.querySelector(':scope > em')?.textContent?.trim() ?? '')
+        ? (trigger.parentElement?.querySelector(':scope > :is(em, .step-caption)')?.textContent?.trim() ?? '')
         : (trigger.dataset.caption ?? '');
+    // a gallery picture (md-sections.mjs): the others in its paragraph, to go through with the arrows or a swipe
+    let gallery: HTMLElement[] = [];
+    let at = 0;
     const open = (trigger: HTMLElement) => {
       const picture = imageFor(trigger);
       if (!picture) return;
@@ -43,7 +64,14 @@
       full.alt = picture.alt;
       caption.textContent = captionFor(trigger);
       caption.hidden = !caption.textContent;
-      dialog.showModal();
+      gallery = [...(trigger.closest('p:has(> .step)')?.querySelectorAll<HTMLElement>('.step > img') ?? [])];
+      at = gallery.indexOf(trigger);
+      nav.hidden = gallery.length < 2;
+      count.textContent = `${at + 1} / ${gallery.length}`;
+      if (!dialog.open) dialog.showModal();
+    };
+    const go = (by: number) => {
+      if (gallery.length > 1) open(gallery[(at + by + gallery.length) % gallery.length]);
     };
     const onClick = (event: Event) => open(event.currentTarget as HTMLElement);
     const onKey = (event: KeyboardEvent) => {
@@ -61,11 +89,41 @@
       trigger.addEventListener('keydown', onKey);
     }
     // any click closes it: the backdrop, the picture or the button (Esc is built in)
-    const close = () => dialog.close();
+    // …except the arrows, which go through a gallery, like the arrow keys and a swipe
+    let startX: number | undefined;
+    let swiped = false;
+    const close = (event: Event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-go]');
+      if (button) go(Number(button.dataset.go));
+      else if (!swiped && !(event.target as HTMLElement).closest('.lightbox-nav')) dialog.close();
+      swiped = false;
+    };
+    const onArrow = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') go(-1);
+      if (event.key === 'ArrowRight') go(1);
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      startX = event.touches.length === 1 ? event.touches[0].clientX : undefined;
+      swiped = false;
+    };
+    const onTouchEnd = (event: TouchEvent) => {
+      if (startX === undefined) return;
+      const moved = event.changedTouches[0].clientX - startX;
+      startX = undefined;
+      if (Math.abs(moved) < 45 || gallery.length < 2) return;
+      swiped = true;
+      go(moved < 0 ? 1 : -1);
+    };
     dialog.addEventListener('click', close);
+    dialog.addEventListener('keydown', onArrow);
+    dialog.addEventListener('touchstart', onTouchStart, { passive: true });
+    dialog.addEventListener('touchend', onTouchEnd);
     return () => {
       dialog.close();
       dialog.removeEventListener('click', close);
+      dialog.removeEventListener('keydown', onArrow);
+      dialog.removeEventListener('touchstart', onTouchStart);
+      dialog.removeEventListener('touchend', onTouchEnd);
       for (const trigger of triggers) {
         trigger.removeEventListener('click', onClick);
         trigger.removeEventListener('keydown', onKey);

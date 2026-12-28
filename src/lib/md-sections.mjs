@@ -103,6 +103,37 @@ const loopingClip = (node) => {
   };
 };
 
+// A step in a gallery: an image titled "step: what it shows" gets that caption under it. Several in one paragraph
+// make a grid (styled in pictures.css), and ImageLightbox.astro flips through them.
+const STEP_TITLE = /^step:\s*(.+)$/s;
+
+/**
+ * Turns an image titled "step: …" into a captioned gallery picture, or returns undefined for any other node.
+ * @param node The node to check.
+ * @returns The step element, or undefined.
+ */
+const galleryStep = (node) => {
+  if (node.tagName !== 'img') return undefined;
+  const match = STEP_TITLE.exec(String(node.properties.title ?? '').trim());
+  if (!match) return undefined;
+  const imageProperties = { ...node.properties };
+  delete imageProperties.title;
+  return {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['step'] },
+    children: [
+      { type: 'element', tagName: 'img', properties: imageProperties, children: [] },
+      {
+        type: 'element',
+        tagName: 'span',
+        properties: { className: ['step-caption'] },
+        children: [{ type: 'text', value: match[1].trim() }],
+      },
+    ],
+  };
+};
+
 // An update tag: inline code that reads "Shipped in 1.4" or "Fixed in 1.4" becomes a small tag with a tick
 // (styled in reviews.css), for an idea the maker built or a gripe that's gone after a review's update.
 const UPDATE_TAG = /^(Shipped|Fixed) in \S.*$/;
@@ -234,8 +265,13 @@ const wordsForNote = (out) => {
   }
   if (last?.type !== 'text') return [];
   const text = last.value.replace(/\s+$/, '');
-  const breakAt = Math.max(...[...text].map((character, index) => (PHRASE_BREAK.test(character) ? index : -1)));
-  let phrase = text.slice(breakAt + 1).trimStart().replace(LEADING_JOINER, '');
+  const breakAt = Math.max(
+    ...[...text].map((character, index) => (PHRASE_BREAK.test(character) ? index : -1)),
+  );
+  let phrase = text
+    .slice(breakAt + 1)
+    .trimStart()
+    .replace(LEADING_JOINER, '');
   const allWords = phrase.split(/\s+/).filter(Boolean);
   if (!allWords.length) return [];
   phrase = allWords.slice(-MAX_NOTE_WORDS).join(' ');
@@ -272,6 +308,8 @@ const plain = (n) => {
     if (note) return note;
     const clip = loopingClip(n);
     if (clip) return clip;
+    const step = galleryStep(n);
+    if (step) return step;
     const tag = updateTag(n);
     if (tag) return tag;
     const properties = { ...n.properties };
@@ -343,7 +381,8 @@ const asPostFromX = (quote) => {
   const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
   const byline = paragraphs.at(-1);
   const link = byline?.children.find(
-    (child) => child.type === 'element' && child.tagName === 'a' && X_LINK.test(String(child.properties?.href ?? '')),
+    (child) =>
+      child.type === 'element' && child.tagName === 'a' && X_LINK.test(String(child.properties?.href ?? '')),
   );
   if (!link || paragraphs.length < 2) return quote;
   const linkText = link.children
@@ -364,7 +403,9 @@ const asPostFromX = (quote) => {
 
   // ---------- the top row: avatar, name over handle, then the date linking to the post ----------
   const avatar = avatarPicture
-    ? element('span', 'x-post-avatar', [{ ...avatarPicture, properties: { ...avatarPicture.properties, alt: '' } }])
+    ? element('span', 'x-post-avatar', [
+        { ...avatarPicture, properties: { ...avatarPicture.properties, alt: '' } },
+      ])
     : element('span', 'x-post-avatar', [textNode(shownName.replace(/^@/, '').charAt(0).toUpperCase())]);
   const who = element('span', 'x-post-who', [
     element('span', 'x-post-name', [textNode(shownName)]),
@@ -376,7 +417,11 @@ const asPostFromX = (quote) => {
     rel: 'noopener',
     ariaLabel: `${shownName}'s post on X${date ? `, ${date}` : ''}`,
   });
-  const head = element('div', 'x-post-head', [{ ...avatar, properties: { ...avatar.properties, ariaHidden: 'true' } }, who, dateLink]);
+  const head = element('div', 'x-post-head', [
+    { ...avatar, properties: { ...avatar.properties, ariaHidden: 'true' } },
+    who,
+    dateLink,
+  ]);
 
   return {
     ...quote,

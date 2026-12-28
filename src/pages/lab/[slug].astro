@@ -6,9 +6,11 @@ import Facts from '../../components/Facts.astro';
 import PrevNext from '../../components/PrevNext.astro';
 import StoryLink from '../../components/StoryLink.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import LikeButton from '../../components/LikeButton.astro';
 import Badge from '../../components/Badge.astro';
 import '../../styles/demo.css';
+import '../../styles/pictures.css';
 import { badgeFor, updatedSet } from '../../lib/badges';
 import { fmtMonth, folderLink, getLab, links, pad, type LabEntry } from '../../lib/projects';
 
@@ -35,7 +37,8 @@ interface Props {
 }
 
 const { entry, older, newer, badge } = Astro.props;
-const { title, type, stack, released, summary, example, hint, repo, stage, themes, headsUp, v1, story } = entry.data;
+const { title, type, stack, released, summary, example, hint, repo, stage, themes, headsUp, v1, story } =
+  entry.data;
 const { Content } = await render(entry);
 const no = `No. ${pad(entry.n)}`;
 const toLink = (e?: LabEntry) => e && { href: `/lab/${e.id}`, title: e.data.title };
@@ -143,6 +146,7 @@ const entryLinks = [
   {story && <StoryLink slug={story} from={entry.id} />}
 
   <PrevNext label="More entries" labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
+  <ImageLightbox />
 </Detail>
 
 <script>
