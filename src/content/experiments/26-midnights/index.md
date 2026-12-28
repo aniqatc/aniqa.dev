@@ -68,7 +68,8 @@ And of course, an elevator needs elevator music. Turn the sound on and ride for 
 
 Turn your phone sideways, and the elevator goes out of service.
 
-![Closed elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: On a phone held sideways')
+![Closed deep red elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: In Tokyo')
+![The same closed doors and Out of service sign in navy and gold.](./progress/sideways-2.jpg 'step: In New York')
 
 ## Our 2027
 
