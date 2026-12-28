@@ -571,7 +571,7 @@ body.fs-lock {
 }
 
 /* ---------- a paper note taped to the page (a quote starting [!note]; md-sections.mjs) ----------
-   Paper stays paper in both moods, so its colours are its own, like the notes on 2027.aniqa.dev. */
+   White paper by day and black paper by night, like the goals and the predictions on 2027.aniqa.dev. */
 .sec .taped-note {
   position: relative;
   max-width: 400px;
@@ -674,4 +674,28 @@ body.fs-lock {
 }
 .sec .taped-note .taped-note-link a:hover {
   background: #1f3f94;
+}
+/* by night: black paper, white writing */
+:root:not([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .sec .taped-note {
+  color: #f6f3ea;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.35)) drop-shadow(0 10px 18px rgb(0 0 0 / 0.55));
+
+  &::before {
+    background:
+      radial-gradient(110% 90% at 20% 0, #34343d, transparent 70%),
+      linear-gradient(100deg, #26262d, #2e2e36 45%, #222228);
+  }
+  p {
+    color: #c9c7c0;
+  }
+  strong {
+    color: #fff;
+  }
+  .taped-note-link a {
+    background: #f6f3ea;
+    color: #1a1c25;
+  }
+  .taped-note-link a:hover {
+    background: var(--accent);
+  }
 }
