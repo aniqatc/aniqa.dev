@@ -297,7 +297,8 @@
    (tokens.css), but a drawing on a canvas loses its box: no border or background, and its paper fades softly into
    the dark at the edges. CSS art and studies keep their light box. Our street's own controls take the night
    colours (scene.js). ---------- */
-:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day'])) .stage:not(.night):has(canvas) {
+:root:is([data-theme='night'], :not([data-mode='lab']):not([data-theme='day']))
+  .stage:not(.night):has(canvas) {
   border-color: #2e2b37; /* night's --line: the stage itself carries day colours */
   background: transparent;
 }
@@ -559,4 +560,118 @@ body.fs-lock {
 }
 .sec .x-post-date:hover {
   color: var(--accent);
+}
+
+/* ---------- a line between two parts of a section (--- in the Markdown) ---------- */
+.sec hr {
+  height: 1px;
+  margin: 34px 0 26px;
+  border: 0;
+  background: var(--line);
+}
+
+/* ---------- a paper note taped to the page (a quote starting [!note]; md-sections.mjs) ----------
+   Paper stays paper in both moods, so its colours are its own, like the notes on 2027.aniqa.dev. */
+.sec .taped-note {
+  position: relative;
+  max-width: 400px;
+  margin: 58px auto 26px;
+  padding: 34px 30px 28px;
+  color: #1d2440;
+  text-align: center;
+  rotate: -1.4deg;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.2));
+}
+.sec .taped-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(110% 90% at 20% 0, #fffdf7, transparent 70%),
+    linear-gradient(100deg, #f3eee0, #fbf7ec 45%, #efe9da);
+  clip-path: polygon(
+    0 1.5%,
+    9% 0,
+    21% 1.5%,
+    34% 0.3%,
+    48% 1.6%,
+    61% 0,
+    76% 1.4%,
+    89% 0.2%,
+    100% 1.5%,
+    99.5% 32%,
+    100% 64%,
+    99.3% 98.5%,
+    88% 100%,
+    73% 98.4%,
+    58% 99.8%,
+    44% 98.3%,
+    30% 100%,
+    15% 98.5%,
+    0.6% 99.7%,
+    0 65%,
+    0.6% 33%
+  );
+}
+/* the tape */
+.sec .taped-note::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 104px;
+  height: 27px;
+  translate: -50% 0;
+  rotate: 2.5deg;
+  background: linear-gradient(90deg, #e2d39fe0, #efe4bbcc 30%, #dfcf98e0);
+  clip-path: polygon(
+    0 0,
+    3% 20%,
+    0 40%,
+    3% 60%,
+    0 80%,
+    2% 100%,
+    98% 100%,
+    100% 80%,
+    97% 60%,
+    100% 40%,
+    97% 20%,
+    100% 0
+  );
+}
+.sec .taped-note p {
+  margin: 0;
+  color: #4a5170;
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+.sec .taped-note strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #1f3f94;
+  font-family: var(--font-display, inherit);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.sec .taped-note .taped-note-link {
+  margin-top: 18px;
+}
+.sec .taped-note .taped-note-link a {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #1a1c25;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sec .taped-note .taped-note-link a::after {
+  content: ' ↗';
+}
+.sec .taped-note .taped-note-link a:hover {
+  background: #1f3f94;
 }

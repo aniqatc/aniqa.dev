@@ -52,6 +52,23 @@ Turn the sound on for elevator music. It stops for the last ten seconds, and mid
 ![The same doors in teal, with northern lights behind the windows.](./progress/doors-5.jpg 'step: Now: Nuuk')
 ![The same doors in brown and blue, with the pyramids behind the windows.](./progress/doors-6.jpg 'step: Now: Cairo')
 
+---
+
 Turn your phone sideways, and the elevator goes out of service.
 
 ![Closed elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: On a phone held sideways')
+
+## Behind the scenes
+
+- **Made on my phone.** My larger projects get my laptop time, so this was mostly me dictating prompts on my phone while my son napped, with Claude's 2x usage. That's why it's mobile first. The optimizing and performance testing mainly happened on my laptop, and I tested it hard on iPad and laptop too.
+- **Drawn by code.** Your browser paints the cities stroke by stroke as you ride, and the music and sounds are made in code too.
+- **Real sun.** Sunrise and sunset follow where each city actually is.
+- **What we dropped.** All 26 places were made in pixels too, with a switch between the two. Next to the brushstrokes they felt too ordinary, so I let them go.
+
+> [!note]
+>
+> **What's your 2027?**
+>
+> I also made a wall for everyone's goals and predictions for the new year. Leave yours.
+>
+> [Add to the wall](https://2027.aniqa.dev)

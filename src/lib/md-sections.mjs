@@ -383,6 +383,7 @@ const element = (tagName, className, children, properties = {}) => ({
  * @returns The card, or the quote unchanged.
  */
 const asPostFromX = (quote) => {
+  if (quote.tagName !== 'blockquote') return quote;
   const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
   const byline = paragraphs.at(-1);
   const link = byline?.children.find(
@@ -435,6 +436,31 @@ const asPostFromX = (quote) => {
   };
 };
 
+/**
+ * Turns a quote that starts with a line reading "[!note]" into a paper note taped to the page (styled in detail.css), to
+ * point to something else. A last paragraph that's only a link becomes its button.
+ * @param quote A blockquote element.
+ * @returns The note, or the quote unchanged.
+ */
+const asTapedNote = (quote) => {
+  const paragraphs = quote.children.filter((child) => child.type === 'element' && child.tagName === 'p');
+  const first = paragraphs[0]?.children;
+  if (first?.length !== 1 || first[0].type !== 'text' || first[0].value.trim() !== '[!note]') return quote;
+  const last = paragraphs.at(-1);
+  const isLink = last.children.length === 1 && last.children[0].tagName === 'a';
+  return element(
+    'aside',
+    'taped-note',
+    quote.children
+      .filter((child) => child !== paragraphs[0])
+      .map((child) =>
+        child === last && isLink
+          ? { ...child, properties: { ...child.properties, className: ['taped-note-link'] } }
+          : child,
+      ),
+  );
+};
+
 export const sections = {
   name: 'sections',
   // This hook is called after the Markdown AST has been processed
@@ -446,7 +472,7 @@ export const sections = {
     for (const child of root.children) {
       // Create a plain copy of the current child node.
       let node = plain(child);
-      if (node.type === 'element' && node.tagName === 'blockquote') node = asPostFromX(node);
+      if (node.type === 'element' && node.tagName === 'blockquote') node = asPostFromX(asTapedNote(node));
 
       // If the node is an `h2` heading, start a new section.
       if (node.type === 'element' && node.tagName === 'h2') {
