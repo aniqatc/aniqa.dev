@@ -574,7 +574,8 @@ body.fs-lock {
    White paper by day and black paper by night, like the goals and the predictions on 2027.aniqa.dev. */
 .sec .taped-note {
   position: relative;
-  max-width: 400px;
+  /* the gap leaves the tape room on a phone */
+  max-width: min(400px, 100% - 32px);
   margin: 48px auto 26px;
   padding: 34px 30px 28px;
   color: #1d2440;
