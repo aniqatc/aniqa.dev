@@ -51,7 +51,9 @@
     // _italic_ line after it
     const captionFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement
-        ? (trigger.parentElement?.querySelector(':scope > :is(em, .step-caption)')?.textContent?.trim() ?? '')
+        ? (
+            trigger.parentElement?.querySelector(':scope > :is(em, .step-caption)')?.textContent?.trim() ?? ''
+          ).replace(/^Now(?=\S)/, 'Now: ')
         : (trigger.dataset.caption ?? '');
     // a gallery picture (md-sections.mjs): the others in its paragraph, to go through with the arrows or a swipe
     let gallery: HTMLElement[] = [];

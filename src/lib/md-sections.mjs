@@ -104,8 +104,11 @@ const loopingClip = (node) => {
 };
 
 // A step in a gallery: an image titled "step: what it shows" gets that caption under it. Several in one paragraph
-// make a grid (styled in pictures.css), and ImageLightbox.astro flips through them.
-const STEP_TITLE = /^step:\s*(.+)$/s;
+// make a grid (styled in pictures.css), and ImageLightbox.astro flips through them. A caption that starts "Now:" gets
+// "Now" as a small tag, for how it is today. "| clip: /….mp4" at the end plays a looping clip in its place (like an
+// image titled "clip: …"); written "day:" or "night:" instead, the step only shows in that mood, so a pair of them
+// follows the site's sun / moon button.
+const STEP_TITLE = /^step:\s*(.+?)(?:\s*\|\s*(clip|day|night):\s*(\/\S+\.(?:mp4|webm)))?$/s;
 
 /**
  * Turns an image titled "step: …" into a captioned gallery picture, or returns undefined for any other node.
@@ -116,22 +119,24 @@ const galleryStep = (node) => {
   if (node.tagName !== 'img') return undefined;
   const match = STEP_TITLE.exec(String(node.properties.title ?? '').trim());
   if (!match) return undefined;
+  const [, words, mood, clip] = match;
   const imageProperties = { ...node.properties };
   delete imageProperties.title;
-  return {
-    type: 'element',
-    tagName: 'span',
-    properties: { className: ['step'] },
-    children: [
-      { type: 'element', tagName: 'img', properties: imageProperties, children: [] },
-      {
-        type: 'element',
-        tagName: 'span',
-        properties: { className: ['step-caption'] },
-        children: [{ type: 'text', value: match[1].trim() }],
-      },
+  const picture = { type: 'element', tagName: 'img', properties: imageProperties, children: [] };
+  const now = /^Now:\s*(.+)$/s.exec(words);
+  return element(
+    'span',
+    'step',
+    [
+      clip ? element('span', 'picture-clip', [picture], { dataClip: clip }) : picture,
+      element(
+        'span',
+        'step-caption',
+        now ? [element('b', 'step-now', [textNode('Now')]), textNode(now[1])] : [textNode(words)],
+      ),
     ],
-  };
+    { className: ['step', ...(now ? ['is-now'] : []), ...(mood && mood !== 'clip' ? [`step-${mood}`] : [])] },
+  );
 };
 
 // An update tag: inline code that reads "Shipped in 1.4" or "Fixed in 1.4" becomes a small tag with a tick

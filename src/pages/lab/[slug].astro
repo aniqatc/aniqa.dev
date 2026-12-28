@@ -7,6 +7,7 @@ import PrevNext from '../../components/PrevNext.astro';
 import StoryLink from '../../components/StoryLink.astro';
 import SiteScreenshot from '../../components/SiteScreenshot.astro';
 import ImageLightbox from '../../components/ImageLightbox.astro';
+import LoopingClips from '../../components/LoopingClips.astro';
 import LikeButton from '../../components/LikeButton.astro';
 import Badge from '../../components/Badge.astro';
 import '../../styles/demo.css';
@@ -147,6 +148,7 @@ const entryLinks = [
 
   <PrevNext label="More entries" labels={['← Older', 'Newer →']} prev={toLink(older)} next={toLink(newer)} />
   <ImageLightbox />
+  <LoopingClips />
 </Detail>
 
 <script>

@@ -12,7 +12,7 @@ summary: An elevator that rides through New Year's Eve. The doors open on 26 pla
 
 ## Notes
 
-This started from [Our Street](https://street.aniqa.dev), which is my own homes. I have this art style for it, but of course that one's more personal, and I wanted something that anyone can enjoy. So I expanded on that style, and it evolved into the whole world to celebrate together: 26 places, with an elevator to ride from one midnight to the next.
+26 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It grew from my own homes to the whole world, celebrating together: 26 places, with an elevator to ride from one midnight to the next.
 
 I built it with Claude Opus 5.6. There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half hour. I was picky about the details and went through many art styles. The landmarks are where they really are, nothing is flat, and the elevator changes color to match each place.
 
@@ -20,12 +20,13 @@ Drag the slider to watch a place go from day to night, tap the picture for firew
 
 ## The idea
 
-![Our Street in winter: an isometric city block with a sign reading 5 days on a rooftop, yellow taxis, a Christmas tree and a frozen pond.](./progress/street.jpg 'step: Where it started: Our Street')
+![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: Our Street, from Manhattan to Queens to Long Island | day: /lab/26-midnights/street-day.mp4')
+![Our Street on a winter night, lit with Christmas lights, looping through Manhattan, Queens and Long Island.](./progress/street-night.jpg 'step: Where it started: Our Street, from Manhattan to Queens to Long Island | night: /lab/26-midnights/street-night.mp4')
 
 ![An early mock-up on a phone: New York as a small floating island at night, with a crowd and buttons to cheer.](./progress/phone-1.jpg 'step: Floating cities')
 ![An early elevator on a phone: a flat pixel-art Paris in a gold frame, under a countdown.](./progress/phone-2.jpg 'step: An elevator, seen from the front')
 ![A later pixel version on a phone: Anchorage in the frame, with a rolling list to pick a place.](./progress/phone-3.jpg 'step: All 26, with a picker')
-![The final version on a phone: a painted Paris filling the screen, with the controls in a panel at the bottom.](./progress/phone-4.jpg 'step: Now: the city fills the screen')
+![The final version on a phone: a painted Paris filling the screen, with the controls in a panel at the bottom.](./progress/phone-4.jpg 'step: Now: The city fills the screen')
 
 ## The art styles
 
@@ -34,20 +35,20 @@ Drag the slider to watch a place go from day to night, tap the picture for firew
 ![The flat Paris again, painted instead of in pixels.](./progress/paris-3.jpg 'step: Flat and painted')
 ![A more detailed isometric pixel Paris, with a crowd, market stalls and lights.](./progress/paris-4.png 'step: More detailed pixels')
 ![The isometric Paris, softly painted, with a glowing Eiffel Tower.](./progress/paris-5.jpg 'step: Isometric and painted')
-![The final Paris, made of brushstrokes, with a golden Eiffel Tower over a long street of rooftops.](./progress/paris-6.jpg 'step: Now: brushstrokes')
+![The final Paris, made of brushstrokes, with a golden Eiffel Tower over a long street of rooftops.](./progress/paris-6.jpg 'step: Now: Brushstrokes')
 
 ![London softly painted on a snowy day, with Big Ben and the London Eye.](./progress/london-1.jpg 'step: London, painted')
 ![The first brushstroke London: a small painted island on cream paper.](./progress/london-2.jpg 'step: The first brushstrokes, on paper')
-![The final London in brushstrokes, with Big Ben, red buses and autumn trees under a blue sky.](./progress/london-3.jpg 'step: Now: the whole scene')
+![The final London in brushstrokes, with Big Ben, red buses and autumn trees under a blue sky.](./progress/london-3.jpg 'step: Now: The whole scene')
 
 ## The elevator
 
 ![Navy pixel-art elevator doors with square windows.](./progress/doors-1.jpg 'step: Pixel doors')
 ![Blue painted elevator doors with square windows and gold frames.](./progress/doors-2.jpg 'step: Painted doors')
 ![The final doors in slate blue and gold, with arched windows showing Paris.](./progress/doors-3.jpg 'step: Now: Paris')
-![The same doors in deep red, with Tokyo Tower and Mount Fuji behind the windows.](./progress/doors-4.jpg 'step: Tokyo')
-![The same doors in teal, with northern lights behind the windows.](./progress/doors-5.jpg 'step: Nuuk')
-![The same doors in brown and blue, with the pyramids behind the windows.](./progress/doors-6.jpg 'step: Cairo')
+![The same doors in deep red, with Tokyo Tower and Mount Fuji behind the windows.](./progress/doors-4.jpg 'step: Now: Tokyo')
+![The same doors in teal, with northern lights behind the windows.](./progress/doors-5.jpg 'step: Now: Nuuk')
+![The same doors in brown and blue, with the pyramids behind the windows.](./progress/doors-6.jpg 'step: Now: Cairo')
 
 Turn your phone sideways, and the elevator goes out of service.
 
