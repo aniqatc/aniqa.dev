@@ -574,10 +574,9 @@ body.fs-lock {
    White paper by day and black paper by night, like the goals and the predictions on 2027.aniqa.dev. */
 .sec .taped-note {
   position: relative;
-  /* the gap leaves the stickers room on a phone */
-  max-width: min(400px, 100% - 32px);
+  max-width: 400px;
   margin: 48px auto 26px;
-  padding: 34px 30px 28px;
+  padding: 44px 30px 28px;
   color: #1d2440;
   text-align: center;
   rotate: -1.4deg;
@@ -615,21 +614,15 @@ body.fs-lock {
     0.6% 33%
   );
 }
-/* foil stickers on both top corners, drawn by the 2027 wall's own code (src/paper/sticker.ts there) */
-.sec .taped-note::after,
-.sec .taped-note > p:first-of-type::before {
+/* a foil sticker holds it up, drawn by the 2027 wall's own code (src/paper/sticker.ts there) */
+.sec .taped-note::after {
   content: '';
   position: absolute;
-  top: -22px;
-  left: -20px;
-  width: 64px;
-  height: 64px;
+  top: -34px;
+  left: calc(50% - 34px);
+  width: 68px;
+  height: 68px;
   background: url('/lab/26-midnights/sticker-crystal-ball.webp') center / contain no-repeat;
-}
-.sec .taped-note > p:first-of-type::before {
-  left: auto;
-  right: -20px;
-  background-image: url('/lab/26-midnights/sticker-star.webp');
 }
 .sec .taped-note p {
   margin: 0;
