@@ -18,6 +18,8 @@ I built it with Claude Opus 5.6. There's a stop for every hour from Kiritimati t
 
 Drag the slider to watch a place go from day to night, tap the picture for fireworks, or hit Ride all to see all 26 midnights in a row. If you're in New York, the first one is at 5 AM on New Year's Eve.
 
+Turn the sound on for elevator music. It stops for the last ten seconds, and midnight gets sounds of its own: a cheer, fireworks popping and Auld Lang Syne. It's also a PWA, so you can add it to your Home Screen, and it works offline.
+
 ## The idea
 
 ![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: Our Street, from Manhattan to Queens to Long Island | day: /lab/26-midnights/street-day.mp4')
