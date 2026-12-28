@@ -16,9 +16,9 @@ summary: An elevator that rides through New Year's Eve. The doors open on 26 pla
 
 I built it with Claude Opus 5.6. There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half hour. I was picky about the details and went through many art styles. The landmarks are where they really are, nothing is flat, and the elevator changes color to match each place.
 
-Drag the slider to watch a place go from day to night, tap the picture for fireworks, or hit Ride all to see all 26 midnights in a row. If you're in New York, the first one is at 5 AM on New Year's Eve.
+It's an elevator, so of course there's elevator music. Turn the sound on and ride for a bit. The music goes quiet for the last ten seconds, and then it's all cheering, fireworks and Auld Lang Syne. I made it a PWA too, so you can add it to your Home Screen and ride it offline.
 
-Turn the sound on for elevator music. It stops for the last ten seconds, and midnight gets sounds of its own: a cheer, fireworks popping and Auld Lang Syne. It's also a PWA, so you can add it to your Home Screen, and it works offline.
+Drag the slider to watch a place go from day to night, tap the picture for fireworks, or hit Ride all to see all 26 midnights in a row. If you're in New York, the first one is at 5 AM on New Year's Eve.
 
 ## The idea
 
