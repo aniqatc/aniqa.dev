@@ -7,7 +7,7 @@ releasedOrder: 3 # right after X Christmas Tree
 live: midnight.aniqa.dev
 clip: /lab/26-midnights/clip.mp4
 screenshotAlt: '26 Midnights: an elevator open on Paris at midnight, with 2027 painted in gold over the Eiffel Tower and fireworks, next to a panel with the countdown, a time-of-day slider and small round pictures of the 26 places.'
-summary: An elevator that rides through New Year's Eve. The doors open on 26 places as each one reaches midnight.
+summary: An elevator that rides through New Year's Eve. The doors open on 26 places across the world as each one reaches midnight.
 ---
 
 ## Notes
@@ -16,9 +16,22 @@ summary: An elevator that rides through New Year's Eve. The doors open on 26 pla
 
 I built it with Claude Opus 5.6. There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half hour. I was picky about the details and went through many art styles. The landmarks are where they really are, nothing is flat, and the elevator changes color to match each place.
 
-It's an elevator, so of course there's elevator music. Turn the sound on and ride for a bit. The music goes quiet for the last ten seconds, and then it's all cheering, fireworks and Auld Lang Syne. I made it a PWA too, so you can add it to your Home Screen and ride it offline.
+I'd been wanting to use an elevator for a project, where you stand inside and the doors open on something new every time. New Year's Eve turned out to be the perfect ride for it, since midnight moves from place to place too. The doors open, you celebrate, they close, and you're off to the next one. Instead of a floor number, the sign up top tells you where you are, with a ding every time you arrive.
 
-Drag the slider to watch a place go from day to night, tap the picture for fireworks, or hit Ride all to see all 26 midnights in a row. If you're in New York, the first one is at 5 AM on New Year's Eve.
+Every place counts down in its own time zone, and it tells you when that midnight lands for you, wherever you are. If you're in New York, the first one is at 5 AM on New Year's Eve. The artwork keeps the right time too. If it's morning in Tokyo, it's morning in the painting, with the sun rising and setting when it really does there. So technically, you could use it as a world clock.
+
+And of course, an elevator needs elevator music. Turn the sound on and ride for a bit. The music goes quiet for the last ten seconds of the countdown, and then it's all cheering, fireworks and Auld Lang Syne.
+
+It's also a PWA, so you can add it to your Home Screen and ride it offline. It started as a mobile experience, but it's just as delightful on larger screens, too.
+
+## Tips
+
+- Drag the slider to watch a place go from day to night.
+- Tap the picture for fireworks.
+- Swipe up or down to change places, or use the arrow keys on a computer.
+- Hit Ride all to see all 26 midnights in a row, or Skip to New Year's to see just one.
+- Tap the sign up top for a list of every midnight in your own time.
+- Every place has its own link, like [midnight.aniqa.dev/tokyo](https://midnight.aniqa.dev/tokyo), so you can send someone theirs.
 
 ## The idea
 
@@ -58,17 +71,12 @@ Turn your phone sideways, and the elevator goes out of service.
 
 ![Closed elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: On a phone held sideways')
 
-## Behind the scenes
+## Our 2027
 
-- **Made entirely at nap time.** My bigger projects need my laptop, so I wanted something on the side for Claude's 2x holiday usage. I dictated most of it on my phone while my son napped on me. That's why mobile came first, right down to what happens when you turn your phone sideways. iPad and laptop came later, once the artwork was close.
-- **Drawn by code.** Your browser paints the cities stroke by stroke as you ride, and the music and sounds are made in code too.
-- **Real sun.** Sunrise and sunset follow where each city actually is.
-- **What we dropped.** All 26 places were made in pixels too, with a switch between the two. Next to the brushstrokes they felt too ordinary, so I let them go.
+Once you've made it through all 26 midnights, there's one more stop. I also made a wall where anyone can put up a goal or a prediction for the new year, and sign other people's. Then next December, we can all come back and see what came true. It's getting its own lab entry soon, too.
 
 > [!note]
 >
 > **What's your 2027?**
->
-> I also made a wall for everyone's goals and predictions for the new year. Leave yours.
 >
 > [Add to the wall](https://2027.aniqa.dev)
