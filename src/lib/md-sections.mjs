@@ -437,7 +437,7 @@ const asPostFromX = (quote) => {
 };
 
 /**
- * Turns a quote that starts with a line reading "[!note]" into a paper note taped to the page (styled in detail.css), to
+ * Turns a quote that starts with a line reading "[!note]" into a paper note stuck to the page (styled in detail.css), to
  * point to something else. A last paragraph that's only a link becomes its button.
  * @param quote A blockquote element.
  * @returns The note, or the quote unchanged.

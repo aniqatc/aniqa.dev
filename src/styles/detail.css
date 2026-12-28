@@ -570,11 +570,11 @@ body.fs-lock {
   background: var(--line);
 }
 
-/* ---------- a paper note taped to the page (a quote starting [!note]; md-sections.mjs) ----------
+/* ---------- a paper note stuck to the page (a quote starting [!note]; md-sections.mjs) ----------
    White paper by day and black paper by night, like the goals and the predictions on 2027.aniqa.dev. */
 .sec .taped-note {
   position: relative;
-  /* the gap leaves the tape room on a phone */
+  /* the gap leaves the stickers room on a phone */
   max-width: min(400px, 100% - 32px);
   margin: 48px auto 26px;
   padding: 34px 30px 28px;
@@ -615,36 +615,21 @@ body.fs-lock {
     0.6% 33%
   );
 }
-/* the tape, a strip across each top corner */
+/* foil stickers on both top corners, drawn by the 2027 wall's own code (src/paper/sticker.ts there) */
 .sec .taped-note::after,
 .sec .taped-note > p:first-of-type::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: -26px;
-  width: 84px;
-  height: 25px;
-  rotate: -38deg;
-  background: linear-gradient(90deg, #e2d39fe0, #efe4bbcc 30%, #dfcf98e0);
-  clip-path: polygon(
-    0 0,
-    3% 20%,
-    0 40%,
-    3% 60%,
-    0 80%,
-    2% 100%,
-    98% 100%,
-    100% 80%,
-    97% 60%,
-    100% 40%,
-    97% 20%,
-    100% 0
-  );
+  top: -22px;
+  left: -20px;
+  width: 64px;
+  height: 64px;
+  background: url('/lab/26-midnights/sticker-crystal-ball.webp') center / contain no-repeat;
 }
 .sec .taped-note > p:first-of-type::before {
   left: auto;
-  right: -26px;
-  rotate: 36deg;
+  right: -20px;
+  background-image: url('/lab/26-midnights/sticker-star.webp');
 }
 .sec .taped-note p {
   margin: 0;
