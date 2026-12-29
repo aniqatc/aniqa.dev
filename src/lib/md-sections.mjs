@@ -169,7 +169,7 @@ const galleryStep = (node) => {
   );
 };
 
-// A picture that paints itself: an image titled "paint: day: /lab/26-midnights/paint/day-%.webp | 963 2,218 … 159,423"
+// A picture that paints itself: an image titled "paint: day: /lab/27-midnights/paint/day-%.webp | 963 2,218 … 159,423"
 // gets a slider that goes through the pictures (% is 1, 2, 3…), with how many brushstrokes each one has. The image is
 // the finished one, and shows on its own until PaintSlider.astro takes over. "day:" or "night:" is the mood it shows
 // in, like a pair of steps above.
