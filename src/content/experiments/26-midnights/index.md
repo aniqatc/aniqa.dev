@@ -12,7 +12,9 @@ summary: An elevator that rides through New Year's Eve. The doors open on 26 pla
 
 ## Notes
 
-26 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 26 places across the world's time zones, with an elevator to ride from one midnight to the next.
+I mainly made this because my husband and I will likely be in bed this New Year's, so we don't disrupt the baby's schedule. Then it spiraled into 26 midnights.
+
+It started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 26 places across the world's time zones, with an elevator to ride from one midnight to the next.
 
 I'd been wanting to use an elevator for a project, where the doors open on something new every time. New Year's Eve turned out to be the perfect ride for it. The doors open, you celebrate, they close, and you're off to the next time zone. Instead of a floor number, the sign at the top tells you where you are, with a ding when you arrive.
 
