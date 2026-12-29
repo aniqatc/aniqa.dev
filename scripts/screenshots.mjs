@@ -121,8 +121,8 @@ const entries = ['projects', 'experiments'].flatMap((collection) =>
         slug,
         colorScheme: collection === 'projects' ? 'dark' : 'light',
         // an experiment that runs here is shot on its own page; anything else needs a live site
-        url: live ? `https://${live}` : undefined,
-        stagePath: !live && hasSketch ? `/lab/${slug}` : undefined,
+        url: live && !hasSketch ? `https://${live}` : undefined,
+        stagePath: hasSketch ? `/lab/${slug}` : undefined,
         ...OVERRIDES[`${collection}/${slug}`],
       };
     })

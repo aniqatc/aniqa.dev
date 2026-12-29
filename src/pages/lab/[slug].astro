@@ -57,12 +57,8 @@ const Art = art[`${dir}/${entry.id}/sketch.astro`]?.default;
 const isExperiment = hasScript || Boolean(Art);
 const fit = isExperiment && stage === 'fit';
 // lab notes link to the live site and its repo; an experiment links to its own code (its repo if it has one,
-// otherwise its folder in this site's repo)
-const codeLinks = !isExperiment
-  ? []
-  : repo
-    ? links(entry).filter((l) => l.label === 'Code ↗')
-    : [folderLink(entry)];
+// otherwise its folder in this site's repo), after Live when it also has a site of its own
+const codeLinks = !isExperiment ? [] : repo ? links(entry) : [...links(entry), folderLink(entry)];
 // the Links fact: Live (or npm), Code, then v1 if the entry has a first version elsewhere
 const entryLinks = [
   ...(isExperiment ? codeLinks : links(entry)),

@@ -34,8 +34,8 @@ And of course, an elevator needs elevator music. Turn the sound on and ride for 
 
 ## The idea
 
-![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: Our Street, from Manhattan to Queens to Long Island | day: /lab/26-midnights/street-day.mp4')
-![Our Street on a winter night, lit with Christmas lights, looping through Manhattan, Queens and Long Island.](./progress/street-night.jpg 'step: Where it started: Our Street, from Manhattan to Queens to Long Island | night: /lab/26-midnights/street-night.mp4')
+![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | day: /lab/26-midnights/street-day.mp4')
+![Our Street on a winter night, lit with Christmas lights, looping through Manhattan, Queens and Long Island.](./progress/street-night.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | night: /lab/26-midnights/street-night.mp4')
 
 ![An early mock-up on a phone: New York as a small floating island at night, with a crowd and buttons to cheer.](./progress/phone-1.jpg 'step: Floating cities')
 ![An early elevator on a phone: a flat pixel-art Paris in a gold frame, under a countdown.](./progress/phone-2.jpg 'step: An elevator, seen from the front')

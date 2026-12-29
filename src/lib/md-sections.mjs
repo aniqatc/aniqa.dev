@@ -107,8 +107,27 @@ const loopingClip = (node) => {
 // make a grid (styled in pictures.css), and ImageLightbox.astro flips through them. A caption that starts "Now:" gets
 // "Now" as a small tag, for how it is today. "| clip: /….mp4" at the end plays a looping clip in its place (like an
 // image titled "clip: …"); written "day:" or "night:" instead, the step only shows in that mood, so a pair of them
-// follows the site's sun / moon button.
+// follows the site's sun / moon button. A caption can hold links, written the usual way: "[Our Street](https://…)".
 const STEP_TITLE = /^step:\s*(.+?)(?:\s*\|\s*(clip|day|night):\s*(\/\S+\.(?:mp4|webm)))?$/s;
+
+/**
+ * A caption's words, with each [name](https://address) in them as a link.
+ * @param words The caption.
+ * @returns Text and link nodes, in order.
+ */
+const captionNodes = (words) =>
+  words.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/).flatMap((part) => {
+    const link = /^\[([^\]]+)\]\((\S+)\)$/.exec(part);
+    if (!link) return part ? [textNode(part)] : [];
+    return [
+      {
+        type: 'element',
+        tagName: 'a',
+        properties: { href: link[2], target: '_blank', rel: ['noopener'] },
+        children: [textNode(link[1])],
+      },
+    ];
+  });
 
 /**
  * Turns an image titled "step: …" into a captioned gallery picture, or returns undefined for any other node.
@@ -132,7 +151,7 @@ const galleryStep = (node) => {
       element(
         'span',
         'step-caption',
-        now ? [element('b', 'step-now', [textNode('Now')]), textNode(now[1])] : [textNode(words)],
+        now ? [element('b', 'step-now', [textNode('Now')]), ...captionNodes(now[1])] : captionNodes(words),
       ),
     ],
     { className: ['step', ...(now ? ['is-now'] : []), ...(mood && mood !== 'clip' ? [`step-${mood}`] : [])] },
