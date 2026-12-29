@@ -24,6 +24,15 @@
   width: 100%;
   height: auto;
 }
+/* a review's pictures are as wide as its text, so nothing sits beside a gap; one titled "small" keeps its own size,
+   in the middle of the frame */
+.d-rv .sec p:has(> img, > .picture-clip) {
+  max-width: none;
+}
+.d-rv .sec p:has(> img) > img.picture-small {
+  width: min(100% - 32px, 400px);
+  margin: 24px auto;
+}
 /* case studies run their text the full width, so a framed picture sits in the middle of it, caption too */
 :is(.d-cs, .d-wr, .d-nb, .d-xp) .sec p:has(> img, > .picture-clip) {
   margin-inline: auto;

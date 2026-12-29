@@ -79,6 +79,14 @@ const pictureNote = (node) => {
   };
 };
 
+// A small picture: an image titled "small" keeps its own size in the middle of its frame in a review, for a capture too
+// small to fill the width without going soft. The title goes, so it never shows as a tooltip.
+const smallPicture = (node) => {
+  if (node.tagName !== 'img' || String(node.properties.title ?? '').trim() !== 'small') return undefined;
+  const { title: _title, ...imageProperties } = node.properties;
+  return { ...node, properties: { ...imageProperties, className: ['picture-small'] } };
+};
+
 // A looping clip: an image whose title is "clip: /path/to/clip.mp4" (a file in public/) plays that clip in its place,
 // muted and on a loop like a GIF, with the image as its poster. The <img> stays inside, so Astro still processes
 // it; LoopingClips.astro adds the <video> in the browser, since only then is the poster's final address known.
@@ -386,6 +394,8 @@ const plain = (n) => {
     if (note) return note;
     const clip = loopingClip(n);
     if (clip) return clip;
+    const small = smallPicture(n);
+    if (small) return small;
     const step = galleryStep(n);
     if (step) return step;
     const painting = paintStep(n);
