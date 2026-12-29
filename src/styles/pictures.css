@@ -384,8 +384,16 @@ html:has(.lightbox[open]) {
   gap: 12px;
   margin-top: 14px;
 }
+.sec .paint-number {
+  font-size: clamp(30px, 8vw, 44px);
+}
+.sec .paint-totals dd {
+  font-size: clamp(21px, 5.7vw, 34px);
+}
 .sec :is(.paint-number, .paint-totals dd) {
-  font: 800 clamp(30px, 8vw, 44px) / 1 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--fg);
@@ -437,15 +445,17 @@ html:has(.lightbox[open]) {
   outline-offset: 2px;
   border-radius: 6px;
 }
-/* how many it all took, under it: the facts row, with big numbers */
+/* what it all took, under it: the facts row, two by two, with big numbers that line up under labels of any length */
 .sec .paint-totals {
   --cols: 2;
-  margin-block: 26px 22px;
+  gap: 26px 20px;
+  margin-top: 26px;
 }
-@media (max-width: 560px) {
-  .sec .paint-totals {
-    --cols: 1;
-  }
+.sec .paint-totals > div {
+  justify-content: space-between;
+}
+.sec .paint-totals dt {
+  text-wrap: balance;
 }
 
 /* in the lightbox, the arrows and the count that go through a gallery */

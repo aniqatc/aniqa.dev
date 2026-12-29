@@ -1,14 +1,17 @@
 ---
 // Pictures that paint themselves: an image titled "paint: …" in the Markdown (md-sections.mjs makes the picture, the
-// number and the slider). In the browser, the pictures of each step load as it comes near the screen, it paints itself
-// once when it's first seen, and the slider goes back and forth through them. With reduced motion it stays finished
+// number and the slider). In the browser, the pictures of each step load as it comes near the screen, and while it's
+// on screen it paints itself over and over, until someone takes the slider. With reduced motion it stays finished
 // until someone moves the slider. Styles are in src/styles/pictures.css.
 ---
 
 <script>
   import { onPage } from '../scripts/page';
 
-  const PAINTING_TIME = 6000; // how long it takes to paint itself, in ms
+  // how long it takes to paint itself, stays finished, and goes back to the first strokes, in ms
+  const PAINTING_TIME = 6000;
+  const FINISHED_TIME = 3500;
+  const CLEARING_TIME = 1200;
 
   onPage(() => {
     const paintings = [...document.querySelectorAll<HTMLElement>('.paint[data-files]')];
@@ -53,20 +56,33 @@
         slider.hidden = false;
       };
 
+      // ---------- paint, stay finished for a bit, clear, and again. It holds its place while it's off screen ----------
+      let time = 0;
       const paint = () => {
-        let began = 0;
+        let before = 0;
         const tick = (now: number) => {
-          began ||= now;
-          const at = Math.min(1, (now - began) / PAINTING_TIME);
+          time += before ? Math.min(now - before, 100) : 0;
+          before = now;
+          const t = time % (PAINTING_TIME + FINISHED_TIME + CLEARING_TIME);
+          const clearing = Math.max(0, t - PAINTING_TIME - FINISHED_TIME) / CLEARING_TIME;
+          const at = Math.min(1, t / PAINTING_TIME) * (1 - clearing);
           slider.value = String(at * 1000);
           show(at);
-          if (at < 1) frame = requestAnimationFrame(tick);
+          frame = requestAnimationFrame(tick);
         };
+        cancelAnimationFrame(frame);
         frame = requestAnimationFrame(tick);
       };
 
-      slider.addEventListener('input', () => {
+      // ---------- the slider is theirs once they take it ----------
+      const take = () => {
         cancelAnimationFrame(frame);
+        seen.disconnect();
+      };
+      slider.addEventListener('pointerdown', take);
+      slider.addEventListener('focus', () => slider.matches(':focus-visible') && take());
+      slider.addEventListener('input', () => {
+        take();
         show(Number(slider.value) / 1000);
       });
 
@@ -84,11 +100,10 @@
       );
       const seen = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return;
-          seen.disconnect();
-          paint();
+          if (entry.isIntersecting) paint();
+          else cancelAnimationFrame(frame);
         },
-        { threshold: 0.6 },
+        { threshold: 0.5 },
       );
       near.observe(painting);
       stops.push(() => {
