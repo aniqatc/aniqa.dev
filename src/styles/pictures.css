@@ -351,13 +351,103 @@ html:has(.lightbox[open]) {
   overflow: hidden;
   background: var(--surface);
 }
-.sec p:has(> .step-day) {
+.sec p:has(> .step.step-day:first-child) {
   grid-template-columns: minmax(0, 1fr);
 }
 :root:is([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .sec .step-night,
 :root:not([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .sec .step-day {
   display: none;
 }
+/* ---------- a picture that paints itself (an image titled "paint: …"; PaintSlider.astro) ---------- */
+.sec .paint-picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.sec .paint-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sec .paint-picture img + img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.sec .paint-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.sec :is(.paint-number, .paint-totals dd) {
+  font: 800 clamp(30px, 8vw, 44px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.sec .paint input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0 0;
+  background: none;
+  cursor: pointer;
+}
+.sec .paint input[hidden] {
+  display: none;
+}
+.sec .paint input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) var(--at, 100%), var(--line) var(--at, 100%));
+}
+.sec .paint input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sec .paint input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.sec .paint input::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.sec .paint input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.sec .paint input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* how many it all took, under it: the facts row, with big numbers */
+.sec .paint-totals {
+  --cols: 2;
+  margin-block: 26px 22px;
+}
+@media (max-width: 560px) {
+  .sec .paint-totals {
+    --cols: 1;
+  }
+}
+
 /* in the lightbox, the arrows and the count that go through a gallery */
 .lightbox-nav {
   display: flex;

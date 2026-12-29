@@ -158,6 +158,57 @@ const galleryStep = (node) => {
   );
 };
 
+// A picture that paints itself: an image titled "paint: day: /lab/26-midnights/paint/day-%.webp | 963 2,218 … 159,423"
+// gets a slider that goes through the pictures (% is 1, 2, 3…), with how many brushstrokes each one has. The image is
+// the finished one, and shows on its own until PaintSlider.astro takes over. "day:" or "night:" is the mood it shows
+// in, like a pair of steps above.
+const PAINT_TITLE = /^paint:\s*(day|night):\s*(\/\S+%\S*\.webp)\s*\|\s*([\d,\s]+)$/;
+
+/**
+ * Turns an image titled "paint: …" into a picture with a slider under it, or returns undefined for any other node.
+ * @param node The node to check.
+ * @returns The step element, or undefined.
+ */
+const paintStep = (node) => {
+  if (node.tagName !== 'img') return undefined;
+  const match = PAINT_TITLE.exec(String(node.properties.title ?? '').trim());
+  if (!match) return undefined;
+  const [, mood, files, list] = match;
+  const counts = list.trim().split(/\s+/);
+  const imageProperties = { ...node.properties };
+  delete imageProperties.title;
+  const picture = { type: 'element', tagName: 'img', properties: imageProperties, children: [] };
+  return element(
+    'span',
+    'step',
+    [
+      element('span', 'paint-picture', [picture]),
+      element('span', 'paint-count', [
+        element('b', 'paint-number', [textNode(counts.at(-1))]),
+        element('span', 'label', [textNode('brushstrokes')]),
+      ]),
+      {
+        type: 'element',
+        tagName: 'input',
+        properties: {
+          type: 'range',
+          min: 0,
+          max: 1000,
+          value: 1000,
+          ariaLabel: 'Brushstrokes',
+          hidden: true,
+        },
+        children: [],
+      },
+    ],
+    {
+      className: ['step', 'paint', `step-${mood}`],
+      dataFiles: files,
+      dataCounts: counts.map((count) => count.replaceAll(',', '')).join(' '),
+    },
+  );
+};
+
 // An update tag: inline code that reads "Shipped in 1.4" or "Fixed in 1.4" becomes a small tag with a tick
 // (styled in reviews.css), for an idea the maker built or a gripe that's gone after a review's update.
 const UPDATE_TAG = /^(Shipped|Fixed) in \S.*$/;
@@ -334,6 +385,8 @@ const plain = (n) => {
     if (clip) return clip;
     const step = galleryStep(n);
     if (step) return step;
+    const painting = paintStep(n);
+    if (painting) return painting;
     const tag = updateTag(n);
     if (tag) return tag;
     const properties = { ...n.properties };

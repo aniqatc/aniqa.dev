@@ -24,8 +24,6 @@ And of course, it needed elevator music. Turn the sound on and ride for a bit. I
 
 The ride doesn't end there. It celebrates 2027 for two weeks, then starts counting down to 2028.
 
-I built it with Claude Opus 5.6.
-
 ## Tips
 
 - Drag the slider to go from day to night.
@@ -58,6 +56,20 @@ I built it with Claude Opus 5.6.
 ![London softly painted on a snowy day, with Big Ben and the London Eye.](./progress/london-1.jpg 'step: London, painted')
 ![The first brushstroke London: a small painted island on cream paper.](./progress/london-2.jpg 'step: The first brushstrokes, on paper')
 ![The final London in brushstrokes, with Big Ben, red buses and autumn trees under a blue sky.](./progress/london-3.jpg 'step: Now: The whole scene')
+
+## The brushstrokes
+
+I went with brushstrokes for the final artwork. This is what it looks like when Paris gets painted.
+
+![Paris by day, painted stroke by stroke until the Eiffel Tower stands over the rooftops and the river.](./progress/paint-day.jpg 'paint: day: /lab/26-midnights/paint/day-%.webp | 756 1,890 3,780 7,559 13,229 20,788 31,959 43,044 56,901 74,915 98,471 122,028 159,423')
+![Paris at night, painted stroke by stroke until the golden Eiffel Tower lights up over the rooftops and the river.](./progress/paint-night.jpg 'paint: night: /lab/26-midnights/paint/night-%.webp | 753 1,883 3,767 7,534 13,184 20,718 31,853 42,938 56,795 74,809 98,365 121,922 159,317')
+
+<dl class="facts paint-totals">
+<div><dt class="label">All 26 places</dt><dd>3,971,293</dd></div>
+<div><dt class="label">Including dawn, day, dusk and night</dt><dd>15,104,857</dd></div>
+</dl>
+
+I built it all with Claude Opus 5.6.
 
 ## The elevator
 

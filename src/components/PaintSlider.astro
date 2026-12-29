@@ -1,0 +1,102 @@
+---
+// Pictures that paint themselves: an image titled "paint: …" in the Markdown (md-sections.mjs makes the picture, the
+// number and the slider). In the browser, the pictures of each step load as it comes near the screen, it paints itself
+// once when it's first seen, and the slider goes back and forth through them. With reduced motion it stays finished
+// until someone moves the slider. Styles are in src/styles/pictures.css.
+---
+
+<script>
+  import { onPage } from '../scripts/page';
+
+  const PAINTING_TIME = 6000; // how long it takes to paint itself, in ms
+
+  onPage(() => {
+    const paintings = [...document.querySelectorAll<HTMLElement>('.paint[data-files]')];
+    if (paintings.length === 0) return;
+    const stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stops: (() => void)[] = [];
+
+    for (const painting of paintings) {
+      const picture = painting.querySelector<HTMLElement>('.paint-picture')!;
+      const number = painting.querySelector<HTMLElement>('.paint-number')!;
+      const slider = painting.querySelector<HTMLInputElement>('input')!;
+      const counts = painting.dataset.counts!.split(' ').map(Number);
+      const last = counts.length - 1;
+      let layers: HTMLImageElement[] = [];
+      let frame = 0;
+
+      // ---------- show the painting at a point from 0 (the first strokes) to 1 (finished) ----------
+      const show = (at: number) => {
+        const step = Math.min(last - 1, Math.floor(at * last));
+        const part = at * last - step;
+        layers.forEach((layer, i) => {
+          layer.style.opacity = String(i === step ? 1 : i === step + 1 ? part : 0);
+        });
+        const strokes = Math.round(counts[step] + (counts[step + 1] - counts[step]) * part);
+        number.textContent = strokes.toLocaleString('en-US');
+        slider.style.setProperty('--at', `${at * 100}%`);
+        slider.setAttribute('aria-valuetext', `${strokes.toLocaleString('en-US')} brushstrokes`);
+      };
+
+      // ---------- load every picture, on top of the finished one that's already there ----------
+      const load = async () => {
+        const images = counts.map((_, i) => {
+          const image = new Image();
+          image.src = painting.dataset.files!.replace('%', String(i + 1));
+          image.alt = '';
+          return image;
+        });
+        await Promise.all(images.map((image) => image.decode()));
+        layers = images;
+        picture.append(...images);
+        show(1);
+        slider.hidden = false;
+      };
+
+      const paint = () => {
+        let began = 0;
+        const tick = (now: number) => {
+          began ||= now;
+          const at = Math.min(1, (now - began) / PAINTING_TIME);
+          slider.value = String(at * 1000);
+          show(at);
+          if (at < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      };
+
+      slider.addEventListener('input', () => {
+        cancelAnimationFrame(frame);
+        show(Number(slider.value) / 1000);
+      });
+
+      // ---------- load when it's near, paint when it's seen (a mood that's hidden never is, until it's switched to) ----------
+      const near = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          near.disconnect();
+          load().then(
+            () => !stayStill && seen.observe(picture),
+            () => {}, // a picture didn't load: the finished one stays
+          );
+        },
+        { rootMargin: '600px 0px' },
+      );
+      const seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          seen.disconnect();
+          paint();
+        },
+        { threshold: 0.6 },
+      );
+      near.observe(painting);
+      stops.push(() => {
+        near.disconnect();
+        seen.disconnect();
+        cancelAnimationFrame(frame);
+      });
+    }
+    return () => stops.forEach((stop) => stop());
+  });
+</script>
