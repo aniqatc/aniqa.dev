@@ -65,7 +65,7 @@ I went with brushstrokes for the final artwork. This is what it looks like when 
 ![Paris at night, painted stroke by stroke until the golden Eiffel Tower lights up over the rooftops and the river.](./progress/paint-night.jpg 'paint: night: /lab/26-midnights/paint/night-%.webp | 753 1,883 3,767 7,534 13,184 20,718 31,853 42,938 56,795 74,809 98,365 121,922 159,317')
 
 <dl class="facts paint-totals">
-<div><dt class="label">26 places, painted once</dt><dd>3,971,293</dd></div>
+<div><dt class="label">All 26, painted once</dt><dd>3,971,293</dd></div>
 <div><dt class="label">Dawn, day, dusk, night</dt><dd>15,104,857</dd></div>
 <div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
 <div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
