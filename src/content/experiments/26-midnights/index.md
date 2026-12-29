@@ -66,9 +66,9 @@ I went with brushstrokes for the final artwork. This is what it looks like when 
 
 <dl class="facts paint-totals">
 <div><dt class="label">26 places, painted once</dt><dd>3,971,293</dd></div>
-<div><dt class="label">At dawn, day, dusk and night</dt><dd>15,104,857</dd></div>
+<div><dt class="label">Dawn, day, dusk, night</dt><dd>15,104,857</dd></div>
 <div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
-<div><dt class="label">Built with</dt><dd>Claude Opus 5.6</dd></div>
+<div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
 </dl>
 
 ## The elevator

@@ -43,15 +43,19 @@
 
       // ---------- load every picture, on top of the finished one that's already there ----------
       const load = async () => {
-        const images = counts.map((_, i) => {
-          const image = new Image();
-          image.src = painting.dataset.files!.replace('%', String(i + 1));
-          image.alt = '';
-          return image;
-        });
-        await Promise.all(images.map((image) => image.decode()));
-        layers = images;
-        picture.append(...images);
+        layers = await Promise.all(
+          counts.map(
+            (_, i) =>
+              new Promise<HTMLImageElement>((resolve, reject) => {
+                const image = new Image();
+                image.onload = () => resolve(image);
+                image.onerror = reject;
+                image.alt = '';
+                image.src = painting.dataset.files!.replace('%', String(i + 1));
+              }),
+          ),
+        );
+        picture.append(...layers);
         show(1);
         slider.hidden = false;
       };
