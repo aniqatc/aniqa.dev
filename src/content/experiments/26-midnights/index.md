@@ -66,10 +66,10 @@ I went with brushstrokes for the final artwork. This is what it looks like when 
 
 Under all that paint, every place is a little 3D model.
 
-![Paris as plain clay-colored blocks: the Eiffel Tower, rows of buildings and a round carousel roof, with blue shadows.](./progress/made-1.jpg 'step: Plain shapes')
-![The same Paris covered in brushstrokes, in flat daytime colors with no shadows.](./progress/made-2.jpg 'step: Brushstrokes on top')
-![Paris at night, with the Eiffel Tower, the windows and the street lamps lit.](./progress/made-3.jpg 'step: Light from the sun, moon and lamps')
-![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: People, traffic and fireworks')
+![Paris as plain clay-colored blocks: the Eiffel Tower, rows of buildings and a round carousel roof, with blue shadows.](./progress/made-1.jpg 'step: **Plain shapes** Every building starts as a simple block, with no color yet.')
+![The same Paris covered in brushstrokes, in flat daytime colors with no shadows.](./progress/made-2.jpg 'step: **Brushstrokes** Strokes cover every surface, each one a slightly different shade.')
+![Paris at night, with the Eiffel Tower, the windows and the street lamps lit.](./progress/made-3.jpg 'step: **Light** The sun, moon and street lamps change the color of every stroke.')
+![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: **Life** People, traffic and fireworks move on top.')
 
 <dl class="facts paint-totals">
 <div><dt class="label">All 26, painted once</dt><dd>3,971,848</dd></div>

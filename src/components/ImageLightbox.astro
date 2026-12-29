@@ -47,13 +47,20 @@
     const triggers: HTMLElement[] = [...pictures, ...notes];
     const imageFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement ? trigger : trigger.querySelector<HTMLImageElement>('img');
+    /** A caption's words, with a colon after its name if it has one ("Light: The sun, moon and…"). */
+    const textOf = (words?: Element | null) => {
+      const text = words?.textContent?.trim() ?? '';
+      const name = words?.querySelector('.step-name')?.textContent;
+      return name ? text.replace(name, `${name}:`) : text;
+    };
     // a note's caption is in its data-caption, a gallery picture's is under it, and an inline picture's is the
     // _italic_ line after it
     const captionFor = (trigger: HTMLElement) =>
       trigger instanceof HTMLImageElement
-        ? (
-            trigger.parentElement?.querySelector(':scope > :is(em, .step-caption)')?.textContent?.trim() ?? ''
-          ).replace(/^Now(?=\S)/, 'Now: ')
+        ? textOf(trigger.parentElement?.querySelector(':scope > :is(em, .step-caption)')).replace(
+            /^Now(?=\S)/,
+            'Now: ',
+          )
         : (trigger.dataset.caption ?? '');
     // a gallery picture (md-sections.mjs): the others in its paragraph, to go through with the arrows or a swipe
     let gallery: HTMLElement[] = [];

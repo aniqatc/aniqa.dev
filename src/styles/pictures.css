@@ -326,6 +326,18 @@ html:has(.lightbox[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* a caption that explains its picture: a name on its own line, and words big enough to read */
+.sec .step-caption:has(> .step-name) {
+  margin-top: 10px;
+  font-size: var(--type-row);
+  line-height: 1.5;
+}
+.sec .step-name {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--fg);
+  font-weight: 600;
+}
 /* how it is today: a small tag, and words that stand out from the earlier steps */
 .sec .step.is-now .step-caption {
   color: var(--fg);

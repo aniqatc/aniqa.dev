@@ -108,15 +108,18 @@ const loopingClip = (node) => {
 // "Now" as a small tag, for how it is today. "| clip: /….mp4" at the end plays a looping clip in its place (like an
 // image titled "clip: …"); written "day:" or "night:" instead, the step only shows in that mood, so a pair of them
 // follows the site's sun / moon button. A caption can hold links, written the usual way: "[Our Street](https://…)".
+// Words in ** at its start are its name, on a line of their own: "**Plain shapes** Every building starts as…".
 const STEP_TITLE = /^step:\s*(.+?)(?:\s*\|\s*(clip|day|night):\s*(\/\S+\.(?:mp4|webm)))?$/s;
 
 /**
- * A caption's words, with each [name](https://address) in them as a link.
+ * A caption's words, with **a name** at the start on its own line, and each [name](https://address) as a link.
  * @param words The caption.
  * @returns Text and link nodes, in order.
  */
 const captionNodes = (words) =>
-  words.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/).flatMap((part) => {
+  words.split(/(^\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/).flatMap((part) => {
+    const name = /^\*\*(.+)\*\*$/.exec(part);
+    if (name) return [element('b', 'step-name', [textNode(name[1])])];
     const link = /^\[([^\]]+)\]\((\S+)\)$/.exec(part);
     if (!link) return part ? [textNode(part)] : [];
     return [
