@@ -64,6 +64,13 @@ I went with brushstrokes for the final artwork. This is what it looks like when 
 ![Paris by day, painted stroke by stroke until the Eiffel Tower stands over the rooftops and the river.](./progress/paint-day.jpg 'paint: day: /lab/26-midnights/paint/day-%.webp | 756 1,890 3,780 7,559 13,229 20,788 31,959 43,044 56,901 74,915 98,471 122,028 159,423')
 ![Paris at night, painted stroke by stroke until the golden Eiffel Tower lights up over the rooftops and the river.](./progress/paint-night.jpg 'paint: night: /lab/26-midnights/paint/night-%.webp | 753 1,883 3,767 7,534 13,184 20,718 31,853 42,938 56,795 74,809 98,365 121,922 159,317')
 
+Under all that paint, every place is a little 3D model.
+
+![Paris as plain clay-colored blocks: the Eiffel Tower, rows of buildings and a round carousel roof, with blue shadows.](./progress/made-1.jpg 'step: Plain shapes')
+![The same Paris covered in brushstrokes, in flat daytime colors with no shadows.](./progress/made-2.jpg 'step: Brushstrokes on top')
+![Paris at night, with the Eiffel Tower, the windows and the street lamps lit.](./progress/made-3.jpg 'step: Light from the sun, moon and lamps')
+![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: People, traffic and fireworks')
+
 <dl class="facts paint-totals">
 <div><dt class="label">All 26, painted once</dt><dd>3,971,848</dd></div>
 <div><dt class="label">Dawn, day, dusk, night</dt><dd>15,107,185</dd></div>
