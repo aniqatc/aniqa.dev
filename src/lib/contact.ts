@@ -4,6 +4,7 @@ export const CONTACT = {
   email: 'hello@aniqa.dev',
   linkedin: '',
   codepen: 'https://codepen.io/aniqatc',
+  x: 'https://x.com/aniqatc',
   medium: '',
   discord: '',
   // the Buttondown username the sign-up forms send to; empty, they only say thanks
