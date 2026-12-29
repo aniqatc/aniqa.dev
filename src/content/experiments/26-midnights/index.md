@@ -20,7 +20,7 @@ There's a stop for every hour from Kiritimati to Honolulu, plus Agra on the half
 
 Every place counts down in its own time zone and tells you when its midnight lands for you. If you're in New York, the first one is at 5 AM on New Year's Eve. The artwork keeps the right time too. When it's morning in Tokyo, it's morning in the painting, and the sun rises and sets when it really does there. So technically, you could use it as a world clock.
 
-And of course, it needed elevator music. Turn the sound on and ride for a bit. It goes quiet for the last ten seconds, then it's all cheering, fireworks and Auld Lang Syne.
+And of course, it needed elevator music. Turn the sound on and ride for a bit. It goes quiet for the last ten seconds of the countdown, then it's all cheering, fireworks and Auld Lang Syne.
 
 The ride doesn't end there. It celebrates 2027 for two weeks, then starts counting down to 2028.
 
