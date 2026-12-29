@@ -31,8 +31,8 @@ I built it with Claude Opus 5.6.
 - Drag the slider to go from day to night.
 - Tap the picture for fireworks.
 - Swipe up or down to change places, or use the arrow keys on a computer.
-- Hit Ride all to see all 26 in a row, or Skip to New Year's to see just one.
-- Tap the sign at the top for every midnight in your own time.
+- Hit Ride all for all 26 midnights in a row, or Skip to New Year's for just one.
+- Tap the sign at the top to see every midnight in your own time.
 - Every place has its own link, like [midnight.aniqa.dev/tokyo](https://midnight.aniqa.dev/tokyo).
 - It's a PWA, so you can add it to your Home Screen.
 
