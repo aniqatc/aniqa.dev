@@ -44,6 +44,22 @@ The ride doesn't end there. It celebrates 2027 for two weeks, then starts counti
 ![A later pixel version on a phone: Anchorage in the frame, with a rolling list to pick a place.](./progress/phone-3.jpg 'step: All 26, with a picker')
 ![The final version on a phone: a painted Paris filling the screen, with the controls in a panel at the bottom.](./progress/phone-4.jpg 'step: Now: The city fills the screen')
 
+## The elevator
+
+![Navy pixel-art elevator doors with square windows.](./progress/doors-1.jpg 'step: Pixel doors')
+![Blue painted elevator doors with square windows and gold frames.](./progress/doors-2.jpg 'step: Painted doors')
+![The final doors in slate blue and gold, with arched windows showing Paris.](./progress/doors-3.jpg 'step: Now: Paris')
+![The same doors in deep red, with Tokyo Tower and Mount Fuji behind the windows.](./progress/doors-4.jpg 'step: Now: Tokyo')
+![The same doors in teal, with northern lights behind the windows.](./progress/doors-5.jpg 'step: Now: Nuuk')
+![The same doors in brown and blue, with the pyramids behind the windows.](./progress/doors-6.jpg 'step: Now: Cairo')
+
+---
+
+Turn your phone sideways, and the elevator goes out of service.
+
+![Closed deep red elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: In Tokyo')
+![The same closed doors and Out of service sign in navy and gold.](./progress/sideways-2.jpg 'step: In New York')
+
 ## The art styles
 
 ![Paris in flat pixel art: the Eiffel Tower between two buildings, over the river.](./progress/paris-1.png 'step: Flat pixels')
@@ -77,22 +93,6 @@ Under all that paint, every place is a little 3D model.
 <div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
 <div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
 </dl>
-
-## The elevator
-
-![Navy pixel-art elevator doors with square windows.](./progress/doors-1.jpg 'step: Pixel doors')
-![Blue painted elevator doors with square windows and gold frames.](./progress/doors-2.jpg 'step: Painted doors')
-![The final doors in slate blue and gold, with arched windows showing Paris.](./progress/doors-3.jpg 'step: Now: Paris')
-![The same doors in deep red, with Tokyo Tower and Mount Fuji behind the windows.](./progress/doors-4.jpg 'step: Now: Tokyo')
-![The same doors in teal, with northern lights behind the windows.](./progress/doors-5.jpg 'step: Now: Nuuk')
-![The same doors in brown and blue, with the pyramids behind the windows.](./progress/doors-6.jpg 'step: Now: Cairo')
-
----
-
-Turn your phone sideways, and the elevator goes out of service.
-
-![Closed deep red elevator doors on a phone held sideways, with a hanging sign: Out of service. Turn your phone upright to ride.](./progress/sideways.jpg 'step: In Tokyo')
-![The same closed doors and Out of service sign in navy and gold.](./progress/sideways-2.jpg 'step: In New York')
 
 ## Our 2027
 
