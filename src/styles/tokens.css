@@ -1,6 +1,5 @@
-/* One site, three moods. Portfolio + case studies = night; writing = dusk (twilight); lab archive, lab notes +
-   experiments = day.
-   Base.astro sets data-mode on <html>. */
+/* One site, two moods: night, where every page starts, and day, once the visitor picks it. Base.astro sets data-theme
+   (the mood) and data-mode (which part of the site) on <html>. */
 :root {
   /* a hairline around app icons, so a dark icon doesn't melt into a dark page (reviews, the writing cards) */
   --icon-ring: color-mix(in srgb, var(--fg) 14%, transparent);
@@ -48,6 +47,7 @@
   color-scheme: dark;
 }
 
+/* day, for the lab's share cards, which have no data-theme (src/pages/dev/) */
 :root[data-mode='lab'] {
   --bg: #e0ddd6;
   --surface: #d2cec4;
@@ -62,8 +62,7 @@
 }
 
 /* ---------- the visitor's choice from the header's sun / moon button (ThemeToggle.astro) ----------
-   Each page opens in its own mood (night for Now and Writing, day for the Lab); a choice made with the button is
-   kept in this browser and set as data-theme on <html>, which wins over the page's own mood. */
+   Every page opens at night; a choice made with the button is kept in this browser and set as data-theme on <html>. */
 :root[data-theme='night'] {
   --rule: #4a4656;
   --bg: #16151b;
@@ -102,4 +101,3 @@
   --accent: var(--pop-lab);
   color-scheme: light;
 }
-

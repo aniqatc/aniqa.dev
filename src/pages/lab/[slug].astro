@@ -102,8 +102,12 @@ const entryLinks = [
   {isExperiment ? (
     <>
       <figure>
+        {/* a stage with themes starts at night, like the page; sketch-runner.ts turns it to day for a visitor who picked that */}
         <div
-          class:list={['stage', { 'stage-art': Art, 'stage-fit': fit, 'stage-with-themes': themes }]}
+          class:list={[
+            'stage',
+            { 'stage-art': Art, 'stage-fit': fit, 'stage-with-themes': themes, night: themes },
+          ]}
           data-sketch={hasScript ? entry.id : undefined}
         >
           {Art && <Art />}

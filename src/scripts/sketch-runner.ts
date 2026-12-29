@@ -61,12 +61,8 @@ onPage(() => {
   // CSS art and studies follow the colours on their own, or listen for the stage:theme event. A stage without
   // themes keeps its daytime colours.
   const followsSite = stage.classList.contains('stage-with-themes');
-  /** Whether the page is at night: the visitor's pick, else the page's own mood (the lab is day). */
-  const siteIsNight = () => {
-    const root = document.documentElement;
-    if (root.dataset.theme === 'night' || root.dataset.theme === 'day') return root.dataset.theme === 'night';
-    return root.dataset.mode !== 'lab';
-  };
+  /** Whether the page is at night: always, unless the visitor picked day. */
+  const siteIsNight = () => document.documentElement.dataset.theme !== 'day';
   const matchSite = () => {
     if (!followsSite) return;
     const night = siteIsNight();

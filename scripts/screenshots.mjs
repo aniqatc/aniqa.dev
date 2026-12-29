@@ -207,6 +207,8 @@ const shootSite = async (browser, { url, colorScheme, switchTheme, whenReady, wi
 const shootStage = async (browser, base, { stagePath, colorScheme, whenReady }) => {
   const context = await browser.newContext({ viewport: SIZE, colorScheme, deviceScaleFactor: 2 });
   const page = await context.newPage();
+  // the site starts at night, and the lab's pictures are taken by day
+  await page.addInitScript(() => localStorage.setItem('theme', 'day'));
   try {
     await page.goto(`${base}${stagePath}`, { waitUntil: 'networkidle', timeout: 45000 });
     await settle(page);

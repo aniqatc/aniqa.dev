@@ -1,8 +1,7 @@
 ---
-// The sun / moon button in the header: flips the site between night and day. Each page opens in its own mood
-// (night for Now and Writing, day for the Lab) until the visitor picks one; the pick is kept in this browser
-// (localStorage "theme") and set as data-theme on <html> by the script in Base.astro's <head>, so it holds on every
-// page. The colours for each choice are in tokens.css.
+// The sun / moon button in the header: flips the site between night and day. Every page opens at night, the Lab
+// too, until the visitor picks day; the pick is kept in this browser (localStorage "theme") and set as data-theme on
+// <html> by the script in Base.astro's <head>, so it holds on every page and in every open tab. The colours for each choice are in tokens.css.
 ---
 
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light">
@@ -23,12 +22,8 @@
   type Theme = 'night' | 'day';
   const THEME_COLOR: Record<Theme, string> = { night: '#16151b', day: '#e0ddd6' };
 
-  /** The mood showing now: the visitor's pick, else the page's own (the Lab is day, the rest night). */
-  const themeNow = (): Theme => {
-    const root = document.documentElement;
-    if (root.dataset.theme === 'night' || root.dataset.theme === 'day') return root.dataset.theme;
-    return root.dataset.mode === 'lab' ? 'day' : 'night';
-  };
+  /** The mood showing now: the visitor's pick, else night. */
+  const themeNow = (): Theme => (document.documentElement.dataset.theme === 'day' ? 'day' : 'night');
 
   /** Labels the button and tints the browser bar for the mood showing. */
   const sync = (button: HTMLButtonElement) => {
@@ -50,12 +45,16 @@
       } catch {
         // private browsing can refuse storage; the mood still changes on this page
       }
-      sync(button);
-      // lets anything on the page that follows the mood catch up (a lab stage with themes: sketch-runner.ts)
-      document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+      // labels the button (below), and lets anything on the page that follows the mood catch up (a lab stage with themes: sketch-runner.ts)
+      document.dispatchEvent(new CustomEvent('themechange'));
     };
+    const onChange = () => sync(button);
     button.addEventListener('click', onClick);
-    return () => button.removeEventListener('click', onClick);
+    document.addEventListener('themechange', onChange);
+    return () => {
+      button.removeEventListener('click', onClick);
+      document.removeEventListener('themechange', onChange);
+    };
   });
 </script>
 
