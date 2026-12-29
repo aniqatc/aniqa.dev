@@ -90,8 +90,8 @@ Under all that paint, every place is a little 3D model.
 ![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: **Life** People, traffic and fireworks move on top.')
 
 <dl class="facts paint-totals">
-<div><dt class="label">All 26, painted once</dt><dd>3,971,848</dd></div>
-<div><dt class="label">Dawn, day, dusk, night</dt><dd>15,107,185</dd></div>
+<div><dt class="label">Brushstrokes, all 26 places</dt><dd>4,003,925</dd></div>
+<div><dt class="label">Brushstrokes, 4 times of day</dt><dd>15,236,720</dd></div>
 <div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
 <div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
 </dl>
