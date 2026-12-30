@@ -19,7 +19,7 @@ export const redis = new Redis({ url: url || 'https://not-configured.invalid', t
 export const LIKE_MAX = 5;
 
 // Entries that got a new address keep the likes saved under their first one.
-const FIRST_SLUG: Record<string, string> = { '27-midnights': '26-midnights' };
+const FIRST_SLUG: Record<string, string> = { '28-midnights': '26-midnights' };
 
 // Generates the Redis keys for an entry's total likes and a specific visitor's likes.
 // likes:<slug> is the entry's total; likes:<slug>:by:<visitor> is one visitor's count, 0–5.

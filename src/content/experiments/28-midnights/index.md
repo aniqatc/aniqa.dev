@@ -1,22 +1,22 @@
 ---
-title: 27 Midnights
+title: 28 Midnights
 type: Interactive
 stack: Canvas / JS
 released: 2026-12
 releasedOrder: 3 # right after X Christmas Tree
 live: midnight.aniqa.dev
-clip: /lab/27-midnights/clip.mp4
-screenshotAlt: '27 Midnights: an elevator open on Paris at midnight, with 2027 painted in gold over the Eiffel Tower and fireworks, next to a panel with the countdown, a time-of-day slider and small round pictures of the 27 places.'
-summary: An elevator that rides through New Year's Eve. The doors open on 27 places across the world as each one reaches midnight.
+clip: /lab/28-midnights/clip.mp4
+screenshotAlt: '28 Midnights: an elevator open on Paris at midnight, with 2027 painted in gold over the Eiffel Tower and fireworks, next to a panel with the countdown, a time-of-day slider and small round pictures of the 33 places.'
+summary: An elevator that rides through New Year's Eve. The doors open on 33 places across the world as each one reaches midnight.
 ---
 
 ## Notes
 
-27 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 27 places across the world's time zones, with an elevator to ride from one midnight to the next.
+28 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 33 places across the world's time zones, with an elevator to ride from one midnight to the next.
 
 I'd been wanting to use an elevator for a project, where the doors open on something new every time. New Year's Eve turned out to be the perfect ride for it. The doors open, you celebrate, they close, and you're off to the next time zone. Instead of a floor number, the sign at the top tells you where you are, with a ding when you arrive.
 
-There's a stop for every hour from Kiritimati to American Samoa, plus Agra on the half hour. I went through a lot of art styles and was picky about the details: the landmarks are where they really are, everything has depth, and the elevator changes color to match each place.
+There's a stop for every hour from Kiritimati to American Samoa, plus Agra and St. John's on the half hour. I went through a lot of art styles and was picky about the details: the landmarks are where they really are, everything has depth, and the elevator changes color to match each place.
 
 Every place counts down in its own time zone and tells you when its midnight lands for you. If you're in New York, the first one is at 5 AM on New Year's Eve. The artwork keeps the right time too. When it's morning in Tokyo, it's morning in the painting, and the sun rises and sets when it really does there. So technically, you could use it as a world clock.
 
@@ -29,15 +29,15 @@ The ride doesn't end there. It celebrates 2027 for two weeks, then starts counti
 - Drag the slider to go from day to night.
 - Tap the picture for fireworks.
 - Swipe up or down to change places, or use the arrow keys on a computer.
-- Hit Ride all for all 27 midnights in a row, or Skip to New Year's for just one.
+- Hit Ride all for all 28 midnights in a row, or Skip to New Year's for just one.
 - Tap the sign at the top to see every midnight in your own time.
 - Every place has its own link, like [midnight.aniqa.dev/tokyo](https://midnight.aniqa.dev/tokyo).
 - It's a PWA, so you can add it to your Home Screen.
 
 ## The idea
 
-![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | day: /lab/27-midnights/street-day.mp4')
-![Our Street on a winter night, lit with Christmas lights, looping through Manhattan, Queens and Long Island.](./progress/street-night.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | night: /lab/27-midnights/street-night.mp4')
+![Our Street on a snowy winter day, looping through Manhattan, Queens and Long Island.](./progress/street-day.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | day: /lab/28-midnights/street-day.mp4')
+![Our Street on a winter night, lit with Christmas lights, looping through Manhattan, Queens and Long Island.](./progress/street-night.jpg 'step: Where it started: [Our Street](https://street.aniqa.dev), from Manhattan to Queens to Long Island | night: /lab/28-midnights/street-night.mp4')
 
 ![An early mock-up on a phone: New York as a small floating island at night, with a crowd and buttons to cheer.](./progress/phone-1.jpg 'step: Floating cities')
 ![An early elevator on a phone: a flat pixel-art Paris in a gold frame, under a countdown.](./progress/phone-2.jpg 'step: An elevator, seen from the front')
@@ -77,8 +77,8 @@ Turn your phone sideways, and the elevator goes out of service.
 
 I went with brushstrokes for the final artwork. This is what it looks like when Paris gets painted.
 
-![Paris by day, painted stroke by stroke until the Eiffel Tower stands over the rooftops and the river.](./progress/paint-day.jpg 'paint: day: /lab/27-midnights/paint/day-%.webp | 756 1,890 3,780 7,559 13,229 20,788 31,959 43,044 56,901 74,915 98,471 122,028 159,423')
-![Paris at night, painted stroke by stroke until the golden Eiffel Tower lights up over the rooftops and the river.](./progress/paint-night.jpg 'paint: night: /lab/27-midnights/paint/night-%.webp | 753 1,883 3,767 7,534 13,184 20,718 31,853 42,938 56,795 74,809 98,365 121,922 159,317')
+![Paris by day, painted stroke by stroke until the Eiffel Tower stands over the rooftops and the river.](./progress/paint-day.jpg 'paint: day: /lab/28-midnights/paint/day-%.webp | 756 1,890 3,780 7,559 13,229 20,788 31,959 43,044 56,901 74,915 98,471 122,028 159,423')
+![Paris at night, painted stroke by stroke until the golden Eiffel Tower lights up over the rooftops and the river.](./progress/paint-night.jpg 'paint: night: /lab/28-midnights/paint/night-%.webp | 753 1,883 3,767 7,534 13,184 20,718 31,853 42,938 56,795 74,809 98,365 121,922 159,317')
 
 Under all that paint, every place is a little 3D model.
 
@@ -88,8 +88,8 @@ Under all that paint, every place is a little 3D model.
 ![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: **Life** People, traffic and fireworks move on top.')
 
 <dl class="facts paint-totals">
-<div><dt class="label">Brushstrokes, all 27 places</dt><dd>4,156,973</dd></div>
-<div><dt class="label">Brushstrokes, 4 times of day</dt><dd>15,804,427</dd></div>
+<div><dt class="label">Brushstrokes, all 33 places</dt><dd>5,248,216</dd></div>
+<div><dt class="label">Brushstrokes, 4 times of day</dt><dd>19,925,944</dd></div>
 <div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
 <div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
 </dl>

@@ -31,8 +31,9 @@ export default defineConfig({
     ),
     // Rflect's two lab entries (the CLI and its landing page) became one project in Selected work
     '/work/rflect-cli': '/work/rflect',
-    // it had 26 places until American Samoa joined
-    '/lab/26-midnights': '/lab/27-midnights',
+    // it was 26 Midnights until American Samoa joined, and 27 until St. John's did
+    '/lab/26-midnights': '/lab/28-midnights',
+    '/lab/27-midnights': '/lab/28-midnights',
     '/lab/rflect-cli': '/work/rflect',
     '/lab/rflect-landing': '/work/rflect',
     // app reviews joined Writing: the reviews page, each review and the reviews feed

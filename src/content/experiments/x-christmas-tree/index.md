@@ -3,7 +3,7 @@ title: X Christmas Tree
 type: Interactive
 stack: WebGL2 / JS / Web Audio
 released: 2026-12
-releasedOrder: 2 # between BeanBoozled Spinner and 27 Midnights
+releasedOrder: 2 # between BeanBoozled Spinner and 28 Midnights
 live: x.tree.aniqa.dev
 clip: /lab/x-christmas-tree/clip.mp4
 screenshotAlt: 'X Christmas Tree: a glowing 3D Christmas tree made of X handles in gold and green on a dark winter night, with ornaments, a star, a trunk of tiny words and presents, and a search box to find your name or handle.'
