@@ -6,17 +6,17 @@ released: 2026-12
 releasedOrder: 3 # right after X Christmas Tree
 live: midnight.aniqa.dev
 clip: /lab/28-midnights/clip.mp4
-screenshotAlt: '28 Midnights: an elevator open on Paris at midnight, with 2027 painted in gold over the Eiffel Tower and fireworks, next to a panel with the countdown, a time-of-day slider and small round pictures of the 33 places.'
-summary: An elevator that rides through New Year's Eve. The doors open on 33 places across the world as each one reaches midnight.
+screenshotAlt: '28 Midnights: an elevator open on Paris at midnight, with 2027 painted in gold over the Eiffel Tower and fireworks, next to a panel with the countdown, a time-of-day slider and small round pictures of the places.'
+summary: An elevator that rides through New Year's Eve. The doors open on 56 places across the world as each one reaches midnight.
 ---
 
 ## Notes
 
-28 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 33 places across the world's time zones, with an elevator to ride from one midnight to the next.
+28 Midnights started with [Our Street](https://street.aniqa.dev), my painted version of the places I've called home. That one's personal, so I wanted to make something anyone could enjoy. It went from my own homes to 56 places across the world's time zones, with an elevator to ride from one midnight to the next.
 
 I'd been wanting to use an elevator for a project, where the doors open on something new every time. New Year's Eve turned out to be the perfect ride for it. The doors open, you celebrate, they close, and you're off to the next time zone. Instead of a floor number, the sign at the top tells you where you are, with a ding when you arrive.
 
-There's a stop for every hour from Kiritimati to American Samoa, plus Agra and St. John's on the half hour. I went through a lot of art styles and was picky about the details: the landmarks are where they really are, everything has depth, and the elevator changes color to match each place.
+There's a stop for every hour from Kiritimati to American Samoa, plus Agra and St. John's on the half hour. I went through a lot of art styles and was picky about the details: the landmarks are real, everything has depth, and the elevator changes color to match each place. The landmarks aren't placed exactly like they are in real life. I included them to distinguish each location.
 
 Every place counts down in its own time zone and tells you when its midnight lands for you. If you're in New York, the first one is at 5 AM on New Year's Eve. The artwork keeps the right time too. When it's morning in Tokyo, it's morning in the painting, and the sun rises and sets when it really does there. So technically, you could use it as a world clock.
 
@@ -31,6 +31,7 @@ The ride doesn't end there. It celebrates 2027 for two weeks, then starts counti
 - Swipe up or down to change places, or use the arrow keys on a computer.
 - Hit Ride all for all 28 midnights in a row, or Skip to New Year's for just one.
 - Tap the sign at the top to see every midnight in your own time.
+- Search for any city or country to see who shares its midnight.
 - Every place has its own link, like [midnight.aniqa.dev/tokyo](https://midnight.aniqa.dev/tokyo).
 - It's a PWA, so you can add it to your Home Screen.
 
@@ -88,9 +89,9 @@ Under all that paint, every place is a little 3D model.
 ![Paris at midnight, with a crowd, traffic, fireworks and 2027 in gold.](./progress/made-4.jpg 'step: **Life** People, traffic and fireworks move on top.')
 
 <dl class="facts paint-totals">
-<div><dt class="label">Brushstrokes, all 33 places</dt><dd>5,304,318</dd></div>
-<div><dt class="label">Brushstrokes, 4 times of day</dt><dd>20,155,687</dd></div>
-<div><dt class="label">Tokens, estimated</dt><dd>~400 million</dd></div>
+<div><dt class="label">Brushstrokes, all 56 places</dt><dd>8,916,564</dd></div>
+<div><dt class="label">Brushstrokes, 4 times of day</dt><dd>33,981,339</dd></div>
+<div><dt class="label">Tokens, estimated</dt><dd>500+ million</dd></div>
 <div><dt class="label">Built with Claude</dt><dd>Opus 5.6</dd></div>
 </dl>
 

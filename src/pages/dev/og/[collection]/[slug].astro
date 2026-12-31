@@ -140,6 +140,9 @@ if (isProject) {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    /* room for letters that hang down, like g, which the cut would otherwise slice */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
   .meta {
     font: 500 20px var(--font-mono);
