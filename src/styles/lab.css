@@ -73,6 +73,14 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
+/* over the list the bar has no line: each year has one, and the two would double up */
+[data-showing='list'] .lab-bar {
+  padding-bottom: 0;
+  border-bottom-color: transparent;
+}
+[data-showing='list'] .lab-year:not(.lab-year:not([hidden]) ~ .lab-year) .year {
+  padding-top: 20px;
+}
 /* inside the scrolling row, an outline outside the button would be cut off */
 .lab-filters button:focus-visible {
   outline-offset: -2px;
@@ -192,11 +200,29 @@
     margin-left: 4px;
   }
   .archive .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
+    gap: 18px 10px;
   }
-  /* a long name takes a second line instead of being cut */
+  /* three across leaves no room beside the name, so the heart goes under it; a long name takes a second line, and the
+     hearts in a row still line up */
+  .tile {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+  }
+  .tile > .like {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    margin: -2px 0 0;
+  }
+  .tile-art {
+    border-radius: 12px;
+  }
+  .tile .drawing :is(path, rect, circle, ellipse) {
+    stroke-width: 0.9;
+  }
   .tile-name {
+    padding: 7px 0 0 2px;
+    font-size: calc(var(--type-row) - 1px);
     white-space: normal;
   }
 }

@@ -31,6 +31,7 @@ onPage(() => {
   if (!views.some((button) => button.dataset.view === choice.view)) choice.view = 'pictures';
 
   const show = () => {
+    lab.dataset.showing = choice.view; // the list has its own lines, so the bar drops its one (lab.css)
     for (const button of filters)
       button.setAttribute('aria-pressed', String(button.dataset.filter === choice.filter));
     for (const button of views)
