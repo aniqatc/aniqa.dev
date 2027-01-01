@@ -130,12 +130,12 @@
   gap: 20px 14px;
   padding-top: 20px;
 }
-/* a long name can take a second line; the hearts in a row still line up */
 .tile {
   position: relative;
   min-width: 0;
   display: grid;
-  grid-template-rows: 1fr auto;
+  align-content: start;
+  container-type: inline-size; /* the names are sized to it on phones */
 }
 .tile > .like {
   justify-self: start;
@@ -162,6 +162,9 @@
   display: block;
   padding: 8px 0 0 2px;
   font: 500 var(--type-row)/1.4 var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.2s;
 }
 .tile > a:hover .tile-name {
@@ -191,7 +194,7 @@
     margin-left: 4px;
   }
   .archive .tiles {
-    gap: 18px 10px;
+    gap: 18px 8px;
   }
   .tile-art {
     border-radius: 12px;
@@ -200,8 +203,13 @@
     stroke-width: 0.9;
   }
   .tile-name {
-    padding: 7px 0 0 2px;
-    font-size: calc(var(--type-row) - 1px);
+    /* every name on one line: a 19-letter one (BeanBoozled Spinner) just fits, however wide the phone is */
+    padding: 7px 0 0;
+    font-size: min(calc(var(--type-row) - 1px), 9.2cqi);
+    letter-spacing: -0.04em;
+  }
+  .tile > .like {
+    margin-left: -3px; /* the heart's edge under the name's */
   }
 }
 @media (prefers-reduced-motion: reduce) {
