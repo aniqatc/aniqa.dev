@@ -11,8 +11,8 @@ summary: A wall where anyone can put up a goal or a prediction for 2027 and sign
 
 ## Notes
 
-I made it to share goals on a shared wall. Thought it would be fun to make and share in the community.
+I made it to share goals and predictions on a shared wall. It also allows people to sign other people's goals and predictions. Thought it would be fun to make and share in the community.
 
-First time integrating sign-on with X and Google. Added an admin panel to review goals set by users that are not logged in, and filtered content too.
+First time sharing login state, allowing people to log in with both X and Google and having that share a single auth account. Added an admin panel to review goals set by users that are not logged in, and filtered content too.
 
 Next December, we can all come back and see what came true.
