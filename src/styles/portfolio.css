@@ -143,23 +143,30 @@ body:has(.pf) > main {
 .lab-folder-drawing .guide {
   display: none; /* the drawing's floor: it's in a folder here, not on a tile */
 }
+/* small here, so its accent lines are as thin as the rest; and only what's in the crop shows (no beans beside the folder) */
+.lab-folder-drawing .accent-line {
+  stroke-width: 1.1;
+}
+.lab-folder-drawing:nth-child(2) .drawing {
+  overflow: hidden;
+}
 .lab-folder-drawing:nth-child(1) {
   --tilt: -5deg;
-  left: -2px;
-  bottom: 16px;
-  width: 80px;
+  left: 1px;
+  bottom: 31px;
+  width: 61px;
 }
 .lab-folder-drawing:nth-child(2) {
   --tilt: 7deg;
-  right: -3px;
-  bottom: 38px;
-  width: 66px;
+  right: -5px;
+  bottom: 37px;
+  width: 62px;
 }
 .lab-folder-drawing:nth-child(3) {
   --tilt: 3deg;
-  left: 33px;
-  bottom: 17px;
-  width: 70px;
+  left: 46px;
+  bottom: 22px;
+  width: 60px;
 }
 /* the folder's front flap, over the bottom of the drawings */
 .lab-folder-front {
