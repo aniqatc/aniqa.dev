@@ -123,7 +123,7 @@
 }
 
 /* ---------- pictures: equal squares, a line drawing in each (drawings.css), its name and then its likes under it.
-   Four across on every screen ---------- */
+   Four across on the full column, three on anything narrower ---------- */
 .archive .tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -171,18 +171,8 @@
   color: var(--accent);
 }
 @media (max-width: 760px) {
-  /* every name stays on one line in its narrow square, however wide the phone is: the body font is narrower than the mono
-     one, and the size follows the square. A very long name (BeanBoozled Spinner) is a touch smaller, so it isn't cut off */
-  .tile-name {
-    padding: 7px 0 0;
-    font-family: var(--font-body);
-    line-height: 16px; /* the same for every name, so the likes under them line up */
-    font-size: min(calc(var(--type-row) - 1px), 11.6cqi);
-    letter-spacing: -0.02em;
-  }
-  .tile-name.long {
-    font-size: min(calc(var(--type-row) - 1px), 10.6cqi);
-    letter-spacing: -0.04em;
+  .archive .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
@@ -204,13 +194,19 @@
     margin-left: 4px;
   }
   .archive .tiles {
-    gap: 16px 6px;
+    gap: 18px 8px;
   }
   .tile-art {
     border-radius: 12px;
   }
   .tile .drawing :is(path, rect, circle, ellipse) {
     stroke-width: 0.9;
+  }
+  .tile-name {
+    /* every name on one line: a 19-letter one (BeanBoozled Spinner) just fits, however wide the phone is */
+    padding: 7px 0 0;
+    font-size: min(calc(var(--type-row) - 1px), 9.2cqi);
+    letter-spacing: -0.04em;
   }
   .tile > .like {
     margin-left: -3px; /* the heart's edge under the name's */
