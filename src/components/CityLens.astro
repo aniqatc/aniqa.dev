@@ -3,30 +3,69 @@
 // the season and the light it is in New York right now: sunrise, day, sunset or night. The lens drifts on its own until
 // you point at it or drag it, and a tap jumps ahead, to the next season and the next time of day. The drawing and the
 // sixteen paintings are in src/assets/nyc/, all made from one model (scripts/nyc/), so they line up exactly.
-// city-lens.ts moves the lens and loads each painting only when it's needed.
+// city-lens.ts moves the lens and loads each painting only when it's needed. The cars, the carriage and the people move
+// (city-life.ts): painted inside the lens, and drawn in lines outside it, which is why the drawing comes in slices.
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-import lines from '../assets/nyc/lines.svg?raw';
+import lines from '../assets/nyc/lines.json';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/nyc/*.webp', { eager: true });
+const named = (name: string) => files[`../assets/nyc/${name}.webp`].default;
 const paintings = await Promise.all(
-  Object.entries(files).map(async ([path, { default: src }]) => ({
-    name: path.split('/').at(-1)!.replace('.webp', ''), // winter-day, fall-night…
-    src: (await getImage({ src, width: 1100, format: 'webp', quality: 78 })).src,
-  })),
+  ['winter', 'spring', 'summer', 'fall'].flatMap((season) =>
+    ['dawn', 'day', 'dusk', 'night'].map(async (time) => ({
+      name: `${season}-${time}`,
+      src: (await getImage({ src: named(`${season}-${time}`), width: 1100, format: 'webp', quality: 78 }))
+        .src,
+      life: named(`${season}-${time}-life`).src,
+      front: named(`${season}-front`).src,
+    })),
+  ),
 );
+
+// the line drawing, back to front: a slice of the city, then whatever drives in front of it, and so on
+const [W, H] = lines.size;
+const movers = Object.entries(lines.movers).map(([name, { lane, box, home, svg }]) => ({
+  name,
+  lane,
+  svg,
+  home,
+  viewBox: box.join(' '),
+  style: `left:${(box[0] / W) * 100}%;top:${(box[1] / H) * 100}%;width:${(box[2] / W) * 100}%;height:${(box[3] / H) * 100}%`,
+}));
 ---
 
 <button type="button" class="city" data-city aria-label="New York, drawn in lines and painted">
-  <Fragment set:html={lines} />
+  {lines.slices.map((slice, i) => (
+    <>
+      <svg class="city-slice" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" set:html={slice} />
+      {movers
+        .filter(({ lane }) => lane === lines.lanes[i])
+        .map(({ name, viewBox, style, home, svg }) => (
+          <span class="city-mover" data-mover={name} data-x={home[0]} data-z={home[1]} style={style}>
+            <svg viewBox={viewBox} aria-hidden="true" set:html={svg} />
+          </span>
+        ))}
+    </>
+  ))}
   <span class="city-lens" aria-hidden="true">
     <span class="city-paint">
-      {paintings.map(({ name, src }) => (
-        <img data-painting={name} data-src={src} alt="" width="1100" height="795" decoding="async" />
+      {paintings.map(({ name, src, life, front }) => (
+        <img
+          data-painting={name}
+          data-src={src}
+          data-life={life}
+          data-front={front}
+          alt=""
+          width="1100"
+          height="795"
+          decoding="async"
+        />
       ))}
+      <canvas data-life-canvas></canvas>
     </span>
   </span>
-  <span class="city-ring" aria-hidden="true"></span>
+  <span class="city-ring" data-ring aria-hidden="true"></span>
 </button>
 
 <script>
@@ -51,12 +90,21 @@ const paintings = await Promise.all(
     touch-action: pan-y;
     -webkit-tap-highlight-color: transparent;
   }
-  .city > :global(svg) {
+  .city-slice {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
+  }
+  .city-mover {
+    position: absolute;
+    will-change: transform;
+  }
+  .city-mover svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .city :global(svg :is(path, ellipse)) {
     fill: var(--bg);
@@ -105,6 +153,11 @@ const paintings = await Promise.all(
   }
   .city-paint img[data-on] {
     opacity: 1;
+  }
+  .city-paint canvas {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
   }
   .city-ring {
     position: absolute;

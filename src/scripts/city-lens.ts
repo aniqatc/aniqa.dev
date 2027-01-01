@@ -1,5 +1,7 @@
 // The lens over New York on the home page (CityLens.astro): it drifts along a slow loop, follows the pointer while
-// it's over the picture, and drifts on from there a moment after it leaves. Under reduced motion it stays where it's put.
+// it's over the picture, and drifts on from there a moment after it leaves. What moves in the city is in city-life.ts.
+// Under reduced motion it all stays where it's put.
+import { cityLife } from './city-life';
 import { onPage } from './page';
 
 // ---------- what it's like in New York right now ----------
@@ -41,6 +43,9 @@ onPage(() => {
   const city = document.querySelector<HTMLButtonElement>('[data-city]');
   if (!city) return;
   const paintings = [...city.querySelectorAll<HTMLImageElement>('[data-painting]')];
+  const ring = city.querySelector<HTMLElement>('[data-ring]')!;
+  const life = cityLife(city);
+  let radius = 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let ahead = 0; // how many taps ahead of now it is, back to now after four
 
@@ -58,13 +63,24 @@ onPage(() => {
       'aria-label',
       `New York, painted in ${SEASONS[season]} ${TIME_WORDS[time]}. Show another season and time`,
     );
+    const extras = [next.dataset.life!, next.dataset.front!].map((src) =>
+      Object.assign(new Image(), { src }),
+    );
     next
       .decode()
       .catch(() => {})
       .then(() => {
         if (city.dataset.showing !== name) return;
+        life.hide();
         for (const image of paintings) image.toggleAttribute('data-on', image === next);
       });
+    Promise.all([next, ...extras].map((image) => image.decode()))
+      .then(() => {
+        if (city.dataset.showing !== name) return;
+        life.show(name, next, extras[0], extras[1]);
+        life.draw(at, radius, frame ? 0 : 1000);
+      })
+      .catch(() => {}); // without its moving pieces it's simply still
   };
   const onClick = () => {
     ahead = (ahead + 1) % 4;
@@ -93,6 +109,8 @@ onPage(() => {
     at.x += (to.x - at.x) * ease;
     at.y += (to.y - at.y) * ease;
     place();
+    life.step(passed);
+    life.draw(at, radius, passed);
   };
   const start = () => {
     if (frame || calm.matches) return;
@@ -114,6 +132,7 @@ onPage(() => {
     if (!frame) {
       Object.assign(at, target);
       place();
+      life.draw(at, radius, 1000);
     }
   };
   const onLeave = () => {
@@ -125,6 +144,12 @@ onPage(() => {
   // it only moves while it's on screen
   const watcher = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
   watcher.observe(city);
+  const sizes = new ResizeObserver(() => {
+    radius = ring.offsetWidth / 2;
+    life.fit();
+    life.draw(at, radius, 1000);
+  });
+  sizes.observe(city);
   city.addEventListener('pointermove', onPoint);
   city.addEventListener('pointerdown', onPoint);
   city.addEventListener('pointerleave', onLeave);
@@ -138,6 +163,7 @@ onPage(() => {
     stop();
     clearTimeout(release);
     watcher.disconnect();
+    sizes.disconnect();
     calm.removeEventListener('change', onCalm);
     clearInterval(clock);
   };
