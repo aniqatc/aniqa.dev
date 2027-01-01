@@ -23,7 +23,8 @@ export const SHIPPED: NowItem[] = [
   {
     title: 'Rflect',
     blurb: 'A daily guided journal that lives in your terminal.',
-    href: '/work/rflect',
+    // its write-up stays at /work/rflect (src/content/projects/rflect/), to move to the lab when Rflect is retired from here
+    href: 'https://rflect.aniqa.dev',
     icon: 'rflect',
   },
 ];
