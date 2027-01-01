@@ -86,8 +86,13 @@ body:has(.pf) > main {
   margin: 0;
 }
 .intro-row dd {
+  --now-icon: 36px; /* the app icon at the start of a row (Shipped, Building, Writing) */
   margin: 0;
   min-width: 0;
+}
+/* beside an icon, the text sets the line, so the row's label sits level with the title instead of the icon's bottom edge */
+.intro-row :is(.building li > div, .writing-row-text) {
+  align-self: baseline;
 }
 .chips {
   display: flex;

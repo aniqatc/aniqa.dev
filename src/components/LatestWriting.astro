@@ -29,45 +29,47 @@ const row =
 const isReview = latest?.kind === 'review';
 ---
 
-{
-  row && (
-    <div class="intro-row writing-row">
-      <dt class="label">Writing</dt>
-      <dd>
-        {/* a review's app icon, or its first letter on its brand colour; a post gets a small page */}
-        {isReview ? (
-          <span class="writing-row-icon" style={`--brand:${'brand' in row ? row.brand : ''}`} aria-hidden="true">
-            {'logo' in row && row.logo ? (
-              <Image src={row.logo} alt="" widths={[40, 60]} sizes="20px" />
-            ) : (
-              row.title.charAt(0)
-            )}
-          </span>
-        ) : (
-          <svg class="writing-row-page" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM7.5 9.5h5M7.5 13h5" />
-          </svg>
-        )}
-        <div class="writing-row-text">
-          <div class="writing-row-title-row">
-            <a class="writing-row-title" href={row.href}>
-              {row.title}
-            </a>
-            <span class="writing-row-pill">{row.pill}</span>
-          </div>
-          <span class="writing-row-summary">{row.line}</span>
+{row && (
+  <div class="intro-row writing-row">
+    <dt class="label">Writing</dt>
+    <dd>
+      {/* a review's app icon, or its first letter on its brand colour; a post gets a small page */}
+      {isReview ? (
+        <span
+          class="writing-row-icon"
+          style={`--brand:${'brand' in row ? row.brand : ''}`}
+          aria-hidden="true"
+        >
+          {'logo' in row && row.logo ? (
+            <Image src={row.logo} alt="" widths={[72, 108]} sizes="36px" />
+          ) : (
+            row.title.charAt(0)
+          )}
+        </span>
+      ) : (
+        <svg class="writing-row-page" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4.5 2.5h7.5l3.5 3.5v11.5h-11zM7.5 9.5h5M7.5 13h5" />
+        </svg>
+      )}
+      <div class="writing-row-text">
+        <div class="writing-row-title-row">
+          <a class="writing-row-title" href={row.href}>
+            {row.title}
+          </a>
+          <span class="writing-row-pill">{row.pill}</span>
         </div>
-      </dd>
-    </div>
-  )
-}
+        <span class="writing-row-summary">{row.line}</span>
+      </div>
+    </dd>
+  </div>
+)}
 
 <style>
   /* ---------- the icon, then the title and pill on one line with the summary under them ---------- */
   .writing-row dd {
     display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: var(--now-icon) minmax(0, 1fr);
+    gap: 14px;
     align-items: start;
     margin: 0;
   }
@@ -97,25 +99,26 @@ const isReview = latest?.kind === 'review';
     border-color: var(--accent);
   }
 
-  /* a review's icon: small, rounded, with the hairline edge every review icon has */
+  /* a review's icon: the same size and shape as the ones above it, with the hairline edge every review icon has */
   .writing-row-icon {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
+    width: var(--now-icon);
+    height: var(--now-icon);
+    border-radius: 23%;
     overflow: hidden;
     background: var(--brand);
     outline: 1px solid var(--icon-ring);
     outline-offset: -1px;
-    font: 800 11px/1 var(--font-display);
+    font: 800 18px/1 var(--font-display);
     color: #fff;
   }
   .writing-row-page {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
+    margin: 4px;
     fill: none;
     stroke: var(--accent);
     stroke-width: 1.3;
@@ -158,6 +161,13 @@ const isReview = latest?.kind === 'review';
   @media (prefers-reduced-motion: reduce) {
     .writing-row-title {
       transition: none;
+    }
+  }
+  /* on a phone the line is narrower, so it gets a third line before it's cut off */
+  @media (max-width: 650px) {
+    .writing-row-summary {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
     }
   }
 </style>

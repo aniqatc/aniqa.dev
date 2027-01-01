@@ -1,7 +1,7 @@
 // Short lists for the portfolio intro and the lab
 
-/** The small pictures a home page row can start with, drawn in NowIcon.astro. */
-export type NowIconName = 'door' | 'terminal' | 'flower';
+/** The small pictures a home page row can start with, each one the project's own, listed in NowIcon.astro. */
+export type NowIconName = 'little-doors' | 'rflect' | 'for-zayn';
 
 /** One in-progress item. `href` is optional: a full URL opens in a new tab with ↗, a site path (/lab/…) opens in place.
  * `status` is optional: a short word in an accent pill after the title, and it colours the title in the accent
@@ -18,13 +18,13 @@ export const SHIPPED: NowItem[] = [
     blurb: 'A festive advent calendar that lives in your Mac’s menu bar.',
     href: 'https://littledoors.app',
     status: 'Launched',
-    icon: 'door',
+    icon: 'little-doors',
   },
   {
     title: 'Rflect',
     blurb: 'A daily guided journal that lives in your terminal.',
     href: '/work/rflect',
-    icon: 'terminal',
+    icon: 'rflect',
   },
 ];
 
@@ -34,7 +34,7 @@ export const BUILDING: NowItem[] = [
     title: 'For Zayn',
     blurb: 'A little hub for everything I make for my son.',
     href: 'https://zayn.aniqa.dev',
-    icon: 'flower',
+    icon: 'for-zayn',
   },
   // next up:
   // {
