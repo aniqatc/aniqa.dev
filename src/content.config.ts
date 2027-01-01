@@ -27,7 +27,8 @@ const base = z.object({
   repo: z.string().optional(), // the GitHub repository name under github.com/aniqatc
   summary: z.string(), // a brief summary or lede for the detail page
   updated: monthOrDay.optional(), // the last revisited date; the 3 newest get an "Updated" tag (shown as the month)
-  draft: z.boolean().default(false), // hidden from the portfolio and lab
+  // hidden from the portfolio and lab; `preview` still shows it on the dev server and Vercel preview links
+  draft: z.union([z.boolean(), z.literal('preview')]).default(false),
   screenshotAlt: z.string().optional(), // what's on screen in screenshot.png
 });
 

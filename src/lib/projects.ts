@@ -24,8 +24,11 @@ const byRelease = (a: Entry, b: Entry) =>
   sameMonthPosition(a) - sameMonthPosition(b) ||
   a.data.title.localeCompare(b.data.title);
 
-// Determines if an entry is visible (anything that is not a draft).
-const visible = (e: Entry) => !e.data.draft;
+// Determines if an entry is visible: anything that is not a draft, plus `draft: preview` ones on the dev server and on
+// Vercel's preview links, to look at before they're out.
+const onPreview = () =>
+  import.meta.env.DEV || (import.meta.env.VERCEL_ENV ?? process.env.VERCEL_ENV) === 'preview';
+const visible = ({ data: { draft } }: Entry) => !draft || (draft === 'preview' && onPreview());
 
 // Fetches the selected portfolio projects (src/content/projects), sorted by their `order` field.
 export async function getSelected(): Promise<Project[]> {

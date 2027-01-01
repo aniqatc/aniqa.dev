@@ -35,7 +35,9 @@ const fullTitle = title ? `${title} — aniqa.dev` : 'aniqa.dev';
 // link previews: each page's own address, and its card from `npm run og` (an entry's own, or the portfolio / lab one)
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // writing has no card of its own yet, so it uses the portfolio's
-const image = new URL(ogImage ?? `/og-${mode === 'lab' ? 'lab' : 'portfolio'}.png`, Astro.site);
+// raise CARDS when the portfolio or lab card changes: X and others keep a picture for as long as its address is the same
+const CARDS = 2;
+const image = new URL(ogImage ?? `/og-${mode === 'lab' ? 'lab' : 'portfolio'}.png?v=${CARDS}`, Astro.site);
 const imageAlt = ogImage
   ? `${title}, on aniqa.dev`
   : mode === 'lab'
@@ -125,8 +127,13 @@ const imageAlt = ogImage
     <link rel="alternate" type="application/rss+xml" title="Aniqa: everything new" href="/rss.xml" />
     <!-- anything else a page adds to the head, e.g. a review's structured data -->
     <slot name="head" />
-    <!-- links swap pages in place with a cross-fade, so portfolio ↔ lab fades between night and day -->
-    <ClientRouter />
+    <!-- links swap pages in place with a cross-fade, so portfolio ↔ lab fades between night and day. Not in Safari (or
+         any browser on an iPhone, which are all Safari underneath): a page once got stuck there, and its page-change
+         animation is the likeliest reason, so there the next page simply appears -->
+    <script is:inline>
+      if ('GestureEvent' in window) document.startViewTransition = undefined;
+    </script>
+    <ClientRouter fallback="swap" />
   </head>
   <body>
     <Header mode={mode} />

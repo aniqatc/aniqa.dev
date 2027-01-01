@@ -28,7 +28,8 @@ async function postsItems(): Promise<FeedItem[]> {
 
 async function labItems(): Promise<FeedItem[]> {
   // a lab entry is dated by its month (or the day it was revisited); the 1st stands in for a month
-  return real(await getLab()).map((entry) => {
+  const lab = real(await getLab()).filter((entry) => !entry.data.draft);
+  return lab.map((entry) => {
     const when = entry.data.updated ?? entry.data.released;
     return {
       title: entry.data.title,
