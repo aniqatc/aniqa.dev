@@ -1,56 +1,63 @@
 ---
+import '../styles/drawings.css';
 import '../styles/portfolio.css';
 import Base from '../layouts/Base.astro';
 import LatestWriting from '../components/LatestWriting.astro';
 import NowBuilding from '../components/NowBuilding.astro';
 import SignupRow from '../components/SignupRow.astro';
+import StreetLens from '../components/StreetLens.astro';
+import { drawingFor } from '../lib/drawings';
 import { SHIPPED } from '../lib/now';
-import { getImage } from 'astro:assets';
-import { getLab, real } from '../lib/projects';
-import { folderPictureFor } from '../lib/screenshots';
+import { byYear, getLab, real } from '../lib/projects';
 
-// The Lab row: a folder with the two newest lab entries peeking out, tinted mint so they sit on the dark page
-const FOLDER_PAGES = 2;
 const labEntries = real(await getLab());
-const newestWithPictures = [...labEntries]
+
+// The Lab row's folder: three lab drawings poking out of the top, each cropped to its shape (a viewBox on drawing.svg).
+// The first is at the back. Where each one sits is in portfolio.css.
+const FOLDER = [
+  { slug: '28-midnights', viewBox: '38 14 124 156' },
+  { slug: 'beanboozled-spinner', viewBox: '40 76 120 78' },
+  { slug: 'x-christmas-tree', viewBox: '40 14 120 156' },
+];
+
+// and its squares: one for every entry, oldest first, each year a little stronger than the one before
+const years = byYear(labEntries)
   .reverse()
-  .filter((entry) => folderPictureFor(entry))
-  .slice(0, FOLDER_PAGES);
-// back page first, so the newest entry is drawn last and sits in front
-const folderImages = (
-  await Promise.all(
-    newestWithPictures.map((entry) =>
-      getImage({ src: folderPictureFor(entry)!, width: 240, format: 'webp' }),
-    ),
-  )
-).reverse();
+  .map(([year, entries], i, all) => ({
+    year,
+    entries: [...entries].reverse(),
+    strength: Math.round(26 + (74 * i) / Math.max(1, all.length - 1)),
+  }));
+const squaresLabel = `${labEntries.length} entries: ${years.map(({ year, entries }) => `${entries.length} from ${year}`).join(', ')}`;
 ---
 
-{/* Home: just the intro, centred on the page: Shipped (with Selected work), Building, Writing, and the Lab row
-    with a folder of its newest screenshots peeking out. */}
+{/* Home: the intro with our street beside it, then Shipped (with Selected work), Building, Writing and the Lab row. */}
 <Base mode="portfolio">
   <main class="wrap pf">
     <section class="intro" aria-labelledby="pf-h">
-      <h1 id="pf-h">
-        Aniqa<span class="dot">.</span>
-      </h1>
-      <p class="lede">
-        I started building to see how things work.<br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
-      </p>
-      <p class="intro-role label">Software engineer in New York</p>
+      <div class="intro-top">
+        <h1 id="pf-h">
+          Aniqa<span class="dot">.</span>
+        </h1>
+        <p class="lede">
+          I started building to see how things work.<br class="lede-break" /> Now I build <em>delightful little things</em> for the web.
+        </p>
+        <p class="intro-role label">
+          Software engineer in New York <span class="intro-time" data-new-york-time></span>
+        </p>
+        <StreetLens />
+      </div>
       <dl class="intro-list">
-        <NowBuilding label="Shipped" items={SHIPPED} marker="check" />
-        <NowBuilding />
+        <NowBuilding label="Shipped" items={SHIPPED} />
+        <NowBuilding pulse />
         <LatestWriting />
         <div class="intro-row lab-row">
           <dt class="label">Lab</dt>
           <dd>
             <a class="lab-fan-link" href="/lab">
               <span class="lab-folder" aria-hidden="true">
-                {folderImages.map((image) => (
-                  <span class="lab-folder-page">
-                    <img src={image.src} alt="" width="120" height="75" loading="lazy" decoding="async" />
-                  </span>
+                {FOLDER.map(({ slug, viewBox }) => (
+                  <span class="lab-folder-drawing" set:html={drawingFor(slug, viewBox)} />
                 ))}
                 <svg class="lab-folder-front" viewBox="0 0 132 60" width="132" height="60">
                   <path d="M2 10a6 6 0 0 1 6-6h34l8 7h74a6 6 0 0 1 6 6v35a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Z" />
@@ -61,7 +68,16 @@ const folderImages = (
                 <span class="lab-fan-title">
                   See the lab <span aria-hidden="true">→</span>
                 </span>
-                <span class="lab-fan-blurb">My digital sketchbook: everything I’ve made while learning.</span>
+                <span class="lab-fan-blurb" data-lab-line>My digital sketchbook: everything I’ve made while learning.</span>
+                <span class="lab-squares" role="img" aria-label={squaresLabel} data-lab-squares>
+                  {years.map(({ year, entries, strength }) => (
+                    <span style={`--strength:${strength}%`}>
+                      {entries.map((entry) => (
+                        <i data-name={`${entry.data.title}, ${year}`} />
+                      ))}
+                    </span>
+                  ))}
+                </span>
               </span>
             </a>
           </dd>
@@ -75,3 +91,7 @@ const folderImages = (
     </div>
   </main>
 </Base>
+
+<script>
+  import '../scripts/home';
+</script>

@@ -1,0 +1,86 @@
+/* ---------- The lab's line drawings (drawing.svg, src/lib/drawings.ts). Every shape is the tile's colour with a thin
+   line around it; a class on a shape says when it's something else:
+     accent        filled with the accent            accent-line   an open line in the accent
+     tint          a light wash of the accent        shade         a wash as strong as its group's --k
+     line          an open line, no fill             guide         the faint outline of the floor
+     dashed        a dashed open line                dot           a small solid dot
+     paper         a shape cut out of the accent     paper-line    a line cut out of the accent
+     cursor        the solid mouse pointer           on-accent     words on the accent ---------- */
+.drawing {
+  --fill: var(--tile);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.drawing :is(path, rect, circle, ellipse) {
+  fill: var(--fill);
+  stroke: var(--drawing);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 0.3s,
+    stroke 0.6s;
+}
+.drawing .guide {
+  fill: none;
+  stroke: var(--drawing-guide);
+}
+.drawing .line {
+  fill: none;
+}
+.drawing .accent {
+  fill: var(--accent);
+}
+.drawing .tint {
+  fill: color-mix(in srgb, var(--accent) 22%, var(--fill));
+}
+.drawing .shade {
+  fill: color-mix(in srgb, var(--accent) var(--k), var(--fill));
+}
+.drawing .paper {
+  fill: var(--fill);
+  stroke: none;
+}
+.drawing .paper-line {
+  fill: none;
+  stroke: var(--tile);
+  stroke-width: 1.6;
+}
+.drawing .accent-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.drawing .dashed {
+  fill: none;
+  stroke-dasharray: 3 3;
+}
+.drawing .dot {
+  fill: var(--drawing);
+  stroke: none;
+}
+.drawing .cursor {
+  fill: var(--fg);
+  stroke: var(--tile);
+}
+.drawing text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  fill: var(--drawing);
+}
+.drawing .on-accent {
+  fill: var(--tile);
+}
+/* at night the accent is bright, so its edges are dark instead of light */
+:root:not([data-theme='day'], [data-mode='lab']:not([data-theme='night'])) .drawing :is(.accent, .shade) {
+  stroke: var(--tile);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawing * {
+    transition: none;
+  }
+}

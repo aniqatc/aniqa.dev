@@ -1,31 +1,35 @@
 ---
-// Portfolio intro: a list under a label, each item marked with a pulsing dot (Building) or a check (Shipped); edit both lists in
-// src/lib/now.ts. The section hides itself when its list is empty.
+// Portfolio intro: a list under a label, each item starting with its small icon (or a check, if it has none); edit both
+// lists in src/lib/now.ts. Building's label has a pulsing dot, for things in progress. The section hides itself when its list is empty.
+import NowIcon from './NowIcon.astro';
 import NowTitle from './NowTitle.astro';
 import { BUILDING, type NowItem } from '../lib/now';
 
 interface Props {
   label?: string; // the row's label on the left
   items?: NowItem[]; // the list to show; Building's by default
-  /** what marks each item: a pulsing dot for things in progress, a check for things that are out */
-  marker?: 'pulse' | 'check';
+  /** a pulsing dot after the label, for things in progress */
+  pulse?: boolean;
 }
-const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
+const { label = 'Building', items = BUILDING, pulse = false } = Astro.props;
 ---
 
 {items.length > 0 && (
   <div class="intro-row">
-    <dt class="label">{label}</dt>
+    <dt class="label">
+      {label}
+      {pulse && <i class="dot-on" aria-hidden="true" />}
+    </dt>
     <dd>
       <ul class="building">
-        {items.map(({ title, blurb, href, status }) => (
+        {items.map(({ title, blurb, href, status, icon }) => (
           <li class:list={{ 'building-highlight': status }}>
-            {marker === 'check' ? (
+            {icon ? (
+              <NowIcon name={icon} />
+            ) : (
               <svg class="marker-check" viewBox="0 0 12 12" aria-hidden="true">
                 <path d="M2.5 6.4l2.3 2.3 4.7-5.2" />
               </svg>
-            ) : (
-              <i class="dot-on" aria-hidden="true" />
             )}
             <div>
               <div class="building-title-row">
@@ -52,28 +56,30 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   li {
     display: grid;
-    grid-template-columns: 12px minmax(0, 1fr);
+    grid-template-columns: 20px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
   }
-  /* ---------- the markers: a pulsing dot (Building), a check (Shipped) ---------- */
+  /* ---------- the pulsing dot after Building, and the check for an item without an icon ---------- */
   .dot-on {
-    width: 7px;
-    height: 7px;
-    margin: 5px 0 0 2px;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: 1px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
     animation: building-pulse 2s ease-in-out infinite;
   }
   .marker-check {
     width: 12px;
     height: 12px;
-    margin-top: 2px;
+    margin: 4px;
     fill: none;
     stroke: var(--accent);
     stroke-width: 1.8;
@@ -82,7 +88,7 @@ const { label = 'Building', items = BUILDING, marker = 'pulse' } = Astro.props;
   }
   li b {
     display: block;
-    font: 500 var(--type-row)/1.4 var(--font-mono);
+    font: 500 var(--type-row)/20px var(--font-mono);
     color: var(--fg);
   }
   /* ---------- Highlighted item: accent title, then a status pill like the spotlight's "Out now" ---------- */

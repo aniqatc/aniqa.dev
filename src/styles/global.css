@@ -28,6 +28,26 @@ body::before {
   background: var(--bg);
   transition: background-color 0.6s ease;
 }
+/* ---------- a thin line down each side of the column, on the home page and the Lab ---------- */
+body:has(.pf, .wrap.lab) {
+  position: relative;
+}
+body:has(.pf, .wrap.lab)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--column) + 48px);
+  margin: 0 auto;
+  border-inline: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  body:has(.pf, .wrap.lab)::after {
+    display: none;
+  }
+}
 img {
   max-width: 100%;
 }

@@ -1,0 +1,21 @@
+---
+// A lab entry as a picture: its line drawing on a square, then its name and likes. The whole tile opens the entry.
+import LikeButton from './LikeButton.astro';
+import { drawingFor } from '../lib/drawings';
+import { labGroup, type LabEntry } from '../lib/projects';
+
+interface Props {
+  entry: LabEntry;
+}
+
+const { entry } = Astro.props;
+const { title, type } = entry.data;
+---
+
+<li class="tile" data-group={labGroup(type)}>
+  <a href={`/lab/${entry.id}`}>
+    <span class="tile-art" set:html={drawingFor(entry.id)} />
+    <span class="tile-name">{title}</span>
+  </a>
+  <LikeButton slug={entry.id} title={title} />
+</li>

@@ -48,6 +48,18 @@ export function byYear<T extends Entry>(entries: T[]): [string, T[]][] {
   return [...groups];
 }
 
+// ---------- the Lab's filters: each entry's type belongs to one of four groups ----------
+export const LAB_GROUPS = [
+  { id: 'interactive', label: 'Interactive', types: ['interactive'] },
+  { id: 'apps', label: 'Apps', types: ['web app', 'full stack', 'dashboard'] },
+  { id: 'studies', label: 'Studies', types: ['css study', 'js study', 'challenge'] },
+  { id: 'pages', label: 'Pages', types: ['landing page'] },
+];
+
+/** The filter an entry shows under, from its type. A type that isn't listed above only shows under All. */
+export const labGroup = (type: string) =>
+  LAB_GROUPS.find((group) => group.types.includes(type.toLowerCase()))?.id;
+
 // Filters out placeholder examples, leaving only real lab entries.
 export const real = <T extends LabEntry>(entries: T[]) => entries.filter((p) => !p.data.example);
 

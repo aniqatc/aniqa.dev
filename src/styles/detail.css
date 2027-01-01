@@ -55,9 +55,6 @@
   font: 400 var(--type-lede)/1.5 var(--font-display);
   color: var(--muted);
 }
-.d-head .facts {
-  margin-top: 10px;
-}
 /* the same small type as the home pages */
 .d .label,
 .d .facts dt {
@@ -65,10 +62,6 @@
 }
 .d .facts dd {
   font-size: var(--type-row);
-}
-/* lab entries and case studies: the four facts, two by two */
-.d-head .entry-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .d figure {
   margin: 0;
@@ -441,9 +434,6 @@ body.fs-lock {
   }
 }
 @media (max-width: 560px) {
-  .d-head .entry-facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .d .stage-bar {
     flex-direction: column;
     align-items: flex-start;

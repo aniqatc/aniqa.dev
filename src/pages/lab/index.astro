@@ -1,14 +1,26 @@
 ---
+import '../../styles/drawings.css';
 import '../../styles/lab.css';
 import Base from '../../layouts/Base.astro';
 import HoverPreview from '../../components/HoverPreview.astro';
 import SignupRow from '../../components/SignupRow.astro';
 import LabRow from '../../components/LabRow.astro';
+import LabTile from '../../components/LabTile.astro';
 import { newestNew } from '../../lib/badges';
-import { byYear, getLab } from '../../lib/projects';
+import { byYear, getLab, LAB_GROUPS, labGroup } from '../../lib/projects';
 
 const lab = await getLab();
 const newest = newestNew(lab);
+
+// All, then each group that has something in it, with how many
+const filters = [
+  { id: 'all', label: 'All', count: lab.length },
+  ...LAB_GROUPS.map(({ id, label }) => ({
+    id,
+    label,
+    count: lab.filter((entry) => labGroup(entry.data.type) === id).length,
+  })).filter(({ count }) => count > 0),
+];
 ---
 
 <Base
@@ -26,20 +38,59 @@ const newest = newestNew(lab);
       </div>
     </section>
 
-    <section class="archive" aria-label="Archive" data-previews>
-      {byYear(lab).map(([y, entries]) => (
-        <>
-          <h3 class="year label">{y}</h3>
-          <ol>
-            {entries.map((e) => (
-              <LabRow entry={e} isNew={e.id === newest} />
-            ))}
-          </ol>
-        </>
-      ))}
+    {/* ---------- every entry, as pictures (where it starts) or as a list by year; lab-view.ts runs the bar ---------- */}
+    <section class="archive" aria-label="Archive" data-lab>
+      <div class="lab-bar">
+        <div class="lab-filters" role="group" aria-label="Filter">
+          {filters.map(({ id, label, count }) => (
+            <button type="button" data-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'}>
+              {label}
+              <small>{count}</small>
+            </button>
+          ))}
+        </div>
+        <div class="lab-views" role="group" aria-label="View">
+          <button type="button" data-view="pictures" aria-label="Pictures" aria-pressed="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
+              <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
+              <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
+              <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
+            </svg>
+          </button>
+          <button type="button" data-view="list" aria-label="List" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 4h10M3 8h10M3 12h10" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <ol class="tiles" data-panel="pictures">
+        {[...lab].reverse().map((entry) => (
+          <LabTile entry={entry} />
+        ))}
+      </ol>
+
+      <div data-panel="list" data-previews hidden>
+        {byYear(lab).map(([y, entries]) => (
+          <div class="lab-year">
+            <h2 class="year label">{y}</h2>
+            <ol>
+              {entries.map((e) => (
+                <LabRow entry={e} isNew={e.id === newest} />
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
     </section>
     {/* ---------- the call to action: new things by email ---------- */}
     <SignupRow />
   </main>
   <HoverPreview entries={lab} />
 </Base>
+
+<script>
+  import '../../scripts/lab-view';
+</script>

@@ -49,6 +49,24 @@ body:has(.pf) > main {
 .intro-role {
   margin: 0;
 }
+/* the words on the left, our street on the right (StreetLens.astro); on phones the street goes under them */
+.intro-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.intro-time {
+  margin-left: 6px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+/* the street's lens can be dragged past the edge of a phone; it mustn't widen the page */
+@media (max-width: 720px) {
+  .pf {
+    overflow-x: clip;
+  }
+}
 /* label on the left, content on the right, a hairline between rows and at the bottom */
 .intro-list {
   margin: 28px 0 0;
@@ -93,7 +111,7 @@ body:has(.pf) > main {
   transform: translateY(-2px);
 }
 
-/* ---------- Lab row: a fanned stack of the newest lab screenshots beside "See the lab" ---------- */
+/* ---------- Lab row: a folder of lab drawings beside "See the lab", with a small square for every entry ---------- */
 .lab-row {
   align-items: center;
 }
@@ -102,82 +120,48 @@ body:has(.pf) > main {
   align-items: center;
   gap: 20px;
 }
-/* a folder with the two newest lab pages peeking out of the top */
+/* a folder with three lab drawings poking out of the top (FOLDER in index.astro) */
 .lab-folder {
   position: relative;
   flex: none;
   width: 132px;
-  height: 86px;
+  height: 126px;
 }
-/* each page keeps the screenshot's 16:10 shape; the screenshot is zoomed to 125% and pinned to the top, so the
-   bottom of the page (where controls like Our Street's date slider sit) stays inside the folder */
-.lab-folder-page {
+.lab-folder-drawing {
   position: absolute;
-  width: 92px;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 6px;
-  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform: rotate(var(--tilt));
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.lab-folder-page img {
-  display: block;
-  width: 125%;
-  max-width: none;
-  height: auto;
-  margin-left: -12.5%;
-  /* the lab is light, the home page is dark: greyscale, flipped dark, then tinted toward the mint accent */
-  filter: grayscale(1) invert(1) brightness(0.75) sepia(1) hue-rotate(140deg) saturate(1.6);
+.lab-folder-drawing .guide {
+  display: none; /* the drawing's floor: it's in a folder here, not on a tile */
 }
-/* ---------- by day (the visitor picked light with the header's button): the same tint the other way round, the
-   pictures printed in the day accent on paper, with a soft shadow and a light outline on the folder ---------- */
-:root[data-theme='day'] .lab-folder-page {
-  background: var(--accent); /* the darkest parts of the picture; screen below lifts the rest toward white */
-  border-color: var(--accent);
+.lab-folder-drawing:nth-child(1) {
+  --tilt: -5deg;
+  left: -2px;
+  bottom: 16px;
+  width: 80px;
 }
-:root[data-theme='day'] .lab-folder-page img {
-  filter: grayscale(1) contrast(1.15) brightness(0.95);
-  mix-blend-mode: screen;
+.lab-folder-drawing:nth-child(2) {
+  --tilt: 7deg;
+  right: -3px;
+  bottom: 38px;
+  width: 66px;
 }
-/* a wash of paper, so the whites aren't brighter than the page */
-:root[data-theme='day'] .lab-folder-page::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #f3f0e9;
-  mix-blend-mode: multiply;
+.lab-folder-drawing:nth-child(3) {
+  --tilt: 3deg;
+  left: 33px;
+  bottom: 17px;
+  width: 70px;
 }
-:root[data-theme='day'] .lab-folder-page:nth-child(2) {
-  box-shadow: -4px 6px 14px -6px rgba(27, 26, 32, 0.25);
-}
-:root[data-theme='day'] .lab-folder-front {
-  stroke: color-mix(in srgb, var(--fg) 22%, transparent);
-}
-/* the back page: tilted left and dimmed, with the same mint edge, so the front page stands clear of it */
-.lab-folder-page:nth-child(1) {
-  left: 16px;
-  top: 2px;
-  transform: rotate(-6deg);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.lab-folder-page:nth-child(1) img {
-  filter: grayscale(1) invert(1) brightness(0.42) sepia(1) hue-rotate(140deg) saturate(1.2);
-}
-/* the front page: the newest entry, brighter, with a light edge and a shadow on the page behind */
-.lab-folder-page:nth-child(2) {
-  left: 32px;
-  top: 8px;
-  transform: rotate(4deg);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow: -6px 8px 18px -6px rgba(0, 0, 0, 0.7);
-}
-/* the folder's front flap, over the bottom of both pages */
+/* the folder's front flap, over the bottom of the drawings */
 .lab-folder-front {
   position: absolute;
   left: 0;
   bottom: 0;
   fill: var(--surface);
-  stroke: #3a3644;
+  stroke: color-mix(in srgb, var(--fg) 22%, transparent);
   stroke-width: 1.2;
+  transition: fill 0.6s;
 }
 .lab-folder-label {
   position: absolute;
@@ -188,12 +172,9 @@ body:has(.pf) > main {
   text-transform: uppercase;
   color: var(--accent);
 }
-/* on hover the pages slide a little further out of the folder */
-.lab-fan-link:hover .lab-folder-page:nth-child(1) {
-  transform: rotate(-9deg) translateY(-6px);
-}
-.lab-fan-link:hover .lab-folder-page:nth-child(2) {
-  transform: rotate(6deg) translateY(-10px);
+/* on hover the drawings rise a little further out of the folder */
+.lab-fan-link:hover .lab-folder-drawing {
+  transform: translateY(-9px) rotate(calc(var(--tilt) * 1.6));
 }
 
 .lab-fan-text {
@@ -216,6 +197,53 @@ body:has(.pf) > main {
   color: var(--muted);
 }
 
+/* one square per entry, grouped by year */
+.lab-squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin-top: 8px;
+}
+.lab-squares > span {
+  display: flex;
+  gap: 3px;
+}
+.lab-squares i {
+  width: 9px;
+  height: 9px;
+  background: color-mix(in srgb, var(--accent) var(--strength), var(--bg));
+  transition: transform 0.15s;
+}
+.lab-squares i:hover {
+  transform: scale(1.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-folder-drawing,
+  .lab-fan-link:hover .lab-folder-drawing {
+    transform: rotate(var(--tilt));
+    transition: none;
+  }
+}
+
+/* ---------- each row's line, carried on past the column to the edges of the screen ---------- */
+body:has(.pf) {
+  overflow-x: clip;
+}
+.intro-row,
+.pf > .updates {
+  position: relative;
+}
+.intro-row::before,
+.pf > .updates::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 1px;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  pointer-events: none;
+}
 /* shorter laptop screens (under 820px tall): tighten the intro so the home page still fits one screen */
 @media (max-height: 820px) {
   .pf {
@@ -235,6 +263,10 @@ body:has(.pf) > main {
     justify-content: flex-start;
     /* less room under Updates, so the footer follows the page instead of floating below it */
     padding-block: 44px 20px;
+  }
+  /* the two sentences run on, so the lines come out even */
+  .lede-break {
+    display: none;
   }
   .intro .intro-row {
     grid-template-columns: minmax(0, 1fr);

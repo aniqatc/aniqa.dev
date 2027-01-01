@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 // Code) are on the entry's own page.
 import Badge from './Badge.astro';
 import LikeButton from './LikeButton.astro';
-import { pad, type LabEntry } from '../lib/projects';
+import { labGroup, pad, type LabEntry } from '../lib/projects';
 import { screenshotFor } from '../lib/screenshots';
 
 interface Props {
@@ -23,6 +23,7 @@ const preview = screenshot ? await getImage({ src: screenshot, width: 600, forma
 <li
   class="row"
   data-slug={entry.id}
+  data-group={labGroup(type)}
   data-example={entry.data.example || undefined}
   data-t={title}
   data-u={live ? live.replace('www.', '') : type}
@@ -34,5 +35,6 @@ const preview = screenshot ? await getImage({ src: screenshot, width: 600, forma
     {isNew && <Badge badge="New" />}
   </span>
   <span class="k">{type}</span>
-  <LikeButton slug={entry.id} title={title} />
+  {/* the tile has this entry's heart too, so this one needs its own clip id */}
+  <LikeButton slug={entry.id} title={title} inList />
 </li>

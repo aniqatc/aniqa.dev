@@ -1,11 +1,12 @@
 ---
 // One post at /writing/<slug>, from src/content/writing/<slug>/index.md (src/pages/writing/[slug].astro picks this
 // or ReviewArticle).
-// The top: back to Writing, the series it's part of, the title and summary, then the day, reading time and
-// tags. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
+// The top: back to Writing, the series it's part of, the title and summary, then the facts:
+// the day it was posted, its length and its tags. The Markdown runs through the same parts as case studies: pictures, picture notes, clips. The end:
 // the series list, the app's card (a launch post's own, or the `plug`), the Updates row, and newer / older posts.
 import { render } from 'astro:content';
 import '../styles/pictures.css';
+import Facts from './Facts.astro';
 import Detail from '../layouts/Detail.astro';
 import ImageLightbox from './ImageLightbox.astro';
 import LoopingClips from './LoopingClips.astro';
@@ -27,7 +28,13 @@ const { Content } = await render(post);
 const parts = await seriesFor(post);
 const eyebrow = seriesLabel(post, parts);
 
-const meta = [fmtDay(date), `${readingMinutes(post)} min read`, ...tags].filter(Boolean).join(' · ');
+// under the title, on the ruler like every other entry: the day it went up first, then whatever else it has
+const facts = [
+  { label: 'Posted', value: fmtDay(date) },
+  ...(updated ? [{ label: 'Updated', value: fmtDay(updated) }] : []),
+  { label: 'Length', value: `${readingMinutes(post)} min read` },
+  ...(tags.length ? [{ label: 'Tags', value: tags.join(', ') }] : []),
+];
 const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: entry.data.title };
 ---
 
@@ -40,12 +47,11 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
   entry={{ collection: 'writing', id: post.id }}
   published={date}
 >
-  {eyebrow && <Fragment slot="eyebrow">{eyebrow}</Fragment>}
-  <p slot="facts" class="post-meta">
-    {draft && <span class="post-draft">Draft · only on previews · </span>}
-    {meta}
-    {updated && <span> · Updated {fmtDay(updated)}</span>}
-  </p>
+  <Fragment slot="eyebrow">
+    {eyebrow}
+    {draft && <b>Draft · only on previews</b>}
+  </Fragment>
+  <Facts slot="facts" items={facts} />
 
   <Content />
 
@@ -61,18 +67,6 @@ const link = (entry?: Post) => entry && { href: `/writing/${entry.id}`, title: e
 </Detail>
 
 <style>
-  /* ---------- the line under the summary ---------- */
-  .post-meta {
-    margin: 4px 0 0;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-    font: 400 var(--type-meta)/1.5 var(--font-mono);
-    color: var(--muted);
-  }
-  .post-draft {
-    color: var(--accent);
-  }
-
   /* ---------- the end of the post ---------- */
   .post-end {
     display: flex;

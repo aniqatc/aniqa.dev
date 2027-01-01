@@ -61,18 +61,11 @@ const jsonLd = JSON.stringify(reviewJsonLd(review, new URL(Astro.url.pathname, A
   /</g,
   '\\u003c',
 );
+// under the title: always four, one row on the ruler. Without a price, the type takes its place
 const facts = [
-  // after an update, its day sits under the date
-  { label: 'Date', value: fmtDay(date), ...(updated ? { note: `Updated ${fmtDay(updated)}` } : {}) },
+  { label: 'Posted', value: fmtDay(date) },
   { label: 'Maker', value: [{ label: `@${maker}`, href: makerUrl(review) }] },
-  { label: 'Type', value: type },
-  { label: kind === 'game' ? 'Played on' : 'Tried on', value: triedOn },
-  // a game's time played, when it's set
-  ...(played ? [{ label: 'Time played', value: played }] : []),
-  // price, version and platforms are optional: left out of the facts when they aren't set
-  ...(version ? [{ label: 'Version', value: version }] : []),
-  ...(platforms?.length ? [{ label: 'Platforms', value: platforms.join(', ') }] : []),
-  ...(price ? [{ label: 'Price', value: price }] : []),
+  price ? { label: 'Price', value: price } : { label: 'Type', value: type },
   {
     label: 'Links',
     value: [
@@ -80,7 +73,13 @@ const facts = [
       ...(post ? [{ label: 'Post ↗', href: post }] : []),
     ],
   },
-  { label: 'Overall', value: verdict },
+];
+// after the scores: what it was tried on, and what else is set. An updated review gives its version in its Update section
+const details = [
+  { label: kind === 'game' ? 'Played on' : 'Tried on', value: triedOn },
+  ...(played ? [{ label: 'Time played', value: played }] : []),
+  ...(version && !updated ? [{ label: 'Version', value: version }] : []),
+  ...(platforms && platforms.length > 1 ? [{ label: 'Platforms', value: platforms.join(', ') }] : []),
 ];
 ---
 
@@ -99,7 +98,7 @@ const facts = [
     {reviewKindLabel(review)} <b>{pad(review.number)}</b>
   </Fragment>
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
-  <Facts slot="facts" class="review-facts" items={facts} />
+  <Facts slot="facts" items={facts} />
   {device === 'browser' ? (
     screenshotFor(review) && <SiteScreenshot entry={review} />
   ) : (
@@ -107,7 +106,13 @@ const facts = [
   )}
 
   <section class="sec review-scores" data-sec="scores">
-    <h2 class="label">Scores</h2>
+    <div class="score-head">
+      <h2 class="label">Scores</h2>
+      <p>
+        <span class="label">Overall</span>
+        {verdict}
+      </p>
+    </div>
     <div>
       <dl class="score-grid">
         {scores.map((score) => (
@@ -121,6 +126,12 @@ const facts = [
                 ))}
               </span>
             </dd>
+          </div>
+        ))}
+        {details.map(({ label, value }) => (
+          <div class="score-detail">
+            <dt class="label">{label}</dt>
+            <dd>{value}</dd>
           </div>
         ))}
       </dl>

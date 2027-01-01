@@ -26,7 +26,7 @@ Entry Open Graph images are in `public/og/`. After changing a title, blurb, or s
 ## Features
 
 - Portfolio case studies and “Building now” section
-- Lab archive by year, favorites, random entry, likes, and mouse-only hover previews
+- Lab archive as matching line drawings or a list by year, with filters, likes, and mouse-only hover previews
 - Live experiment stages with optional themes and controls
 - Reviews with scores, app screenshots, and shareable scorecards
 - Generated Open Graph images, page transitions, and an animated calendar pet

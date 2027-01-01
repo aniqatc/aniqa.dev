@@ -63,6 +63,8 @@ This creates `index.md` and a starter sketch that already runs. The starter is `
 
 Run `npm run screenshots -- <slug>`. A lab note is shot from its live site at 1440 × 900 in light mode; a sketch or study is shot from its own stage on the dev server. Look at `screenshot.png`: if the site has its own theme toggle, a banner or a loading state in the shot, add an override for it in `OVERRIDES` in `scripts/screenshots.mjs` and run it again. Then write `screenshotAlt` in `index.md`: what's on screen, one sentence. A lab note without a screenshot or alt text fails the build.
 
+Then draw `drawing.svg`, the entry's picture on the Lab, in the same style as the others (AGENTS.md, Drawings): open two or three existing ones first and match them. Until it's there the Lab shows a blank page.
+
 ## 5. Check
 
 1. Run `npm run og` to make the entry's link-preview card (it uses the screenshot), then `npm run build`.

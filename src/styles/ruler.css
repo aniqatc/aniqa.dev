@@ -1,0 +1,98 @@
+/* ---------- The ruler: a hairline with a short mark every 12px and a tall one every 60px. It's the site's divider for
+   the start of something: the home page's list, the facts on an entry, a review or a post, a lab entry's Notes, a
+   review's Scores, and the lists on /writing. Everywhere else stays a plain hairline. ---------- */
+.intro-list,
+.d-head .facts,
+.d .sec[data-sec],
+.writing-list-head {
+  position: relative;
+}
+.intro-list::before,
+.d-head .facts::before,
+:is(.d-nb, .d-xp) .sec[data-sec='notes']::before,
+.d-rv .review-scores::before,
+.writing-list-head::after {
+  /* mixed from the muted text colour, so the marks show in both moods */
+  --mark: color-mix(in srgb, var(--muted) 46%, var(--bg));
+  content: '';
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 9px;
+  background:
+    linear-gradient(var(--ruler-base, var(--line)) 0 0) 0 100% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--mark) 0 1px, transparent 1px 60px) 0 0 / auto 8px repeat-x,
+    repeating-linear-gradient(90deg, var(--mark) 0 1px, transparent 1px 12px) 0 4px / auto 4px repeat-x;
+  border-right: 1px solid var(--mark);
+  pointer-events: none;
+}
+/* a section has its own hairline: the ruler stands right on it */
+.d .sec[data-sec]::before {
+  top: -9px;
+}
+/* /writing: the ruler sits on the darker rule under the label, so it hangs from the bottom of the heading */
+.writing-list-head::after {
+  --ruler-base: var(--rule);
+  inset: auto 0 -1px;
+}
+
+/* ---------- facts under the ruler: four equal columns, each starting at a tall mark (180px is three of them on the
+   720px column), with a thin line fading down from it. Two columns on phones ---------- */
+.d-head .facts {
+  --cols: 4;
+  gap: 0;
+  margin-top: 14px;
+}
+.d-head .facts > div {
+  position: relative;
+  display: block;
+  padding: 12px 12px 10px 13px;
+  border-top: 0;
+}
+.d-head .facts > div::before {
+  --mark: color-mix(in srgb, var(--muted) 46%, var(--bg));
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(var(--mark), color-mix(in srgb, var(--mark) 25%, transparent));
+}
+.d-head .facts dd {
+  margin-top: 6px;
+  letter-spacing: 0;
+}
+/* the first in a row starts at the ruler's own edge, so it has no line and no inset */
+.d-head .facts > div:nth-child(4n + 1) {
+  padding-left: 0;
+}
+.d-head .facts > div:nth-child(4n + 1)::before {
+  display: none;
+}
+/* any row after the first sits closer, its lines starting just below the row above */
+.d-head .facts > div:nth-child(n + 5) {
+  padding-top: 8px;
+}
+.d-head .facts > div:nth-child(n + 5)::before {
+  top: 3px;
+}
+@media (max-width: 650px) {
+  .d-head .facts {
+    --cols: 2;
+  }
+  .d-head .facts > div {
+    padding: 11px 8px 10px 13px;
+  }
+  .d-head .facts > div:nth-child(odd) {
+    padding-left: 0;
+  }
+  .d-head .facts > div:nth-child(odd)::before {
+    display: none;
+  }
+  .d-head .facts > div:nth-child(n + 3) {
+    padding-top: 7px;
+  }
+  .d-head .facts > div:nth-child(n + 3)::before {
+    top: 3px;
+  }
+}

@@ -34,6 +34,181 @@
   max-width: 40ch;
 }
 
+/* ---------- the bar: filters on the left, pictures or list on the right, on the darker rule ---------- */
+.lab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.6s;
+}
+.lab-bar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lab-bar button:hover {
+  color: var(--fg);
+}
+.lab-filters {
+  display: flex;
+  gap: 18px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lab-filters::-webkit-scrollbar {
+  display: none;
+}
+.lab-filters button {
+  flex: none;
+  height: 36px;
+  border-bottom: 1.5px solid transparent;
+  font: 500 var(--type-row)/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+/* inside the scrolling row, an outline outside the button would be cut off */
+.lab-filters button:focus-visible {
+  outline-offset: -2px;
+}
+.lab-filters button[aria-pressed='true'] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+.lab-filters small {
+  margin-left: 5px;
+  font-size: var(--type-meta);
+  color: var(--muted);
+}
+.lab-views {
+  flex: none;
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.lab-views button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 30px;
+  border-radius: 999px;
+}
+.lab-views button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.lab-views svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- pictures: equal squares, a line drawing in each (drawings.css), its name and likes under it ---------- */
+.archive .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 14px;
+  padding-top: 20px;
+}
+.tile {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 8px;
+}
+/* the link is the whole tile; the heart sits above it, at the end of the name's line */
+.tile > a {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+.tile > .like {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: -5px;
+}
+.tile .like .lc {
+  min-width: 2ch;
+}
+.tile-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--tile);
+  transition: background-color 0.6s;
+}
+.tile .drawing {
+  width: 88%;
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.tile > a:hover .drawing {
+  --fill: color-mix(in srgb, var(--accent) 12%, var(--tile));
+  transform: translateY(-4px);
+}
+.tile-name {
+  display: block;
+  padding: 8px 52px 0 2px;
+  font: 500 var(--type-row)/1.4 var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+.tile > a:hover .tile-name {
+  color: var(--accent);
+}
+@media (max-width: 560px) {
+  .lab-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .lab-views {
+    align-self: flex-start;
+  }
+  .lab-filters {
+    gap: 12px;
+  }
+  .lab-filters button {
+    letter-spacing: 0;
+  }
+  .lab-filters small {
+    margin-left: 4px;
+  }
+  .archive .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  /* a long name takes a second line instead of being cut */
+  .tile-name {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile .drawing,
+  .tile > a:hover .drawing {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- the list, by year ---------- */
 /* No. / Name / Type / Like: what it is stays on every screen; its links are on its own page */
 .row {
   display: grid;
@@ -48,8 +223,8 @@
   border-bottom: 1px solid var(--rule);
   transition: border-color 0.6s;
 }
-.year:first-of-type {
-  padding-top: 12px;
+[data-panel='list'] .year {
+  padding-top: 30px;
 }
 .archive ol {
   list-style: none;
@@ -103,7 +278,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 
 @media (max-width: 560px) {
   .wrap.lab {

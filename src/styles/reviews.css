@@ -7,6 +7,13 @@
   --score-needs-love: #f491b2;
 }
 
+/* by day the same three, darkened to read on the light page */
+:root[data-theme='day'] .d-rv {
+  --score-polished: #1d6b3c;
+  --score-getting-there: #8a5200;
+  --score-needs-love: #a3285a;
+}
+
 /* ---------- Archive: the same type scale and width as the lab ---------- */
 .wrap.reviews {
   padding-block: 56px 64px;
@@ -124,14 +131,6 @@
 
 /* ---------- A review: the case study shell. Sections keep its two columns, heading on the left, and stack
    at the same width it does (640px, in detail.css); it fills the site's column like every page ---------- */
-.facts.review-facts {
-  --cols: 3;
-}
-@media (max-width: 860px) {
-  .facts.review-facts {
-    --cols: 2;
-  }
-}
 
 /* a phone, iPad or Mac app's screens (DeviceScreens.astro): device frames on a slightly darker panel, so they read
    as the app the way the browser frame does for a web app */
@@ -231,6 +230,21 @@
   }
 }
 
+/* the heading, with the overall word at the other end */
+.d-rv .review-scores > .score-head {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  container-type: normal;
+}
+.d-rv .score-head p {
+  font: 500 var(--type-row)/1 var(--font-mono);
+  color: var(--fg);
+}
+.score-head p .label {
+  margin-right: 10px;
+}
+
 /* scores: a status word in its colour, then five dots */
 .score-grid {
   margin: 0;
@@ -260,6 +274,19 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+/* what it was tried on, after the scores: the next cell on phones, a line of its own once the five scores fit across */
+.score-detail dd {
+  font: 400 var(--type-row)/1.55 var(--font-mono);
+}
+@container (min-width: 560px) {
+  .score-grid > .score-detail {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
 }
 .score-status {
   font: 500 var(--type-meta)/1.3 var(--font-mono);
