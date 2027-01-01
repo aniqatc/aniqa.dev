@@ -46,8 +46,8 @@
   --rule: #4a4656; /* the lab's year lines: stronger than --line, softer than the text */
   --tile: #211f29; /* the square behind a lab drawing */
   --drawing: #b9b3c6; /* a lab drawing's lines */
-  --drawing-guide: #3b3746; /* the faint lines: a drawing's floor, the street's small details */
-  --street-line: #7c7689; /* the home page's street */
+  --drawing-guide: #3b3746; /* the faint lines: a drawing's floor, the city's small details */
+  --city-line: #7c7689; /* the home page's New York */
   color-scheme: dark;
 }
 
@@ -56,7 +56,7 @@
   --tile: #ebe8e2;
   --drawing: #3a373d;
   --drawing-guide: #bdb8ae;
-  --street-line: #77716f;
+  --city-line: #77716f;
   --bg: #e0ddd6;
   --surface: #d2cec4;
   --line: #b8b3a8;
@@ -75,7 +75,7 @@
   --tile: #211f29;
   --drawing: #b9b3c6;
   --drawing-guide: #3b3746;
-  --street-line: #7c7689;
+  --city-line: #7c7689;
   --rule: #4a4656;
   --bg: #16151b;
   --surface: #1f1d26;
@@ -91,7 +91,7 @@
   --tile: #ebe8e2;
   --drawing: #3a373d;
   --drawing-guide: #bdb8ae;
-  --street-line: #77716f;
+  --city-line: #77716f;
   --bg: #e0ddd6;
   --surface: #d2cec4;
   --line: #b8b3a8;

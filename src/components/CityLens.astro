@@ -1,15 +1,16 @@
 ---
-// The home page's picture: our street as a line drawing, with a round lens over it that shows it painted. The lens
-// drifts on its own until you point at it or drag it. By day a tap moves the painting on to the next season, starting
-// from the one it is now; at night it's always the winter night. Built from the lab's Our Street; the drawing and the
-// paintings are in src/assets/street/. street-lens.ts moves the lens and loads each painting only when it's needed.
+// The home page's picture: a slice of Manhattan as a line drawing, with a round lens over it that shows it painted. The
+// lens drifts on its own until you point at it or drag it. By day a tap moves the painting on to the next season,
+// starting from the one it is now; at night it's always the winter night. The drawing and the paintings are in
+// src/assets/nyc/, all made from one model (scripts/nyc/), so they line up exactly. city-lens.ts moves the lens and
+// loads each painting only when it's needed.
 import { getImage } from 'astro:assets';
-import lines from '../assets/street/lines.svg?raw';
-import winter from '../assets/street/winter.webp';
-import spring from '../assets/street/spring.webp';
-import summer from '../assets/street/summer.webp';
-import fall from '../assets/street/fall.webp';
-import night from '../assets/street/night.webp';
+import lines from '../assets/nyc/lines.svg?raw';
+import winter from '../assets/nyc/winter.webp';
+import spring from '../assets/nyc/spring.webp';
+import summer from '../assets/nyc/summer.webp';
+import fall from '../assets/nyc/fall.webp';
+import night from '../assets/nyc/night.webp';
 
 const paintings = await Promise.all(
   Object.entries({ winter, spring, summer, fall, night }).map(async ([name, src]) => ({
@@ -19,33 +20,33 @@ const paintings = await Promise.all(
 );
 ---
 
-<button type="button" class="street" data-street aria-label="Our street, drawn in lines and painted">
+<button type="button" class="city" data-city aria-label="New York, drawn in lines and painted">
   <Fragment set:html={lines} />
-  <span class="street-lens" aria-hidden="true">
-    <span class="street-paint">
+  <span class="city-lens" aria-hidden="true">
+    <span class="city-paint">
       {paintings.map(({ name, src }) => (
-        <img data-painting={name} data-src={src} alt="" width="1000" height="652" decoding="async" />
+        <img data-painting={name} data-src={src} alt="" width="1000" height="723" decoding="async" />
       ))}
     </span>
   </span>
-  <span class="street-ring" aria-hidden="true"></span>
+  <span class="city-ring" aria-hidden="true"></span>
 </button>
 
 <script>
-  import '../scripts/street-lens';
+  import '../scripts/city-lens';
 </script>
 
 <style>
-  /* --x and --y are the lens's middle, --r its radius; street-lens.ts moves the first two */
-  .street {
+  /* --x and --y are the lens's middle, --r its radius; city-lens.ts moves the first two */
+  .city {
     --x: 30%;
     --y: 45%;
     --r: 68px;
     position: absolute;
     right: -14px;
-    top: -36px;
-    width: 366px;
-    aspect-ratio: 1397 / 930;
+    top: -40px;
+    width: 340px;
+    aspect-ratio: 1400 / 1012;
     padding: 0;
     border: 0;
     background: none;
@@ -53,16 +54,16 @@ const paintings = await Promise.all(
     touch-action: pan-y;
     -webkit-tap-highlight-color: transparent;
   }
-  .street > :global(svg) {
+  .city > :global(svg) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
   }
-  .street :global(svg :is(path, ellipse)) {
+  .city :global(svg :is(path, ellipse)) {
     fill: var(--bg);
-    stroke: var(--street-line);
+    stroke: var(--city-line);
     stroke-width: 0.7;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -70,21 +71,21 @@ const paintings = await Promise.all(
       fill 0.6s,
       stroke 0.6s;
   }
-  .street :global(svg [fill='none']) {
+  .city :global(svg [fill='none']) {
     fill: none;
   }
-  .street :global(svg .fine) {
+  .city :global(svg .fine) {
     stroke: var(--drawing-guide);
   }
   /* the lens: paper over the lines, then the painting, both cut to the circle */
-  .street-lens {
+  .city-lens {
     position: absolute;
     inset: 0;
     pointer-events: none;
     -webkit-mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 98%, transparent);
     mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 98%, transparent);
   }
-  .street-lens::before {
+  .city-lens::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -92,14 +93,12 @@ const paintings = await Promise.all(
     transition: background-color 0.6s;
   }
   /* the paintings sit exactly on the drawing */
-  .street-paint {
+  .city-paint {
     position: absolute;
-    left: 1.43%;
-    top: 1.07%;
-    width: 97.14%;
+    inset: 0;
     display: grid;
   }
-  .street-paint img {
+  .city-paint img {
     grid-area: 1 / 1;
     display: block;
     width: 100%;
@@ -107,10 +106,10 @@ const paintings = await Promise.all(
     opacity: 0;
     transition: opacity 0.7s;
   }
-  .street-paint img[data-on] {
+  .city-paint img[data-on] {
     opacity: 1;
   }
-  .street-ring {
+  .city-ring {
     position: absolute;
     left: var(--x);
     top: var(--y);
@@ -123,15 +122,15 @@ const paintings = await Promise.all(
   }
   /* short laptops and tablets have a smaller intro beside it */
   @media (max-height: 820px), (max-width: 860px) {
-    .street {
+    .city {
       --r: 62px;
-      top: -24px;
-      width: 320px;
+      top: -22px;
+      width: 292px;
     }
   }
   /* phones, and anything too narrow for both side by side: under the intro, as wide as the column */
   @media (max-width: 720px) {
-    .street {
+    .city {
       --r: min(19vw, 92px);
       position: relative;
       right: auto;
@@ -142,9 +141,9 @@ const paintings = await Promise.all(
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .street :global(svg *),
-    .street-paint img,
-    .street-lens::before {
+    .city :global(svg *),
+    .city-paint img,
+    .city-lens::before {
       transition: none;
     }
   }

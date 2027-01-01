@@ -1,4 +1,4 @@
-// The lens over the street on the home page (StreetLens.astro): it drifts along a slow loop, follows the pointer while
+// The lens over New York on the home page (CityLens.astro): it drifts along a slow loop, follows the pointer while
 // it's over the picture, and drifts on from there a moment after it leaves. Under reduced motion it stays where it's put.
 import { onPage } from './page';
 
@@ -7,9 +7,9 @@ const SEASONS = ['winter', 'spring', 'summer', 'fall'];
 const seasonOf = (month: number) => Math.floor(((month + 1) % 12) / 3);
 
 onPage(() => {
-  const street = document.querySelector<HTMLButtonElement>('[data-street]');
-  if (!street) return;
-  const paintings = [...street.querySelectorAll<HTMLImageElement>('[data-painting]')];
+  const city = document.querySelector<HTMLButtonElement>('[data-city]');
+  if (!city) return;
+  const paintings = [...city.querySelectorAll<HTMLImageElement>('[data-painting]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const isDay = () => document.documentElement.dataset.theme === 'day';
   let season = seasonOf(new Date().getMonth());
@@ -19,16 +19,16 @@ onPage(() => {
     const name = isDay() ? SEASONS[season] : 'night';
     const next = paintings.find((image) => image.dataset.painting === name)!;
     if (!next.src) next.src = next.dataset.src!;
-    street.dataset.showing = name;
-    street.setAttribute(
+    city.dataset.showing = name;
+    city.setAttribute(
       'aria-label',
-      `Our street, painted ${isDay() ? `in ${name}. Show the next season` : 'on a winter night'}`,
+      `New York, painted ${isDay() ? `in ${name}. Show the next season` : 'on a winter night'}`,
     );
     next
       .decode()
       .catch(() => {})
       .then(() => {
-        if (street.dataset.showing !== name) return;
+        if (city.dataset.showing !== name) return;
         for (const image of paintings) image.toggleAttribute('data-on', image === next);
       });
   };
@@ -46,8 +46,8 @@ onPage(() => {
   let last = 0;
   let time = 0;
   const place = () => {
-    street.style.setProperty('--x', `${at.x.toFixed(2)}%`);
-    street.style.setProperty('--y', `${at.y.toFixed(2)}%`);
+    city.style.setProperty('--x', `${at.x.toFixed(2)}%`);
+    city.style.setProperty('--y', `${at.y.toFixed(2)}%`);
   };
   const step = (now: number) => {
     frame = requestAnimationFrame(step);
@@ -73,7 +73,7 @@ onPage(() => {
 
   const onPoint = (event: PointerEvent) => {
     clearTimeout(release);
-    const box = street.getBoundingClientRect();
+    const box = city.getBoundingClientRect();
     target = {
       x: ((event.clientX - box.left) / box.width) * 100,
       y: ((event.clientY - box.top) / box.height) * 100,
@@ -91,12 +91,12 @@ onPage(() => {
 
   // it only moves while it's on screen
   const watcher = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
-  watcher.observe(street);
-  street.addEventListener('pointermove', onPoint);
-  street.addEventListener('pointerdown', onPoint);
-  street.addEventListener('pointerleave', onLeave);
-  street.addEventListener('pointercancel', onLeave);
-  street.addEventListener('click', onClick);
+  watcher.observe(city);
+  city.addEventListener('pointermove', onPoint);
+  city.addEventListener('pointerdown', onPoint);
+  city.addEventListener('pointerleave', onLeave);
+  city.addEventListener('pointercancel', onLeave);
+  city.addEventListener('click', onClick);
   calm.addEventListener('change', onCalm);
   document.addEventListener('themechange', paint);
   paint();

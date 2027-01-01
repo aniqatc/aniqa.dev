@@ -12,3 +12,5 @@ npm-debug.log*
 
 # review scorecards (npm run scorecard): for posting on X, not used by the site
 src/content/reviews/*/scorecard.png
+
+__pycache__/

@@ -49,7 +49,7 @@ body:has(.pf) > main {
 .intro-role {
   margin: 0;
 }
-/* the words on the left, our street on the right (StreetLens.astro); on phones the street goes under them */
+/* the words on the left, New York on the right (CityLens.astro); on phones it goes under them */
 .intro-top {
   position: relative;
   display: flex;
@@ -61,7 +61,7 @@ body:has(.pf) > main {
   color: var(--accent);
   white-space: nowrap;
 }
-/* the street's lens can be dragged past the edge of a phone; it mustn't widen the page */
+/* the lens can be dragged past the edge of a phone; it mustn't widen the page */
 @media (max-width: 720px) {
   .pf {
     overflow-x: clip;
@@ -111,19 +111,22 @@ body:has(.pf) > main {
   transform: translateY(-2px);
 }
 
-/* ---------- Lab row: a folder of lab drawings beside "See the lab", with a small square for every entry ---------- */
+/* ---------- Lab row: a folder of lab drawings beside "See the lab" and the newest entry ---------- */
 .lab-row {
   align-items: center;
 }
-.lab-fan-link {
+.lab-fan {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 /* a folder with three lab drawings poking out of the top (FOLDER in index.astro) */
-.lab-folder {
-  position: relative;
+.lab-folder-link {
   flex: none;
+}
+.lab-folder {
+  display: block;
+  position: relative;
   width: 132px;
   height: 126px;
 }
@@ -173,7 +176,7 @@ body:has(.pf) > main {
   color: var(--accent);
 }
 /* on hover the drawings rise a little further out of the folder */
-.lab-fan-link:hover .lab-folder-drawing {
+.lab-folder-link:hover .lab-folder-drawing {
   transform: translateY(-9px) rotate(calc(var(--tilt) * 1.6));
 }
 
@@ -188,7 +191,7 @@ body:has(.pf) > main {
   color: var(--fg);
   transition: color 0.2s;
 }
-.lab-fan-link:hover .lab-fan-title {
+.lab-fan-title:hover {
   color: var(--accent);
 }
 .lab-fan-blurb {
@@ -197,29 +200,28 @@ body:has(.pf) > main {
   color: var(--muted);
 }
 
-/* one square per entry, grouped by year */
-.lab-squares {
+/* the newest entry: its name, like the other rows' names, and its New tag */
+.lab-fan-newest {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 9px;
+  align-items: center;
+  gap: 6px 10px;
   margin-top: 8px;
 }
-.lab-squares > span {
-  display: flex;
-  gap: 3px;
+.lab-fan-newest a {
+  border-bottom: 1px solid var(--line);
+  font: 500 var(--type-row)/17px var(--font-mono);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
-.lab-squares i {
-  width: 9px;
-  height: 9px;
-  background: color-mix(in srgb, var(--accent) var(--strength), var(--bg));
-  transition: transform 0.15s;
-}
-.lab-squares i:hover {
-  transform: scale(1.5);
+.lab-fan-newest a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {
   .lab-folder-drawing,
-  .lab-fan-link:hover .lab-folder-drawing {
+  .lab-folder-link:hover .lab-folder-drawing {
     transform: rotate(var(--tilt));
     transition: none;
   }

@@ -1,5 +1,4 @@
-// The home page's small live parts: the time in New York after "Software engineer in New York", and the Lab row's
-// squares, which swap the line above them for an entry's name while the mouse is over its square.
+// The home page's clock: the time in New York after "Software engineer in New York".
 import { onPage } from './page';
 
 const clock = new Intl.DateTimeFormat('en-US', {
@@ -17,18 +16,5 @@ onPage(() => {
   };
   tick();
   const timer = setInterval(tick, 5000);
-
-  const squares = document.querySelector<HTMLElement>('[data-lab-squares]');
-  const line = document.querySelector<HTMLElement>('[data-lab-line]');
-  const words = line?.textContent ?? '';
-  const onOver = (event: PointerEvent) => {
-    const name = (event.target as HTMLElement).dataset.name;
-    if (line && name && event.pointerType === 'mouse') line.textContent = name;
-  };
-  const onLeave = () => {
-    if (line) line.textContent = words;
-  };
-  squares?.addEventListener('pointerover', onOver);
-  squares?.addEventListener('pointerleave', onLeave);
   return () => clearInterval(timer);
 });
