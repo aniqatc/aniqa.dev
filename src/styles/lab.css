@@ -122,35 +122,24 @@
   stroke-linejoin: round;
 }
 
-/* ---------- pictures: equal squares, a line drawing in each (drawings.css), its name and likes under it ---------- */
+/* ---------- pictures: equal squares, a line drawing in each (drawings.css), its name and then its likes under it.
+   Four across on the full column, three on anything narrower ---------- */
 .archive .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 14px;
   padding-top: 20px;
 }
+/* a long name can take a second line; the hearts in a row still line up */
 .tile {
   position: relative;
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-  column-gap: 8px;
-}
-/* the link is the whole tile; the heart sits above it, at the end of the name's line */
-.tile > a {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  min-width: 0;
+  grid-template-rows: 1fr auto;
 }
 .tile > .like {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  margin-bottom: -5px;
-}
-.tile .like .lc {
-  min-width: 2ch;
+  justify-self: start;
+  margin-top: -2px;
 }
 .tile-art {
   display: flex;
@@ -171,15 +160,17 @@
 }
 .tile-name {
   display: block;
-  padding: 8px 52px 0 2px;
+  padding: 8px 0 0 2px;
   font: 500 var(--type-row)/1.4 var(--font-mono);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   transition: color 0.2s;
 }
 .tile > a:hover .tile-name {
   color: var(--accent);
+}
+@media (max-width: 760px) {
+  .archive .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 560px) {
   .lab-bar {
@@ -202,18 +193,6 @@
   .archive .tiles {
     gap: 18px 10px;
   }
-  /* three across leaves no room beside the name, so the heart goes under it; a long name takes a second line, and the
-     hearts in a row still line up */
-  .tile {
-    grid-template-rows: 1fr auto;
-    align-content: stretch;
-  }
-  .tile > .like {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-    margin: -2px 0 0;
-  }
   .tile-art {
     border-radius: 12px;
   }
@@ -223,7 +202,6 @@
   .tile-name {
     padding: 7px 0 0 2px;
     font-size: calc(var(--type-row) - 1px);
-    white-space: normal;
   }
 }
 @media (prefers-reduced-motion: reduce) {
