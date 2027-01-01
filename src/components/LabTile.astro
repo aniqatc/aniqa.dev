@@ -15,7 +15,7 @@ const { title, type } = entry.data;
 <li class="tile" data-group={labGroup(type)}>
   <a href={`/lab/${entry.id}`}>
     <span class="tile-art" set:html={drawingFor(entry.id)} />
-    <span class="tile-name">{title}</span>
+    <span class:list={['tile-name', { long: title.length > 18 }]}>{title}</span>
   </a>
   <LikeButton slug={entry.id} title={title} />
 </li>
