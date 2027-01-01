@@ -4,8 +4,9 @@
 //   public/og/<collection>/<slug>.png  One card per published entry, rendered from /dev/og/<collection>/<slug>
 //   public/og/reviews/<slug>.png       One per published review: its scorecard at 1200 × 630, rendered from
 //                                      /dev/scorecard/<theme>/<slug> (npm run scorecard makes the one for X)
-//   public/og-portfolio.png            Fallback card for the home page and entries without a custom card
-//   public/og-lab.png                  Fallback card for the lab page and entries without a custom card
+//   public/og-portfolio.png            The home page's card, and for pages without their own: New York, from /dev/og/portfolio
+//   public/og-lab.png                  The Lab's card: the sketchbook, from /dev/og/lab. When either changes, raise
+//                                      CARDS in src/layouts/Base.astro, or X and others keep showing the old one
 //   public/apple-touch-icon.png        180 × 180 home-screen icon
 //
 // Run `npm run og` after adding an entry or review, or changing its screenshot or scores.
@@ -22,45 +23,12 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { createServer } from 'node:net';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-// ---------- fonts and themes ----------
-const font = (pkg, file) =>
-  pathToFileURL(resolve('node_modules/@fontsource-variable', pkg, 'files', file)).href;
-const FONTS = `
-  @font-face { font-family: Bricolage; src: url(${font('bricolage-grotesque', 'bricolage-grotesque-latin-opsz-normal.woff2')}); font-weight: 200 800; }
-  @font-face { font-family: Geist; src: url(${font('geist', 'geist-latin-wght-normal.woff2')}); font-weight: 100 900; }
-  @font-face { font-family: GeistMono; src: url(${font('geist-mono', 'geist-mono-latin-wght-normal.woff2')}); font-weight: 100 900; }
-`;
-
-// the same tokens as src/styles/tokens.css
-const THEMES = {
-  portfolio: { bg: '#16151b', fg: '#ebe7f0', muted: '#9690a3', line: '#2e2b37', accent: '#79d3e6' },
-  lab: { bg: '#e0ddd6', fg: '#17151c', muted: '#544f59', line: '#b8b3a8', accent: '#0b5c6b' },
-};
-
-// ---------- HTML templates for cards and icons ----------
-const card = (t, title, lede, label) => `<!doctype html><html><head><meta charset="utf-8"><style>
-  ${FONTS}
-  * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; background: ${t.bg}; color: ${t.fg}; font-family: Geist; padding: 72px 88px;
-         display: flex; flex-direction: column; justify-content: space-between; }
-  .top { display: flex; justify-content: space-between; align-items: center; font: 500 22px GeistMono; color: ${t.muted};
-         letter-spacing: .04em; padding-bottom: 28px; border-bottom: 2px solid ${t.line}; }
-  .brand { display: flex; align-items: center; gap: 16px; font: 600 28px Bricolage; color: ${t.fg}; letter-spacing: -.01em; }
-  .brand i { width: 16px; height: 16px; border-radius: 50%; background: #79d3e6; }
-  h1 { font: 800 200px/.9 Bricolage; letter-spacing: -.04em; }
-  h1 span { color: ${t.accent}; }
-  p { font: 400 38px/1.35 Bricolage; color: ${t.muted}; max-width: 26ch; }
-</style></head><body>
-  <div class="top"><span class="brand"><i></i>aniqa.dev</span><span>${label}</span></div>
-  <div><h1>${title}<span>.</span></h1></div>
-  <p>${lede}</p>
-</body></html>`;
-
+// ---------- the home-screen icon ----------
 const icon = () => `<!doctype html><html><head><style>
   * { margin: 0; } body { width: 180px; height: 180px; background: #16151b; display: grid; place-items: center; }
   img { width: 128px; height: 128px; }
@@ -81,24 +49,7 @@ const getAvailablePort = async () => {
 };
 
 // ---------- pages to render ----------
-const pages = [
-  {
-    out: 'public/og-portfolio.png',
-    size: [1200, 630],
-    html: card(
-      THEMES.portfolio,
-      'Aniqa',
-      'I started building to see how things work. Now I build delightful little things for the web.',
-      'PORTFOLIO',
-    ),
-  },
-  {
-    out: 'public/og-lab.png',
-    size: [1200, 630],
-    html: card(THEMES.lab, 'Lab', 'A digital sketchbook, where I make things for fun and learn as I go.', 'LAB'),
-  },
-  { out: 'public/apple-touch-icon.png', size: [180, 180], html: icon() },
-];
+const pages = [{ out: 'public/apple-touch-icon.png', size: [180, 180], html: icon() }];
 
 // ---------- temporary directory and browser setup ----------
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
@@ -131,7 +82,10 @@ try {
       .filter((slug) => existsSync(`src/content/${collection}/${slug}/index.md`))
       // drafts get no card: public/ files are reachable even when the page is hidden
       .filter(
-        (slug) => !/^draft:\s*true/m.test(readFileSync(`src/content/${collection}/${slug}/index.md`, 'utf8')),
+        (slug) =>
+          !/^draft:\s*(true|preview)/m.test(
+            readFileSync(`src/content/${collection}/${slug}/index.md`, 'utf8'),
+          ),
       )
       .map((slug) => ({ collection, slug, path: `/dev/og/${collection}/${slug}` })),
   );
@@ -180,6 +134,19 @@ try {
 
   // ---------- clean up old cards and generate new ones ----------
   if (interrupted) throw new Error('Generation interrupted');
+  // the home page's and the Lab's: the lens over midtown on a fall day, and nothing moving
+  const big = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  await big.clock.setFixedTime('2026-10-20T16:00:00Z');
+  for (const name of ['portfolio', 'lab']) {
+    const res = await big.goto(`${base}/dev/og/${name}`, { waitUntil: 'networkidle' });
+    if (!res?.ok()) throw new Error(`/dev/og/${name} returned ${res?.status()}`);
+    await big.evaluate(() => document.fonts.ready);
+    await big.mouse.move(866, 306);
+    await big.waitForTimeout(1500); // the painting fades in
+    await big.screenshot({ path: `public/og-${name}.png` });
+    console.log(`✓ public/og-${name}.png`);
+  }
+  await big.close();
   rmSync('public/og', { recursive: true, force: true }); // start clean, so deleted entries lose their cards
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const { collection, slug, path } of entries) {
