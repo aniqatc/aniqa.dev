@@ -9,8 +9,7 @@ const drawings = import.meta.glob<string>('../content/experiments/*/drawing.svg'
   import: 'default',
 });
 
-/** The entry's drawing as SVG markup. `viewBox` crops it, e.g. to just the tower for the home page's folder. */
-export function drawingFor(slug: string, viewBox?: string) {
-  const svg = drawings[`../content/experiments/${slug}/drawing.svg`] ?? blank;
-  return viewBox ? svg.replace(/viewBox="[^"]*"/, `viewBox="${viewBox}"`) : svg;
+/** The entry's drawing as SVG markup. */
+export function drawingFor(slug: string) {
+  return drawings[`../content/experiments/${slug}/drawing.svg`] ?? blank;
 }

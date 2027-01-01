@@ -1,5 +1,6 @@
 ---
-// A lab entry as a picture: its line drawing on a square, then its name and likes. The whole tile opens the entry.
+// A lab entry as a picture: its line drawing on a square, then its name and likes. The whole tile opens the entry,
+// and the drawing moves while the pointer is on it (data-moves, src/scripts/drawing-motion.ts).
 import LikeButton from './LikeButton.astro';
 import { drawingFor } from '../lib/drawings';
 import { labGroup, type LabEntry } from '../lib/projects';
@@ -13,7 +14,7 @@ const { title, type } = entry.data;
 ---
 
 <li class="tile" data-group={labGroup(type)}>
-  <a href={`/lab/${entry.id}`}>
+  <a href={`/lab/${entry.id}`} data-moves>
     <span class="tile-art" set:html={drawingFor(entry.id)} />
     <span class="tile-name">{title}</span>
   </a>

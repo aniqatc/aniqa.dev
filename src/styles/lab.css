@@ -152,11 +152,9 @@
 }
 .tile .drawing {
   width: 88%;
-  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .tile > a:hover .drawing {
   --fill: color-mix(in srgb, var(--accent) 12%, var(--tile));
-  transform: translateY(-4px);
 }
 .tile-name {
   display: block;
@@ -212,14 +210,6 @@
     margin-left: -3px; /* the heart's edge under the name's */
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tile .drawing,
-  .tile > a:hover .drawing {
-    transform: none;
-    transition: none;
-  }
-}
-
 /* ---------- the list, by year ---------- */
 /* No. / Name / Type / Like: what it is stays on every screen; its links are on its own page */
 .row {

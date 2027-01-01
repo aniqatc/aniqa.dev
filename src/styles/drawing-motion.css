@@ -1,0 +1,576 @@
+/* ---------- How the lab's drawings move on hover (drawing-motion.ts adds .playing to the link, and takes it off once every
+   part is back where it started, so nothing ever jumps). A moving part is a group with the class m and one m-… below.
+   Its numbers are on the group: --t how long, --d the wait, --n how many times, --e the easing, and --x --y (distance),
+   --a (angle), --r (turns) or --s (scale). A part only seen while playing also has the class off ---------- */
+.drawing .off {
+  opacity: 0;
+}
+.playing .drawing .m {
+  animation: var(--t, 1.2s) var(--e, ease-in-out) var(--d, 0s) var(--n, 1) both;
+}
+
+/* shared by many drawings */
+.playing .drawing .m-shift {
+  animation-name: m-shift;
+}
+.playing .drawing .m-hold {
+  animation-name: m-hold;
+}
+.playing .drawing .m-sway {
+  animation-name: m-sway;
+}
+.playing .drawing .m-spin {
+  animation-name: m-spin;
+}
+.playing .drawing .m-pop {
+  animation-name: m-pop;
+}
+.playing .drawing .m-beat {
+  animation-name: m-beat;
+}
+.playing .drawing .m-hop {
+  --t: 0.6s;
+  animation-name: m-hop;
+}
+.playing .drawing .m-rise {
+  animation-name: m-rise;
+}
+.playing .drawing .m-from {
+  animation-name: m-from;
+}
+.playing .drawing .m-write {
+  animation-name: m-write;
+}
+.playing .drawing .m-scalex {
+  animation-name: m-scalex;
+}
+.playing .drawing .m-blink {
+  animation-name: m-blink;
+}
+.playing .drawing .m-glow {
+  animation-name: m-glow;
+}
+.playing .drawing .m-twinkle {
+  animation-name: m-twinkle;
+}
+@keyframes m-shift {
+  50% {
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+}
+@keyframes m-hold {
+  20%,
+  80% {
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+}
+@keyframes m-sway {
+  25% {
+    transform: rotate(var(--a));
+  }
+  75% {
+    transform: rotate(calc(var(--a) * -1));
+  }
+}
+@keyframes m-spin {
+  to {
+    transform: rotate(var(--r));
+  }
+}
+/* these go away for a moment and come back, each after its own wait, so the picture is never empty */
+@keyframes m-pop {
+  28% {
+    transform: scale(0);
+  }
+  74% {
+    transform: scale(1.1);
+  }
+}
+@keyframes m-beat {
+  35% {
+    transform: scale(1.3);
+  }
+  65% {
+    transform: scale(0.94);
+  }
+}
+@keyframes m-hop {
+  40% {
+    transform: translateY(-11px);
+  }
+}
+@keyframes m-rise {
+  34% {
+    opacity: 0;
+    transform: translateY(var(--y));
+  }
+}
+@keyframes m-from {
+  18% {
+    opacity: 0;
+    transform: none;
+  }
+  18.1% {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes m-write {
+  30% {
+    transform: scaleX(0);
+  }
+}
+@keyframes m-scalex {
+  50% {
+    transform: scaleX(var(--s));
+  }
+}
+@keyframes m-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes m-glow {
+  40% {
+    stroke: var(--accent);
+  }
+}
+@keyframes m-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 28 Midnights: the doors close on Paris and open on London, then New York, then Paris again */
+.playing .drawing :is(.m-doors, .m-city1, .m-city2, .m-city3, .m-floor) {
+  --t: 7s;
+}
+.playing .drawing .m-doors {
+  animation-name: m-doors;
+}
+.playing .drawing .m-city1 {
+  animation-name: m-city1;
+}
+.playing .drawing .m-city2 {
+  animation-name: m-city2;
+}
+.playing .drawing .m-city3 {
+  animation-name: m-city3;
+}
+.playing .drawing .m-floor {
+  animation-name: m-floor;
+}
+.playing .drawing .m-burst {
+  --t: 1.3s;
+  --n: 5;
+  animation-name: m-burst;
+  animation-timing-function: ease-out;
+}
+@keyframes m-doors {
+  0%,
+  16%,
+  34%,
+  50%,
+  68%,
+  84%,
+  100% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  6%,
+  10%,
+  40%,
+  44%,
+  74%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-city1 {
+  0%,
+  8%,
+  76.1%,
+  100% {
+    opacity: 1;
+  }
+  8.1%,
+  76% {
+    opacity: 0;
+  }
+}
+@keyframes m-city2 {
+  0%,
+  8%,
+  42.1%,
+  100% {
+    opacity: 0;
+  }
+  8.1%,
+  42% {
+    opacity: 1;
+  }
+}
+@keyframes m-city3 {
+  0%,
+  42%,
+  76.1%,
+  100% {
+    opacity: 0;
+  }
+  42.1%,
+  76% {
+    opacity: 1;
+  }
+}
+@keyframes m-floor {
+  0%,
+  8%,
+  76.1%,
+  100% {
+    transform: none;
+  }
+  8.1%,
+  42% {
+    transform: translateY(6.5px);
+  }
+  42.1%,
+  76% {
+    transform: translateY(13px);
+  }
+}
+@keyframes m-burst {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Drag and Drop: the ball goes back to where it was, is put down, and comes back */
+.playing .drawing :is(.m-drag, .m-dragged) {
+  --t: 2.4s;
+}
+.playing .drawing .m-drag {
+  animation-name: m-drag;
+}
+.playing .drawing .m-dragged {
+  animation-name: m-dragged;
+}
+@keyframes m-drag {
+  35% {
+    transform: translate(-59px, -2px);
+  }
+  45%,
+  55% {
+    transform: translate(-59px, 13px);
+  }
+  65% {
+    transform: translate(-59px, -2px);
+  }
+}
+@keyframes m-dragged {
+  35%,
+  65% {
+    transform: translate(-59px, -2px);
+  }
+}
+
+/* Playground: something comes down the slide */
+.playing .drawing .m-slide {
+  --t: 1.8s;
+  animation-name: m-slide;
+}
+@keyframes m-slide {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  60% {
+    opacity: 1;
+    transform: translate(var(--x1), var(--y1));
+    animation-timing-function: ease-out;
+  }
+  85%,
+  100% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  85% {
+    opacity: 1;
+  }
+}
+
+/* Our Street: the car drives off one end and back in from the other, and we bob along */
+.playing .drawing .m-drive {
+  --t: 3s;
+  animation-name: m-drive;
+}
+.playing .drawing .m-walk {
+  --t: 0.5s;
+  --n: 6;
+  animation-name: m-walk;
+}
+@keyframes m-drive {
+  0% {
+    animation-timing-function: ease-in;
+  }
+  38% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+    transform: translate(25px, 14.4px);
+  }
+  44.1% {
+    opacity: 0;
+    transform: translate(-56px, -32.3px);
+    animation-timing-function: ease-out;
+  }
+  52% {
+    opacity: 1;
+  }
+}
+@keyframes m-walk {
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+/* World Clock: the globe turns. Time Tapestry: the days count up to the birthday, and the candles flicker */
+.playing .drawing .m-globe {
+  --t: 1s;
+  animation-name: m-globe;
+}
+.playing .drawing .m-days {
+  --t: 2s;
+  animation-name: m-days;
+  animation-timing-function: step-end;
+}
+.playing .drawing .m-flicker {
+  --t: 0.5s;
+  animation-name: m-flicker;
+}
+@keyframes m-globe {
+  to {
+    transform: scaleX(-1);
+  }
+}
+@keyframes m-days {
+  0% {
+    transform: translate(-10.4px, -11.5px);
+  }
+  14% {
+    transform: translate(0, -11.5px);
+  }
+  28% {
+    transform: translate(10.4px, -11.5px);
+  }
+  42% {
+    transform: translate(20.8px, -11.5px);
+  }
+  56% {
+    transform: translate(-20.8px, 0);
+  }
+  70% {
+    transform: translate(-10.4px, 0);
+  }
+  84% {
+    transform: none;
+  }
+}
+@keyframes m-flicker {
+  40% {
+    transform: scale(0.75, 1.25);
+  }
+  70% {
+    transform: scale(1.1, 0.8);
+  }
+}
+
+/* Event Path: each box lights up on the way down, and again on the way back up */
+.playing .drawing .m-twice {
+  animation: none;
+}
+.playing .drawing .m-twice > path {
+  animation:
+    m-glow 0.6s ease-in-out var(--d),
+    m-glow 0.6s ease-in-out var(--d2);
+}
+
+/* Easing Lanes: every dot runs its lane with its own easing. Index Tiles and Transform Tiles: what they're about */
+.playing .drawing .m-race {
+  --t: 2.8s;
+  animation-name: m-race;
+}
+.playing .drawing .m-tile {
+  --t: 0.8s;
+  animation-name: m-tile;
+}
+.playing .drawing .m-xform {
+  --t: 2.2s;
+  animation-name: m-xform;
+}
+@keyframes m-race {
+  18%,
+  24% {
+    transform: translate(var(--x0), var(--y0));
+  }
+  24% {
+    animation-timing-function: var(--e2);
+  }
+  72%,
+  80% {
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+@keyframes m-tile {
+  50% {
+    transform: rotate(45deg) scale(0.7);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+@keyframes m-xform {
+  35% {
+    transform: rotate(90deg);
+  }
+  65% {
+    transform: rotate(90deg) scale(0.65);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* NYC Travel: the plane flies past and comes in again. 100 Days: the squares fill in, one day at a time. Weather: rain */
+.playing .drawing .m-fly {
+  --t: 2.6s;
+  animation-name: m-fly;
+}
+.playing .drawing .m-cell {
+  --t: 0.6s;
+  animation-name: m-cell;
+}
+.playing .drawing .m-fall {
+  --t: 0.8s;
+  animation-name: m-fall;
+}
+@keyframes m-fly {
+  0% {
+    animation-timing-function: ease-in;
+  }
+  34% {
+    opacity: 0;
+    transform: translate(46px, -16px);
+  }
+  34.1% {
+    opacity: 0;
+    transform: translate(-44px, 36px) rotate(-48deg);
+    animation-timing-function: linear;
+  }
+  48% {
+    opacity: 1;
+  }
+  72% {
+    transform: translate(-20px, 6px) rotate(-22deg);
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes m-cell {
+  40% {
+    opacity: 0.1;
+  }
+}
+@keyframes m-fall {
+  45% {
+    opacity: 0;
+    transform: translate(-6px, 15px);
+  }
+  45.1% {
+    opacity: 0;
+    transform: translate(5px, -13px);
+  }
+}
+
+/* Word Cycle: the last word changes */
+.playing .drawing :is(.m-word1, .m-word2, .m-word3) {
+  --t: 3s;
+}
+.playing .drawing .m-word1 {
+  animation-name: m-word1;
+}
+.playing .drawing .m-word2 {
+  animation-name: m-word2;
+}
+.playing .drawing .m-word3 {
+  animation-name: m-word3;
+}
+@keyframes m-word1 {
+  0%,
+  8%,
+  92%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  14% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  86% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes m-word2 {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  18%,
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  52%,
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+@keyframes m-word3 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  56%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}

@@ -116,7 +116,7 @@ body:has(.pf) > main {
   transform: translateY(-2px);
 }
 
-/* ---------- Lab row: a folder of lab drawings beside "See the lab" and the newest entry ---------- */
+/* ---------- Lab row: a sketchbook open on a few lab drawings, beside "See the lab" and the newest entry ---------- */
 .lab-row {
   align-items: center;
 }
@@ -125,73 +125,24 @@ body:has(.pf) > main {
   align-items: center;
   gap: 20px;
 }
-/* a folder with three lab drawings poking out of the top (FOLDER in index.astro) */
-.lab-folder-link {
+/* the sketchbook (src/assets/drawings/sketchbook.svg), drawn like the Lab's pictures; it moves on hover (drawing-motion.css) */
+.lab-book {
   flex: none;
+  width: 168px;
+  --tile: var(--bg); /* its shapes are the page's colour: there's no tile behind it here */
 }
-.lab-folder {
-  display: block;
-  position: relative;
-  width: 132px;
-  height: 126px;
+/* many small pieces in one drawing, so its lines are a little thinner */
+.lab-book .drawing :is(path, rect, circle, ellipse) {
+  stroke-width: 0.9;
 }
-.lab-folder-drawing {
-  position: absolute;
-  transform: rotate(var(--tilt));
-  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+@media (max-width: 650px) {
+  .lab-fan {
+    gap: 16px;
+  }
+  .lab-book {
+    width: 148px;
+  }
 }
-.lab-folder-drawing .guide {
-  display: none; /* the drawing's floor: it's in a folder here, not on a tile */
-}
-/* small here, so its accent lines are as thin as the rest; and only what's in the crop shows (no beans beside the folder) */
-.lab-folder-drawing .accent-line {
-  stroke-width: 1.1;
-}
-.lab-folder-drawing:nth-child(2) .drawing {
-  overflow: hidden;
-}
-.lab-folder-drawing:nth-child(1) {
-  --tilt: -5deg;
-  left: 1px;
-  bottom: 31px;
-  width: 61px;
-}
-.lab-folder-drawing:nth-child(2) {
-  --tilt: 7deg;
-  right: -5px;
-  bottom: 37px;
-  width: 62px;
-}
-.lab-folder-drawing:nth-child(3) {
-  --tilt: 3deg;
-  left: 46px;
-  bottom: 22px;
-  width: 60px;
-}
-/* the folder's front flap, over the bottom of the drawings */
-.lab-folder-front {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  fill: var(--surface);
-  stroke: color-mix(in srgb, var(--fg) 22%, transparent);
-  stroke-width: 1.2;
-  transition: fill 0.6s;
-}
-.lab-folder-label {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  font: 500 var(--type-pill)/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-/* on hover the drawings rise a little further out of the folder */
-.lab-folder-link:hover .lab-folder-drawing {
-  transform: translateY(-9px) rotate(calc(var(--tilt) * 1.6));
-}
-
 .lab-fan-text {
   display: flex;
   flex-direction: column;
@@ -231,13 +182,6 @@ body:has(.pf) > main {
   color: var(--accent);
   border-color: var(--accent);
 }
-@media (prefers-reduced-motion: reduce) {
-  .lab-folder-drawing,
-  .lab-folder-link:hover .lab-folder-drawing {
-    transform: rotate(var(--tilt));
-    transition: none;
-  }
-}
 
 /* ---------- each row's line, carried on past the column to the edges of the screen ---------- */
 body:has(.pf) {
@@ -265,6 +209,9 @@ body:has(.pf) {
   }
   .intro {
     gap: 12px;
+  }
+  .lab-book {
+    width: 148px;
   }
   .intro-row {
     padding-block: 10px;

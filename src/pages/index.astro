@@ -1,5 +1,6 @@
 ---
 import '../styles/drawings.css';
+import '../styles/drawing-motion.css';
 import '../styles/portfolio.css';
 import Base from '../layouts/Base.astro';
 import Badge from '../components/Badge.astro';
@@ -7,20 +8,12 @@ import CityLens from '../components/CityLens.astro';
 import LatestWriting from '../components/LatestWriting.astro';
 import NowBuilding from '../components/NowBuilding.astro';
 import SignupRow from '../components/SignupRow.astro';
-import { drawingFor } from '../lib/drawings';
+import sketchbook from '../assets/drawings/sketchbook.svg?raw';
 import { SHIPPED } from '../lib/now';
 import { newestNew } from '../lib/badges';
 import { getLab, real } from '../lib/projects';
 
 const labEntries = real(await getLab());
-
-// The Lab row's folder: three lab drawings poking out of the top, each cropped to its shape (a viewBox on drawing.svg).
-// The first is at the back. Where each one sits is in portfolio.css.
-const FOLDER = [
-  { slug: '28-midnights', viewBox: '50 22 96 138' },
-  { slug: 'beanboozled-spinner', viewBox: '33 60 117 78' },
-  { slug: 'x-christmas-tree', viewBox: '40 14 120 156' },
-];
 
 // the newest entry, named under the blurb; its New tag goes once it's about two months old
 const newest = labEntries.at(-1);
@@ -51,19 +44,9 @@ const isNew = newest?.id === newestNew(labEntries);
         <div class="intro-row lab-row">
           <dt class="label">Lab</dt>
           <dd>
-            <div class="lab-fan">
-              {/* the folder opens the Lab too; "See the lab" beside it is the link keyboards and screen readers get */}
-              <a class="lab-folder-link" href="/lab" tabindex="-1" aria-hidden="true">
-                <span class="lab-folder">
-                  {FOLDER.map(({ slug, viewBox }) => (
-                    <span class="lab-folder-drawing" set:html={drawingFor(slug, viewBox)} />
-                  ))}
-                  <svg class="lab-folder-front" viewBox="0 0 132 60" width="132" height="60">
-                    <path d="M2 10a6 6 0 0 1 6-6h34l8 7h74a6 6 0 0 1 6 6v35a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Z" />
-                  </svg>
-                  <span class="lab-folder-label">{labEntries.length} entries</span>
-                </span>
-              </a>
+            <div class="lab-fan" data-moves>
+              {/* the sketchbook opens the Lab too; "See the lab" beside it is the link keyboards and screen readers get */}
+              <a class="lab-book" href="/lab" tabindex="-1" aria-hidden="true" set:html={sketchbook} />
               <div class="lab-fan-text">
                 <a class="lab-fan-title" href="/lab">
                   See the lab <span aria-hidden="true">→</span>
@@ -91,4 +74,5 @@ const isNew = newest?.id === newestNew(labEntries);
 
 <script>
   import '../scripts/home';
+  import '../scripts/drawing-motion';
 </script>
