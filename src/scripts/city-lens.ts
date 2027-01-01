@@ -1,7 +1,8 @@
 // The lens over New York on the home page (CityLens.astro): it drifts along a slow loop, follows the pointer while
 // it's over the picture, and drifts on from there a moment after it leaves. What moves in the city is in city-life.ts.
-// Under reduced motion it all stays where it's put.
+// When it's raining or snowing in New York it does here too (city-weather.ts). Under reduced motion it all stays where it's put.
 import { cityLife } from './city-life';
+import { weatherNow, type Weather } from './city-weather';
 import { onPage } from './page';
 
 // ---------- what it's like in New York right now ----------
@@ -48,6 +49,7 @@ onPage(() => {
   let radius = 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let ahead = 0; // how many taps ahead of now it is, back to now after four
+  let weather: Weather = { falling: null, amount: 0 }; // there, right now
 
   // ---------- which painting shows: each is fetched the first time it's needed, and fades in once it's ready ----------
   const paint = () => {
@@ -55,14 +57,16 @@ onPage(() => {
     const season = (seasonNow(now) + ahead) % 4;
     const time = (timeNow(now) + ahead) % 4;
     const name = `${SEASONS[season]}-${TIMES[time]}`;
+    const falling = ahead ? null : weather.falling; // it's only now that it's raining, not next season
+    life.fall(falling ? weather : { falling, amount: 0 });
+    city.setAttribute(
+      'aria-label',
+      `New York, painted in ${SEASONS[season]} ${TIME_WORDS[time]}${falling ? ` in the ${falling}` : ''}. Show another season and time`,
+    );
     if (city.dataset.showing === name) return;
     const next = paintings.find((image) => image.dataset.painting === name)!;
     if (!next.src) next.src = next.dataset.src!;
     city.dataset.showing = name;
-    city.setAttribute(
-      'aria-label',
-      `New York, painted in ${SEASONS[season]} ${TIME_WORDS[time]}. Show another season and time`,
-    );
     const extras = [next.dataset.life!, next.dataset.front!].map((src) =>
       Object.assign(new Image(), { src }),
     );
@@ -156,15 +160,26 @@ onPage(() => {
   city.addEventListener('pointercancel', onLeave);
   city.addEventListener('click', onClick);
   calm.addEventListener('change', onCalm);
+  const look = async () => {
+    if (document.hidden) return;
+    weather = await weatherNow();
+    if (!gone) paint();
+    if (!frame) life.draw(at, radius, 2000);
+  };
+  let gone = false;
   paint();
+  void look();
   const clock = setInterval(paint, 30_000); // the light changes while the page is open
+  const sky = setInterval(look, 20 * 60_000); // and so does the weather
 
   return () => {
+    gone = true;
     stop();
     clearTimeout(release);
     watcher.disconnect();
     sizes.disconnect();
     calm.removeEventListener('change', onCalm);
     clearInterval(clock);
+    clearInterval(sky);
   };
 });

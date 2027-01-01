@@ -11,6 +11,7 @@ import spring from '../assets/nyc/spring-life.json';
 import summer from '../assets/nyc/summer-life.json';
 import winter from '../assets/nyc/winter-life.json';
 import view from '../../scripts/nyc/view.json';
+import { drawWeather, type Weather } from './city-weather';
 
 type Box = number[]; // left, top, width, height (and, for a front, where it is in its picture)
 type Sprite = { name: string; lane: string; f: number; at: Box; off: number[] };
@@ -165,6 +166,8 @@ export function cityLife(city: HTMLElement) {
   let night = 0;
   let skating = true;
   let shown = 0; // fades in with its painting
+  let weather: Weather = { falling: null, amount: 0 };
+  let wet = 0; // how far in the rain or snow has come
   const show = (
     name: string,
     painting: HTMLImageElement,
@@ -195,6 +198,11 @@ export function cityLife(city: HTMLElement) {
     }
     cut.drawImage(whole, 0, 0);
     shown = 0;
+  };
+  /** Rain or snow, or neither, from now on. */
+  const fall = (next: Weather) => {
+    if (next.falling !== weather.falling) wet = 0;
+    weather = next;
   };
   const hide = () => {
     pieces = undefined;
@@ -291,6 +299,13 @@ export function cityLife(city: HTMLElement) {
       }
     }
     pen.restore();
+    wet = Math.min(1, wet + passed / 1200);
+    drawWeather(pen, weather, last, [canvas.width, canvas.height], {
+      dense: canvas.width / width,
+      clock,
+      dark: night,
+      alpha: shown * wet,
+    });
   };
   // steam comes off the stack in puffs that grow, drift and thin out
   const steam = (x: number, y: number): Box => {
@@ -323,5 +338,5 @@ export function cityLife(city: HTMLElement) {
     pen.restore();
   };
 
-  return { step, draw, show, hide, fit };
+  return { step, draw, show, hide, fit, fall };
 }
