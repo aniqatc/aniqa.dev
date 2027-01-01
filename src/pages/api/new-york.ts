@@ -1,6 +1,8 @@
 // What's falling in New York right now, for the home page's picture (city-lens.ts).
 //
-//   GET /api/new-york  → { "falling": "rain" | "snow" | null, "amount": 1 | 2 | 3 }   (light, steady, heavy)
+//   GET /api/new-york  → { "falling": "rain" | "snow" | null, "amount": 1 | 2 | 3, "station": "KNYC" }
+//
+// amount is light, steady or heavy; station is who said so, or null if nobody could.
 //
 // From the National Weather Service's station in Central Park: free, and no key. Vercel keeps the answer for 15
 // minutes, so however many people visit, this runs and asks the station only a few times an hour. If the station
@@ -49,12 +51,14 @@ async function ask(station: string): Promise<Falling | undefined> {
 }
 
 export const GET: APIRoute = async () => {
-  let now: Falling | undefined;
+  let now: Falling & { station: string | null } = { falling: null, amount: 0, station: null };
   for (const station of STATIONS) {
-    now = await ask(station);
-    if (now) break;
+    const answer = await ask(station);
+    if (!answer) continue;
+    now = { ...answer, station };
+    break;
   }
-  return new Response(JSON.stringify(now ?? { falling: null, amount: 0 }), {
+  return new Response(JSON.stringify(now), {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': KEEP },
   });
 };
