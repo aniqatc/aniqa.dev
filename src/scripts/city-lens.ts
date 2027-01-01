@@ -2,27 +2,61 @@
 // it's over the picture, and drifts on from there a moment after it leaves. Under reduced motion it stays where it's put.
 import { onPage } from './page';
 
+// ---------- what it's like in New York right now ----------
 const SEASONS = ['winter', 'spring', 'summer', 'fall'];
-/** The season a month is in: December to February is winter. */
-const seasonOf = (month: number) => Math.floor(((month + 1) % 12) / 3);
+const TIMES = ['dawn', 'day', 'dusk', 'night'];
+const TIME_WORDS = ['at sunrise', 'by day', 'at sunset', 'at night'];
+
+/** The season there, from the month: December to February is winter. */
+function seasonNow(now: Date) {
+  const month = Number(
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(now),
+  );
+  return Math.floor((month % 12) / 3);
+}
+
+/** The light there, from how high the sun is over the city, so it follows the real sunrise and sunset all year. */
+function timeNow(now: Date) {
+  const rad = Math.PI / 180;
+  const days = now.getTime() / 86_400_000 - 10_957.5; // since noon on January 1, 2000
+  const mean = (357.529 + 0.98560028 * days) * rad;
+  const long = (280.459 + 0.98564736 * days + 1.915 * Math.sin(mean) + 0.02 * Math.sin(2 * mean)) * rad;
+  const tilt = 23.439 * rad;
+  const declination = Math.asin(Math.sin(tilt) * Math.sin(long));
+  const ascension = Math.atan2(Math.cos(tilt) * Math.sin(long), Math.cos(long));
+  // how far the sun is past due south, from -180 to 180 degrees: before zero is morning
+  const spin = (280.46062 + 360.98564737 * days - 73.97) * rad - ascension;
+  const angle = Math.atan2(Math.sin(spin), Math.cos(spin));
+  const north = 40.75 * rad;
+  const height =
+    Math.asin(
+      Math.sin(north) * Math.sin(declination) + Math.cos(north) * Math.cos(declination) * Math.cos(angle),
+    ) / rad;
+  if (height > 7) return 1;
+  if (height < -5) return 3;
+  return angle < 0 ? 0 : 2;
+}
 
 onPage(() => {
   const city = document.querySelector<HTMLButtonElement>('[data-city]');
   if (!city) return;
   const paintings = [...city.querySelectorAll<HTMLImageElement>('[data-painting]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const isDay = () => document.documentElement.dataset.theme === 'day';
-  let season = seasonOf(new Date().getMonth());
+  let ahead = 0; // how many taps ahead of now it is, back to now after four
 
   // ---------- which painting shows: each is fetched the first time it's needed, and fades in once it's ready ----------
   const paint = () => {
-    const name = isDay() ? SEASONS[season] : 'night';
+    const now = new Date();
+    const season = (seasonNow(now) + ahead) % 4;
+    const time = (timeNow(now) + ahead) % 4;
+    const name = `${SEASONS[season]}-${TIMES[time]}`;
+    if (city.dataset.showing === name) return;
     const next = paintings.find((image) => image.dataset.painting === name)!;
     if (!next.src) next.src = next.dataset.src!;
     city.dataset.showing = name;
     city.setAttribute(
       'aria-label',
-      `New York, painted ${isDay() ? `in ${name}. Show the next season` : 'on a winter night'}`,
+      `New York, painted in ${SEASONS[season]} ${TIME_WORDS[time]}. Show another season and time`,
     );
     next
       .decode()
@@ -33,8 +67,7 @@ onPage(() => {
       });
   };
   const onClick = () => {
-    if (!isDay()) return;
-    season = (season + 1) % SEASONS.length;
+    ahead = (ahead + 1) % 4;
     paint();
   };
 
@@ -54,7 +87,7 @@ onPage(() => {
     const passed = Math.min(now - last, 64);
     last = now;
     if (!target) time += passed / 5200;
-    const to = target ?? { x: 50 - 22 * Math.cos(time), y: 44 + 13 * Math.sin(time * 1.6) };
+    const to = target ?? { x: 50 - 23 * Math.cos(time), y: 50 + 15 * Math.sin(time * 1.6) };
     // quick to the pointer, gentle on the way back to the loop
     const ease = 1 - Math.exp(-passed / (target ? 45 : 420));
     at.x += (to.x - at.x) * ease;
@@ -98,14 +131,14 @@ onPage(() => {
   city.addEventListener('pointercancel', onLeave);
   city.addEventListener('click', onClick);
   calm.addEventListener('change', onCalm);
-  document.addEventListener('themechange', paint);
   paint();
+  const clock = setInterval(paint, 30_000); // the light changes while the page is open
 
   return () => {
     stop();
     clearTimeout(release);
     watcher.disconnect();
     calm.removeEventListener('change', onCalm);
-    document.removeEventListener('themechange', paint);
+    clearInterval(clock);
   };
 });

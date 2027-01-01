@@ -1,7 +1,7 @@
-"""The line drawing, from the edges model.js collected (lines.json). render.py runs this at the end."""
+"""The line drawing, from the edges model.js collected (lines.json). render.py runs this at the end, and says where (AT)."""
 import os; HERE=os.path.dirname(os.path.abspath(__file__))
 import json,math
-V=json.load(open(HERE+'/view.json')); L=json.load(open(HERE+'/lines.json')); W=1400; k=W/(V['x1']-V['x0']); H=round(k*(V['y1']-V['y0']))
+V=json.load(open(HERE+'/view.json')); L=json.load(open(AT+'/lines.json')); W=1400; k=W/(V['x1']-V['x0']); H=round(k*(V['y1']-V['y0']))
 E=.56; a=math.sin(E)/math.sqrt(2); b=math.cos(E); c=1/math.sqrt(2)
 def P(p): return ((p[0]+p[2])*c-V['x0'])*k, (V['y1']-((p[0]-p[2])*a+p[1]*b))*k
 def behind(A,B):
