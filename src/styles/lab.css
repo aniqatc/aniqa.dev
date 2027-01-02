@@ -34,17 +34,27 @@
   max-width: 40ch;
 }
 
-/* ---------- the bar: filters on the left, pictures or list on the right, on the darker rule ---------- */
+/* ---------- the bar: one row, filters on the left, pictures or list on the right. The chosen filter's underline sits on
+   the bar's own line, and the bar stays under the site's header while you scroll ---------- */
+.archive {
+  scroll-margin-top: calc(var(--hdr) + 1px);
+}
 .lab-bar {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + var(--hdr) + 1px);
+  z-index: 5;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 10px;
   border-bottom: 1px solid var(--rule);
-  transition: border-color 0.6s;
+  background: var(--bg);
+  transition:
+    border-color 0.6s,
+    background-color 0.6s;
 }
 .lab-bar button {
+  height: 46px;
   padding: 0;
   border: 0;
   background: none;
@@ -52,13 +62,15 @@
   cursor: pointer;
   transition: color 0.2s;
 }
-.lab-bar button:hover {
+.lab-bar button:hover,
+.lab-bar button[aria-pressed='true'] {
   color: var(--fg);
 }
 .lab-filters {
   display: flex;
-  gap: 18px;
+  gap: 22px;
   min-width: 0;
+  margin-bottom: -1px; /* over the bar's line */
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -67,54 +79,43 @@
 }
 .lab-filters button {
   flex: none;
-  height: 36px;
-  border-bottom: 1.5px solid transparent;
+  border-bottom: 2px solid transparent;
   font: 500 var(--type-row)/1 var(--font-mono);
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
-/* over the list the bar has no line: each year has one, and the two would double up */
-[data-showing='list'] .lab-bar {
-  padding-bottom: 0;
-  border-bottom-color: transparent;
-}
-[data-showing='list'] .lab-year:not(.lab-year:not([hidden]) ~ .lab-year) .year {
-  padding-top: 20px;
+.lab-filters button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
 }
 /* inside the scrolling row, an outline outside the button would be cut off */
 .lab-filters button:focus-visible {
   outline-offset: -2px;
-}
-.lab-filters button[aria-pressed='true'] {
-  color: var(--fg);
-  border-bottom-color: var(--accent);
 }
 .lab-filters small {
   margin-left: 5px;
   font-size: var(--type-meta);
   color: var(--muted);
 }
+/* over the list the bar has no line: each year has one, and the two would double up */
+[data-showing='list'] .lab-bar {
+  border-bottom-color: transparent;
+}
+[data-showing='list'] .lab-year:not(.lab-year:not([hidden]) ~ .lab-year) .year {
+  padding-top: 20px;
+}
 .lab-views {
   flex: none;
   display: flex;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  margin-right: -7px; /* the icon, not its tap area, lines up with the edge */
 }
 .lab-views button {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 30px;
-  border-radius: 999px;
-}
-.lab-views button[aria-pressed='true'] {
-  background: var(--fg);
-  color: var(--bg);
+  width: 32px;
 }
 .lab-views svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -174,22 +175,25 @@
   }
 }
 @media (max-width: 560px) {
+  /* phones: names only, and the one button that switches to the other view, so it all stays on one row */
   .lab-bar {
-    flex-direction: column-reverse;
-    align-items: stretch;
     gap: 10px;
   }
-  .lab-views {
-    align-self: flex-start;
-  }
   .lab-filters {
-    gap: 12px;
+    gap: clamp(9px, 4vw, 16px);
   }
   .lab-filters button {
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
   }
-  .lab-filters small {
-    margin-left: 4px;
+  .lab-filters small,
+  .lab-views button[aria-pressed='true'] {
+    display: none;
+  }
+  .lab-views button {
+    width: 36px;
+  }
+  .lab-views {
+    margin-right: -9px;
   }
   .archive .tiles {
     gap: 18px 8px;

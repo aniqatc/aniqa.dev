@@ -1,5 +1,6 @@
 // The bar on the Lab: filters by kind, and pictures or a list. Both choices last for the visit (sessionStorage), so
-// coming back from an entry finds the Lab the way it was left.
+// coming back from an entry finds the Lab the way it was left. The bar stays under the header while you scroll
+// (lab.css).
 import { onPage } from './page';
 
 const KEY = 'lab-view';
@@ -38,7 +39,7 @@ onPage(() => {
       button.setAttribute('aria-pressed', String(button.dataset.view === choice.view));
     for (const panel of lab.querySelectorAll<HTMLElement>('[data-panel]'))
       panel.hidden = panel.dataset.panel !== choice.view;
-    for (const entry of lab.querySelectorAll<HTMLElement>('.tile, .row'))
+    for (const entry of lab.querySelectorAll<HTMLElement>('.tiles > .tile, .row'))
       entry.hidden = choice.filter !== 'all' && entry.dataset.group !== choice.filter;
     // a year with nothing left in it goes too
     for (const year of lab.querySelectorAll<HTMLElement>('.lab-year'))
@@ -52,6 +53,13 @@ onPage(() => {
     if (button.dataset.view) choice.view = button.dataset.view;
     save(choice);
     show();
+    // from further down, back to where the bar sits so what's left starts at its first one
+    const bar = lab.querySelector('.lab-bar')!;
+    if (lab.getBoundingClientRect().top < bar.getBoundingClientRect().top - 1)
+      lab.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // on a phone the button just pressed gives way to the other view's, so focus goes there
+    if (button.dataset.view && !button.offsetParent)
+      views.find((other) => other !== button)?.focus({ preventScroll: true });
   };
 
   show();
