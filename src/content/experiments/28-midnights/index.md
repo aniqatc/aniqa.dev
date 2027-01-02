@@ -97,7 +97,7 @@ Under all that paint, every place is a little 3D model.
 
 ## Our 2027
 
-I also made a wall where anyone can put up a goal or a prediction for 2027 and sign other people's. Next December, we can all come back and see what came true. It's getting its own lab entry soon, too.
+I also made a wall where anyone can put up a goal or a prediction for 2027 and sign other people's. Next December, we can all come back and see what came true.
 
 > [!note]
 >
